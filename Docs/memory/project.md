@@ -21,7 +21,7 @@ local asset set. Recognition runs offline.
 ## Development
 
 The [constitution](../../.specify/memory/constitution.md) governs the
-[eight feature specs](../../specs/). The [upstream audit](../UPSTREAM_API_AUDIT.md)
+[nine feature specs](../../specs/). The [upstream audit](../UPSTREAM_API_AUDIT.md)
 records the native API and the [Persian model setup](../../models/README.md).
 The initial target is .NET 10 on Windows 11 x64. The
 [native smoke test](../../specs/002-windows-native-inference/verification.md)
@@ -32,6 +32,9 @@ The [model inventory](../../models/README.md) lists the five checked-in packs.
 The [model tool](../../specs/004-model-pack-management/quickstart.md) checks
 upstream changes and installs verified pairs. ModelManager switches engines
 while accepted requests finish on their original model.
+The [speech fixtures](../../tests/fixtures/speech/README.md) include all five
+languages and two English meetings. [Spec 009](../../specs/009-tinylid-language-detection/spec.md)
+defines optional TinyLID detection and mixed-language transcription.
 
 Build with `dotnet build TinyAsr.NET.sln -c Release`. Run the test executables
 from the repository root with `dotnet run --project tests/TinyAsr.Tests -c Release --no-build`

@@ -11,3 +11,6 @@ The MIT license and copyright notice are in tests/native/fixtures/PASR-LICENSE.t
 
 The TinyASR recognizers are distributed under Apache 2.0. Silero VAD is
 distributed under MIT. See models/Silero-VAD-LICENSE.txt and models/README.md.
+
+Speech fixtures retain their source terms. See tests/fixtures/speech/README.md
+and each language folder for attribution, licenses and modifications.

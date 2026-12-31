@@ -2,6 +2,13 @@
 
 This file records changes that affect users or operators. Group entries by calendar month under `## [YYYY-MM]`, newest first. Use `Added`, `Changed`, `Fixed`, `Security`, `Deprecated` or `Removed` as third-level headings.
 
+## [2027-01]
+
+### Added
+
+- Added [speech fixtures](../tests/fixtures/speech/README.md) for Persian,
+  English, German, Arabic and Italian, including two annotated English meetings.
+
 ## [2026-12]
 
 ### Changed
