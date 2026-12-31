@@ -8,6 +8,10 @@
 - Use `Docs/memory/` for durable project knowledge. Update the relevant entry when its evidence changes.
 - Record user-facing and operational changes in `Docs/CHANGELOG.md` by calendar month, newest first. Use the categories defined in section 21 of `AGENTS.md`.
 
-## Open
+## Managed SDK
 
-The initial repository has no implementation or build configuration. Naming, formatting, architecture, error handling and testing conventions remain open. Record observed patterns when code exists and link approved project-wide decisions to `decisions.md`.
+The shared build settings target .NET 10 with nullable references and warnings as
+errors. Keep native imports and release logic in `src/TinyAsr.NET/Native/`.
+Use the [managed tests](../../tests/TinyAsr.Tests/Program.cs) for input validation
+and conversion. The [integration suite](../../tests/TinyAsr.IntegrationTests/Program.cs)
+exercises the actual library and models.

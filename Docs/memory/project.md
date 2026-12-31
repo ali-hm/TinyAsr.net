@@ -25,8 +25,14 @@ The [constitution](../../.specify/memory/constitution.md) governs the
 records the native API and the [Persian model setup](../../models/README.md).
 The initial target is .NET 10 on Windows 11 x64. The
 [native smoke test](../../specs/002-windows-native-inference/verification.md)
-verified the project DLL with recorded Persian digits. The next milestone is
-the [managed transcription engine](../../specs/003-managed-file-transcription/spec.md).
+verified the project DLL with recorded Persian digits. The
+[managed engine](../../specs/003-managed-file-transcription/quickstart.md)
+loads the recognizer and VAD once and gives each request its own file context.
+The [model inventory](../../models/README.md) lists the five checked-in packs.
+
+Build with `dotnet build TinyAsr.NET.sln -c Release`. Run the test executables
+from the repository root with `dotnet run --project tests/TinyAsr.Tests -c Release --no-build`
+and `dotnet run --project tests/TinyAsr.IntegrationTests -c Release --no-build`.
 
 Run `pwsh -NoProfile -File scripts/build-native.ps1` to rebuild the DLL.
 Run `python tests/native/smoke.py` with the local models to repeat the offline check.

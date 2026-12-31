@@ -1,0 +1,98 @@
+using TinyAsr.NET;
+
+static void Check(bool success, string name)
+{
+    if (!success) throw new Exception(name);
+}
+
+static void Reject<T>(Action action) where T : Exception
+{
+    try { action(); }
+    catch (T) { return; }
+    throw new Exception($"Expected {typeof(T).Name}");
+}
+
+var options = new TinyAsrOptions { ModelPath = "models/fa/model.tzf" };
+Check(options.Validate().VadModelPath == Path.GetFullPath("models/fa/silero_vad.onnx"), "VAD path");
+Reject<ArgumentException>(() => (options with { Language = "fa,en" }).Validate());
+Reject<ArgumentOutOfRangeException>(() => (options with { Threads = 0 }).Validate());
+Reject<ArgumentOutOfRangeException>(() => (options with { MaximumConcurrentRequests = 0 }).Validate());
+Reject<ArgumentException>(() => (options with { ModelPath = " " }).Validate());
+Console.WriteLine("PASS options and paths");
+
+static float[] Convert(float[] input, int rate, int chunkSize)
+{
+    var result = new List<float>();
+    var converter = new AudioConverter(rate, data => result.AddRange(data.ToArray()));
+    for (int i = 0; i < input.Length; i += chunkSize)
+        converter.Push(input.AsMemory(i, Math.Min(input.Length - i, chunkSize)));
+    converter.Finish();
+    Check(converter.BufferBytes <= 100000, "Bounded converter buffers");
+    return result.ToArray();
+}
+
+foreach (int rate in new[] { 8000, 16000, 44100, 48000, 192000 })
+{
+    var samples = Enumerable.Range(0, rate).Select(i => MathF.Sin(2 * MathF.PI * 440 * i / rate)).ToArray();
+    var whole = Convert(samples, rate, samples.Length);
+    var split = Convert(samples, rate, 137);
+    Check(whole.Length == 16000 && whole.SequenceEqual(split), $"Resampling at {rate}");
+    if (rate == 16000) Check(whole.SequenceEqual(samples), "Direct input changed");
+}
+var highTone = Enumerable.Range(0, 48000).Select(i => MathF.Sin(2 * MathF.PI * 12000 * i / 48000)).ToArray();
+Check(Convert(highTone, 48000, 1024)[100..^100].Max(Math.Abs) < 0.02, "Aliasing");
+foreach (float invalid in new[] { float.NaN, float.PositiveInfinity, -1.1f, 1.1f })
+    Reject<TinyAsrException>(() => Convert([invalid], 16000, 1));
+Console.WriteLine("PASS conversion, phase continuity, anti-aliasing and invalid samples");
+
+var words = new[] { new TinyAsrSegment("می‌روم", default, default, false),
+    new TinyAsrSegment("،", default, default, true), new TinyAsrSegment("خانه", default, default, false) };
+Check(TinyAsrResult.ComposeText(words) == "می‌روم، خانه", "Unicode or join lost");
+Console.WriteLine("PASS Persian spacing");
+
+var temp = Path.GetTempFileName();
+try
+{
+    foreach (int bits in new[] { 8, 16, 24, 32 })
+    {
+        using (var output = new BinaryWriter(File.Create(temp)))
+        {
+            int frame = bits / 8;
+            output.Write("RIFF"u8);
+            output.Write(46 + frame + frame % 2);
+            output.Write("WAVEJUNK"u8);
+            output.Write(1);
+            output.Write((short)0);
+            output.Write("fmt "u8);
+            output.Write(16);
+            output.Write((short)1);
+            output.Write((short)1);
+            output.Write(16000);
+            output.Write(16000 * frame);
+            output.Write((short)frame);
+            output.Write((short)bits);
+            output.Write("data"u8);
+            output.Write(frame);
+            output.Write(new byte[frame - 1]);
+            output.Write((byte)128);
+            if (frame % 2 == 1) output.Write((byte)0);
+        }
+        using var reader = new AudioFileReader(temp);
+        reader.Read(input => Check(input.Span[0] == (bits == 8 ? 0 : -1), $"PCM {bits}"), default);
+    }
+    var valid = File.ReadAllBytes(temp);
+    foreach (int offset in new[] { 0, 4, 30, 34, 38, 42, 44, 50 })
+    {
+        var broken = (byte[])valid.Clone();
+        broken[offset] ^= 0x7f;
+        File.WriteAllBytes(temp, broken);
+        Reject<TinyAsrException>(() => new AudioFileReader(temp).Dispose());
+    }
+    File.WriteAllBytes(temp, valid[..^1]);
+    Reject<TinyAsrException>(() => new AudioFileReader(temp).Dispose());
+    Console.WriteLine("PASS PCM bit depths, metadata padding and malformed WAV");
+}
+finally
+{
+    File.Delete(temp);
+}
