@@ -1,6 +1,8 @@
 # TinyAsr.net project map
 
-The Git repository started with commit `ce03a51` on 2026-12-31. The root `LICENSE` grants the MIT license and names Ali Hamidi as the copyright holder.
+The Git repository started with commit `ce03a51` on 2026-12-31. Project-owned work
+uses the [Apache License 2.0](../../LICENSE). [NOTICE](../../NOTICE) identifies
+Ali Hamidi as copyright holder and records third-party attribution.
 
 ## Project goal
 

@@ -1,6 +1,13 @@
 # TinyAsr.net decisions
 
-The initial commit (`ce03a51`) establishes the MIT license. See the root `LICENSE` for the terms.
+The initial commit (`ce03a51`) used the MIT license.
+
+## 2026-12-31 — Project license
+
+The project owner approved Apache 2.0 for TinyAsr.NET to align with TinyASR
+and provide an explicit contributor patent grant. The [root license](../../LICENSE)
+and [notice](../../NOTICE) apply to the current project. Preserve third-party
+licenses and use Apache-2.0 for future SDK package metadata.
 
 ## 2026-12-31 — Persian transcription quality and resource limits
 

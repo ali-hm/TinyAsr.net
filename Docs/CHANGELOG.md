@@ -4,6 +4,11 @@ This file records changes that affect users or operators. Group entries by calen
 
 ## [2026-12]
 
+### Changed
+
+- Licensed TinyAsr.NET project code under Apache 2.0. See [LICENSE](../LICENSE)
+  and [NOTICE](../NOTICE) for terms and third-party attribution.
+
 ### Added
 
 - Documented local Persian model setup with verified download hashes for the

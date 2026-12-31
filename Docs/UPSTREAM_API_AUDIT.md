@@ -106,7 +106,7 @@ The [engine license](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9
 and the quantized models. The model card separately identifies Silero VAD as MIT.
 Retain applicable licenses and notices with distributed binaries and document changes.
 Keep model downloads separate. Review third-party terms before redistributing assets.
-The SDK's root MIT license applies to project-owned work.
+The SDK's [root Apache 2.0 license](../LICENSE) applies to project-owned work.
 
 ## Native contract
 
