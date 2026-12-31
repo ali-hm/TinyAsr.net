@@ -3,6 +3,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../TinyAsr.IntegrationTests/Accuracy.cs" Link="Accuracy.cs" />
     <ProjectReference Include="../../src/TinyAsr.NET/TinyAsr.NET.csproj" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,2138 @@
+{
+  "date": "2027-01-01",
+  "cpu": "Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz",
+  "physicalCores": 4,
+  "os": "Microsoft Windows 11 Enterprise 10.0.26300",
+  "memoryKiB": 29269552,
+  "revision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+  "runs": [
+    {
+      "path": "native",
+      "diagnostic": false,
+      "threads": 1,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 268.0271,
+      "first": {
+        "WallMs": 808.1447,
+        "CpuPercent": 12.567365720520101,
+        "ManagedBytes": 33280,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 803.2308,
+            "ProcessingMs": 787.8096,
+            "QueueAndDispatchMs": 15.421199999999999,
+            "Rtf": 0.11619610619469026
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 730.1579,
+          "CpuPercent": 12.839688511211067,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 730.144,
+              "ProcessingMs": 730.0503,
+              "QueueAndDispatchMs": 0.09370000000001255,
+              "Rtf": 0.10767703539823009
+            }
+          ]
+        },
+        {
+          "WallMs": 745.0942,
+          "CpuPercent": 13.368695528699593,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 745.0802,
+              "ProcessingMs": 745.036,
+              "QueueAndDispatchMs": 0.0442000000000462,
+              "Rtf": 0.10988731563421827
+            }
+          ]
+        },
+        {
+          "WallMs": 754.618,
+          "CpuPercent": 11.388212314044987,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 754.6033,
+              "ProcessingMs": 754.5271,
+              "QueueAndDispatchMs": 0.07619999999997162,
+              "Rtf": 0.11128718289085546
+            }
+          ]
+        },
+        {
+          "WallMs": 738.204,
+          "CpuPercent": 12.43516358621736,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 738.1884,
+              "ProcessingMs": 738.1049,
+              "QueueAndDispatchMs": 0.08349999999995816,
+              "Rtf": 0.10886502949852508
+            }
+          ]
+        },
+        {
+          "WallMs": 743.9091,
+          "CpuPercent": 12.602346173746229,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 743.8922,
+              "ProcessingMs": 743.8448,
+              "QueueAndDispatchMs": 0.047400000000038744,
+              "Rtf": 0.10971162241887905
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 99319808,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": false,
+      "threads": 1,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 272.9305,
+      "first": {
+        "WallMs": 779.4736,
+        "CpuPercent": 12.779056917386297,
+        "ManagedBytes": 33784,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 776.678,
+            "ProcessingMs": 772.6478,
+            "QueueAndDispatchMs": 4.030200000000036,
+            "Rtf": 0.11395985250737463
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 731.8491,
+          "CpuPercent": 13.076893173743057,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 731.8351,
+              "ProcessingMs": 731.7602,
+              "QueueAndDispatchMs": 0.07489999999995689,
+              "Rtf": 0.10792923303834809
+            }
+          ]
+        },
+        {
+          "WallMs": 755.1718,
+          "CpuPercent": 13.1902932551242,
+          "ManagedBytes": 11712,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 755.159,
+              "ProcessingMs": 755.0834,
+              "QueueAndDispatchMs": 0.07560000000000855,
+              "Rtf": 0.11136923303834807
+            }
+          ]
+        },
+        {
+          "WallMs": 756.914,
+          "CpuPercent": 12.38581926084073,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 756.8911,
+              "ProcessingMs": 756.8096,
+              "QueueAndDispatchMs": 0.08150000000000546,
+              "Rtf": 0.11162383480825959
+            }
+          ]
+        },
+        {
+          "WallMs": 746.9469,
+          "CpuPercent": 12.289611885396404,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 746.9314,
+              "ProcessingMs": 746.8626,
+              "QueueAndDispatchMs": 0.06880000000001019,
+              "Rtf": 0.11015672566371681
+            }
+          ]
+        },
+        {
+          "WallMs": 739.2799,
+          "CpuPercent": 12.681259155023692,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 739.2671,
+              "ProcessingMs": 739.2002,
+              "QueueAndDispatchMs": 0.06690000000003238,
+              "Rtf": 0.10902657817109143
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 99196928,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "native",
+      "diagnostic": false,
+      "threads": 1,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 272.8994,
+      "first": {
+        "WallMs": 793.3806,
+        "CpuPercent": 24.617755967312537,
+        "ManagedBytes": 54080,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 790.3107,
+            "ProcessingMs": 784.4042,
+            "QueueAndDispatchMs": 5.906500000000051,
+            "Rtf": 0.11569383480825958
+          },
+          {
+            "LatencyMs": 786.8067,
+            "ProcessingMs": 784.3905,
+            "QueueAndDispatchMs": 2.4162000000000035,
+            "Rtf": 0.11569181415929203
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 1596.8514,
+          "CpuPercent": 21.28211491689208,
+          "ManagedBytes": 9872,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1493.4466,
+              "ProcessingMs": 1493.3805,
+              "QueueAndDispatchMs": 0.06610000000000582,
+              "Rtf": 0.22026261061946903
+            },
+            {
+              "LatencyMs": 1596.7554,
+              "ProcessingMs": 1596.6169,
+              "QueueAndDispatchMs": 0.13850000000002183,
+              "Rtf": 0.23548921828908553
+            }
+          ]
+        },
+        {
+          "WallMs": 1593.1934,
+          "CpuPercent": 20.963203525698763,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1593.1753,
+              "ProcessingMs": 1585.8947,
+              "QueueAndDispatchMs": 7.2806000000000495,
+              "Rtf": 0.23390777286135694
+            },
+            {
+              "LatencyMs": 1589.4797,
+              "ProcessingMs": 1589.4374,
+              "QueueAndDispatchMs": 0.042300000000068394,
+              "Rtf": 0.23443029498525073
+            }
+          ]
+        },
+        {
+          "WallMs": 955.0172,
+          "CpuPercent": 24.950466860701567,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 918.2972,
+              "ProcessingMs": 918.2241,
+              "QueueAndDispatchMs": 0.07309999999995398,
+              "Rtf": 0.1354312831858407
+            },
+            {
+              "LatencyMs": 954.9573,
+              "ProcessingMs": 954.8984,
+              "QueueAndDispatchMs": 0.05889999999999418,
+              "Rtf": 0.14084047197640118
+            }
+          ]
+        },
+        {
+          "WallMs": 1018.5549,
+          "CpuPercent": 24.54457781313506,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1018.5121,
+              "ProcessingMs": 1017.7636,
+              "QueueAndDispatchMs": 0.7485000000000355,
+              "Rtf": 0.15011262536873157
+            },
+            {
+              "LatencyMs": 1014.8515,
+              "ProcessingMs": 1014.7956,
+              "QueueAndDispatchMs": 0.05589999999995143,
+              "Rtf": 0.14967486725663717
+            }
+          ]
+        },
+        {
+          "WallMs": 882.5986,
+          "CpuPercent": 25.006058813145636,
+          "ManagedBytes": 15184,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 882.5569,
+              "ProcessingMs": 882.4106,
+              "QueueAndDispatchMs": 0.14629999999999654,
+              "Rtf": 0.13014905604719765
+            },
+            {
+              "LatencyMs": 871.5761,
+              "ProcessingMs": 870.6987,
+              "QueueAndDispatchMs": 0.877399999999966,
+              "Rtf": 0.1284216371681416
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 111575040,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": false,
+      "threads": 1,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 280.4139,
+      "first": {
+        "WallMs": 876.6414,
+        "CpuPercent": 24.95319066610361,
+        "ManagedBytes": 47800,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 873.7356,
+            "ProcessingMs": 869.4651,
+            "QueueAndDispatchMs": 4.27049999999997,
+            "Rtf": 0.12823969026548673
+          },
+          {
+            "LatencyMs": 870.1413,
+            "ProcessingMs": 868.217,
+            "QueueAndDispatchMs": 1.9243000000000166,
+            "Rtf": 0.12805560471976402
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 820.6044,
+          "CpuPercent": 24.99110716442661,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 820.5358,
+              "ProcessingMs": 820.4643,
+              "QueueAndDispatchMs": 0.07150000000001455,
+              "Rtf": 0.12101243362831858
+            },
+            {
+              "LatencyMs": 820.5721,
+              "ProcessingMs": 820.5438,
+              "QueueAndDispatchMs": 0.028299999999944703,
+              "Rtf": 0.1210241592920354
+            }
+          ]
+        },
+        {
+          "WallMs": 853.0141,
+          "CpuPercent": 24.957456740750242,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 851.6588,
+              "ProcessingMs": 851.5561,
+              "QueueAndDispatchMs": 0.1027000000000271,
+              "Rtf": 0.1255982448377581
+            },
+            {
+              "LatencyMs": 852.9677,
+              "ProcessingMs": 852.9472,
+              "QueueAndDispatchMs": 0.020500000000083674,
+              "Rtf": 0.12580342182890852
+            }
+          ]
+        },
+        {
+          "WallMs": 798.2915,
+          "CpuPercent": 24.710976504196775,
+          "ManagedBytes": 16656,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 798.2767,
+              "ProcessingMs": 798.1132,
+              "QueueAndDispatchMs": 0.1634999999999991,
+              "Rtf": 0.11771581120943952
+            },
+            {
+              "LatencyMs": 798.2591,
+              "ProcessingMs": 798.2389,
+              "QueueAndDispatchMs": 0.020200000000045293,
+              "Rtf": 0.11773435103244836
+            }
+          ]
+        },
+        {
+          "WallMs": 826.0355,
+          "CpuPercent": 24.826793158405422,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 816.9322,
+              "ProcessingMs": 816.8446,
+              "QueueAndDispatchMs": 0.08759999999995216,
+              "Rtf": 0.12047855457227138
+            },
+            {
+              "LatencyMs": 825.9796,
+              "ProcessingMs": 825.0623,
+              "QueueAndDispatchMs": 0.9172999999999547,
+              "Rtf": 0.121690604719764
+            }
+          ]
+        },
+        {
+          "WallMs": 1200.1038,
+          "CpuPercent": 21.645263101408393,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1166.9902,
+              "ProcessingMs": 1166.9095,
+              "QueueAndDispatchMs": 0.0806999999999789,
+              "Rtf": 0.17211054572271386
+            },
+            {
+              "LatencyMs": 1200.0576,
+              "ProcessingMs": 1200.0175,
+              "QueueAndDispatchMs": 0.04010000000016589,
+              "Rtf": 0.17699373156342182
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 115843072,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "native",
+      "diagnostic": false,
+      "threads": 4,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 507.5389,
+      "first": {
+        "WallMs": 483.3395,
+        "CpuPercent": 35.96398080438284,
+        "ManagedBytes": 33280,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 478.5801,
+            "ProcessingMs": 470.3918,
+            "QueueAndDispatchMs": 8.188300000000027,
+            "Rtf": 0.0693793215339233
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 415.7549,
+          "CpuPercent": 33.35423707573861,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 415.7397,
+              "ProcessingMs": 415.685,
+              "QueueAndDispatchMs": 0.054700000000025284,
+              "Rtf": 0.06131047197640118
+            }
+          ]
+        },
+        {
+          "WallMs": 448.9315,
+          "CpuPercent": 36.1100468557007,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 448.9164,
+              "ProcessingMs": 448.8743,
+              "QueueAndDispatchMs": 0.04210000000000491,
+              "Rtf": 0.06620564896755161
+            }
+          ]
+        },
+        {
+          "WallMs": 464.4494,
+          "CpuPercent": 39.94985783166045,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 464.4317,
+              "ProcessingMs": 464.3595,
+              "QueueAndDispatchMs": 0.07219999999995252,
+              "Rtf": 0.0684896017699115
+            }
+          ]
+        },
+        {
+          "WallMs": 425.0752,
+          "CpuPercent": 28.487606428227288,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 425.0589,
+              "ProcessingMs": 425.0036,
+              "QueueAndDispatchMs": 0.05529999999998836,
+              "Rtf": 0.06268489675516224
+            }
+          ]
+        },
+        {
+          "WallMs": 360.6408,
+          "CpuPercent": 34.66052648507878,
+          "ManagedBytes": 4784,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 360.6234,
+              "ProcessingMs": 360.556,
+              "QueueAndDispatchMs": 0.06740000000002055,
+              "Rtf": 0.05317935103244838
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 104325120,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": false,
+      "threads": 4,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 266.8594,
+      "first": {
+        "WallMs": 372.447,
+        "CpuPercent": 31.46420833031277,
+        "ManagedBytes": 33784,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 369.7042,
+            "ProcessingMs": 365.487,
+            "QueueAndDispatchMs": 4.217199999999991,
+            "Rtf": 0.05390663716814159
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 352.9354,
+          "CpuPercent": 39.84440212004803,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 352.9222,
+              "ProcessingMs": 352.8587,
+              "QueueAndDispatchMs": 0.06349999999997635,
+              "Rtf": 0.05204405604719764
+            }
+          ]
+        },
+        {
+          "WallMs": 400.4282,
+          "CpuPercent": 38.53296920646448,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 400.4149,
+              "ProcessingMs": 400.3453,
+              "QueueAndDispatchMs": 0.0695999999999799,
+              "Rtf": 0.05904797935103245
+            }
+          ]
+        },
+        {
+          "WallMs": 381.7014,
+          "CpuPercent": 33.77148996571666,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 381.6866,
+              "ProcessingMs": 381.623,
+              "QueueAndDispatchMs": 0.0636000000000081,
+              "Rtf": 0.05628657817109144
+            }
+          ]
+        },
+        {
+          "WallMs": 338.6585,
+          "CpuPercent": 38.640511016259744,
+          "ManagedBytes": 5520,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 338.6398,
+              "ProcessingMs": 338.5795,
+              "QueueAndDispatchMs": 0.06029999999998381,
+              "Rtf": 0.04993797935103245
+            }
+          ]
+        },
+        {
+          "WallMs": 328.5113,
+          "CpuPercent": 38.64497963996977,
+          "ManagedBytes": 9696,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 328.4965,
+              "ProcessingMs": 328.3699,
+              "QueueAndDispatchMs": 0.12660000000005311,
+              "Rtf": 0.04843213864306784
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 104329216,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "native",
+      "diagnostic": false,
+      "threads": 4,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 377.0375,
+      "first": {
+        "WallMs": 953.9169,
+        "CpuPercent": 39.31160041299195,
+        "ManagedBytes": 50320,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 948.9774,
+            "ProcessingMs": 939.7544,
+            "QueueAndDispatchMs": 9.222999999999956,
+            "Rtf": 0.1386068436578171
+          },
+          {
+            "LatencyMs": 901.7908,
+            "ProcessingMs": 897.437,
+            "QueueAndDispatchMs": 4.353799999999978,
+            "Rtf": 0.13236533923303834
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 936.4546,
+          "CpuPercent": 37.75042858457847,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 936.4309,
+              "ProcessingMs": 934.8613,
+              "QueueAndDispatchMs": 1.569599999999923,
+              "Rtf": 0.13788514749262537
+            },
+            {
+              "LatencyMs": 862.7791,
+              "ProcessingMs": 862.7429,
+              "QueueAndDispatchMs": 0.036200000000008004,
+              "Rtf": 0.12724821533923303
+            }
+          ]
+        },
+        {
+          "WallMs": 814.8143,
+          "CpuPercent": 46.5021600627284,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 641.9469,
+              "ProcessingMs": 639.8634,
+              "QueueAndDispatchMs": 2.083500000000072,
+              "Rtf": 0.09437513274336283
+            },
+            {
+              "LatencyMs": 814.7775,
+              "ProcessingMs": 814.7447,
+              "QueueAndDispatchMs": 0.032800000000065666,
+              "Rtf": 0.12016883480825959
+            }
+          ]
+        },
+        {
+          "WallMs": 774.0348,
+          "CpuPercent": 44.91480873986544,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 774.0142,
+              "ProcessingMs": 773.4955,
+              "QueueAndDispatchMs": 0.5186999999999671,
+              "Rtf": 0.1140848820058997
+            },
+            {
+              "LatencyMs": 734.8616,
+              "ProcessingMs": 734.7683,
+              "QueueAndDispatchMs": 0.09329999999999927,
+              "Rtf": 0.10837290560471975
+            }
+          ]
+        },
+        {
+          "WallMs": 724.6464,
+          "CpuPercent": 44.20259315439917,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 690.7952,
+              "ProcessingMs": 690.7268,
+              "QueueAndDispatchMs": 0.06839999999999691,
+              "Rtf": 0.10187710914454276
+            },
+            {
+              "LatencyMs": 724.5826,
+              "ProcessingMs": 723.9309,
+              "QueueAndDispatchMs": 0.6517000000000053,
+              "Rtf": 0.10677446902654866
+            }
+          ]
+        },
+        {
+          "WallMs": 727.404,
+          "CpuPercent": 44.0350204288126,
+          "ManagedBytes": 8992,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 638.7661,
+              "ProcessingMs": 638.6428,
+              "QueueAndDispatchMs": 0.12330000000008567,
+              "Rtf": 0.09419510324483775
+            },
+            {
+              "LatencyMs": 727.332,
+              "ProcessingMs": 727.2775,
+              "QueueAndDispatchMs": 0.0544999999999618,
+              "Rtf": 0.10726806784660767
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 116191232,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": false,
+      "threads": 4,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 278.3051,
+      "first": {
+        "WallMs": 706.1418,
+        "CpuPercent": 44.80774966161187,
+        "ManagedBytes": 44080,
+        "NativeAllocations": null,
+        "NativeBytes": null,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 703.4357,
+            "ProcessingMs": 699.9294,
+            "QueueAndDispatchMs": 3.50630000000001,
+            "Rtf": 0.10323442477876106
+          },
+          {
+            "LatencyMs": 570.2636,
+            "ProcessingMs": 568.249,
+            "QueueAndDispatchMs": 2.014599999999973,
+            "Rtf": 0.08381253687315635
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 631.498,
+          "CpuPercent": 47.93908690130451,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 631.4693,
+              "ProcessingMs": 631.3425,
+              "QueueAndDispatchMs": 0.1268000000000029,
+              "Rtf": 0.0931183628318584
+            },
+            {
+              "LatencyMs": 561.3856,
+              "ProcessingMs": 561.3093,
+              "QueueAndDispatchMs": 0.07629999999994652,
+              "Rtf": 0.08278898230088495
+            }
+          ]
+        },
+        {
+          "WallMs": 646.5416,
+          "CpuPercent": 41.99024084451797,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 645.1512,
+              "ProcessingMs": 645.0152,
+              "QueueAndDispatchMs": 0.13599999999996726,
+              "Rtf": 0.09513498525073746
+            },
+            {
+              "LatencyMs": 646.4325,
+              "ProcessingMs": 646.3375,
+              "QueueAndDispatchMs": 0.09500000000002728,
+              "Rtf": 0.09533001474926253
+            }
+          ]
+        },
+        {
+          "WallMs": 698.9746,
+          "CpuPercent": 44.4289213084424,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 698.9245,
+              "ProcessingMs": 698.1326,
+              "QueueAndDispatchMs": 0.7918999999999414,
+              "Rtf": 0.10296941002949853
+            },
+            {
+              "LatencyMs": 665.6221,
+              "ProcessingMs": 665.5752,
+              "QueueAndDispatchMs": 0.04690000000005057,
+              "Rtf": 0.09816743362831859
+            }
+          ]
+        },
+        {
+          "WallMs": 608.2923,
+          "CpuPercent": 52.657661456507014,
+          "ManagedBytes": 14640,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 608.2774,
+              "ProcessingMs": 607.6685,
+              "QueueAndDispatchMs": 0.6088999999999487,
+              "Rtf": 0.08962662241887905
+            },
+            {
+              "LatencyMs": 592.4442,
+              "ProcessingMs": 592.3717,
+              "QueueAndDispatchMs": 0.0724999999999909,
+              "Rtf": 0.08737045722713865
+            }
+          ]
+        },
+        {
+          "WallMs": 617.8869,
+          "CpuPercent": 46.46633145968947,
+          "ManagedBytes": 10464,
+          "NativeAllocations": null,
+          "NativeBytes": null,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 603.3363,
+              "ProcessingMs": 603.2603,
+              "QueueAndDispatchMs": 0.07600000000002183,
+              "Rtf": 0.08897644542772862
+            },
+            {
+              "LatencyMs": 617.8403,
+              "ProcessingMs": 617.3048,
+              "QueueAndDispatchMs": 0.5354999999999563,
+              "Rtf": 0.09104790560471976
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 116736000,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "native",
+      "diagnostic": true,
+      "threads": 1,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 274.7109,
+      "first": {
+        "WallMs": 803.6169,
+        "CpuPercent": 12.152090131504202,
+        "ManagedBytes": 33280,
+        "NativeAllocations": 30684,
+        "NativeBytes": 127810100,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 800.6472,
+            "ProcessingMs": 794.8803,
+            "QueueAndDispatchMs": 5.766899999999964,
+            "Rtf": 0.11723898230088495
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 765.1271,
+          "CpuPercent": 13.018670362087553,
+          "ManagedBytes": 9832,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 765.1098,
+              "ProcessingMs": 765.0072,
+              "QueueAndDispatchMs": 0.10259999999993852,
+              "Rtf": 0.11283292035398229
+            }
+          ]
+        },
+        {
+          "WallMs": 738.0977,
+          "CpuPercent": 13.495418695926027,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 738.0826,
+              "ProcessingMs": 738.0409,
+              "QueueAndDispatchMs": 0.04169999999999163,
+              "Rtf": 0.10885558997050147
+            }
+          ]
+        },
+        {
+          "WallMs": 811.8396,
+          "CpuPercent": 12.029007946890001,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 811.8238,
+              "ProcessingMs": 811.7752,
+              "QueueAndDispatchMs": 0.048599999999964894,
+              "Rtf": 0.11973085545722714
+            }
+          ]
+        },
+        {
+          "WallMs": 728.0578,
+          "CpuPercent": 12.340194693333412,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 728.0408,
+              "ProcessingMs": 727.9788,
+              "QueueAndDispatchMs": 0.06200000000001182,
+              "Rtf": 0.10737150442477875
+            }
+          ]
+        },
+        {
+          "WallMs": 731.3426,
+          "CpuPercent": 12.818889532757971,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 731.3291,
+              "ProcessingMs": 731.2702,
+              "QueueAndDispatchMs": 0.05889999999999418,
+              "Rtf": 0.10785696165191741
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 99422208,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": true,
+      "threads": 1,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 275.8677,
+      "first": {
+        "WallMs": 1009.201,
+        "CpuPercent": 12.579567895790829,
+        "ManagedBytes": 33784,
+        "NativeAllocations": 30684,
+        "NativeBytes": 127810100,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 1006.1417,
+            "ProcessingMs": 1001.1698,
+            "QueueAndDispatchMs": 4.971900000000005,
+            "Rtf": 0.1476651622418879
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 744.862,
+          "CpuPercent": 12.061798024332024,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 744.8484,
+              "ProcessingMs": 744.7665,
+              "QueueAndDispatchMs": 0.08190000000001874,
+              "Rtf": 0.10984756637168142
+            }
+          ]
+        },
+        {
+          "WallMs": 770.5351,
+          "CpuPercent": 13.180775282008566,
+          "ManagedBytes": 11712,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 770.5189,
+              "ProcessingMs": 770.4179,
+              "QueueAndDispatchMs": 0.10099999999999909,
+              "Rtf": 0.1136309587020649
+            }
+          ]
+        },
+        {
+          "WallMs": 972.7966,
+          "CpuPercent": 12.448003004944713,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 972.7796,
+              "ProcessingMs": 972.7009,
+              "QueueAndDispatchMs": 0.0786999999999125,
+              "Rtf": 0.14346620943952804
+            }
+          ]
+        },
+        {
+          "WallMs": 790.1092,
+          "CpuPercent": 12.359842158526948,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 790.0924,
+              "ProcessingMs": 790.006,
+              "QueueAndDispatchMs": 0.08640000000002601,
+              "Rtf": 0.11652005899705015
+            }
+          ]
+        },
+        {
+          "WallMs": 814.4558,
+          "CpuPercent": 12.469983024247602,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 30683,
+          "NativeBytes": 127810068,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 814.438,
+              "ProcessingMs": 814.3543,
+              "QueueAndDispatchMs": 0.08370000000002165,
+              "Rtf": 0.12011125368731562
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 99381248,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "native",
+      "diagnostic": true,
+      "threads": 1,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 333.2954,
+      "first": {
+        "WallMs": 1008.8421,
+        "CpuPercent": 24.587284273723313,
+        "ManagedBytes": 54080,
+        "NativeAllocations": 61374,
+        "NativeBytes": 288494040,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 1005.1017,
+            "ProcessingMs": 997.0368,
+            "QueueAndDispatchMs": 8.06490000000008,
+            "Rtf": 0.14705557522123894
+          },
+          {
+            "LatencyMs": 999.7558,
+            "ProcessingMs": 997.013,
+            "QueueAndDispatchMs": 2.7427999999999884,
+            "Rtf": 0.14705206489675515
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 1051.4902,
+          "CpuPercent": 25.076018302405483,
+          "ManagedBytes": 9872,
+          "NativeAllocations": 61349,
+          "NativeBytes": 271591372,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1045.0453,
+              "ProcessingMs": 1044.963,
+              "QueueAndDispatchMs": 0.08230000000003201,
+              "Rtf": 0.1541243362831858
+            },
+            {
+              "LatencyMs": 1051.4112,
+              "ProcessingMs": 1051.3677,
+              "QueueAndDispatchMs": 0.04349999999999454,
+              "Rtf": 0.15506898230088495
+            }
+          ]
+        },
+        {
+          "WallMs": 1072.8803,
+          "CpuPercent": 24.940165738899296,
+          "ManagedBytes": 8992,
+          "NativeAllocations": 61353,
+          "NativeBytes": 271641656,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1072.8636,
+              "ProcessingMs": 1072.5092,
+              "QueueAndDispatchMs": 0.35439999999994143,
+              "Rtf": 0.158187197640118
+            },
+            {
+              "LatencyMs": 1066.591,
+              "ProcessingMs": 1066.5492,
+              "QueueAndDispatchMs": 0.04179999999996653,
+              "Rtf": 0.15730814159292034
+            }
+          ]
+        },
+        {
+          "WallMs": 975.922,
+          "CpuPercent": 24.81627630076994,
+          "ManagedBytes": 8992,
+          "NativeAllocations": 61392,
+          "NativeBytes": 272999328,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 948.4459,
+              "ProcessingMs": 948.3784,
+              "QueueAndDispatchMs": 0.06749999999999545,
+              "Rtf": 0.13987882005899704
+            },
+            {
+              "LatencyMs": 975.8783,
+              "ProcessingMs": 975.8465,
+              "QueueAndDispatchMs": 0.031799999999975626,
+              "Rtf": 0.1439301622418879
+            }
+          ]
+        },
+        {
+          "WallMs": 1082.4892,
+          "CpuPercent": 23.81663484494811,
+          "ManagedBytes": 8992,
+          "NativeAllocations": 61366,
+          "NativeBytes": 278007376,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1030.9577,
+              "ProcessingMs": 1030.8828,
+              "QueueAndDispatchMs": 0.0748999999998432,
+              "Rtf": 0.15204761061946903
+            },
+            {
+              "LatencyMs": 1082.4493,
+              "ProcessingMs": 1082.4021,
+              "QueueAndDispatchMs": 0.04719999999997526,
+              "Rtf": 0.1596463274336283
+            }
+          ]
+        },
+        {
+          "WallMs": 1060.4687,
+          "CpuPercent": 24.311184290493443,
+          "ManagedBytes": 15184,
+          "NativeAllocations": 61423,
+          "NativeBytes": 290140236,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 1035.7678,
+              "ProcessingMs": 1035.4139,
+              "QueueAndDispatchMs": 0.35390000000006694,
+              "Rtf": 0.1527159144542773
+            },
+            {
+              "LatencyMs": 1060.2287,
+              "ProcessingMs": 1060.1497,
+              "QueueAndDispatchMs": 0.07899999999995089,
+              "Rtf": 0.15636426253687313
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 110981120,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": true,
+      "threads": 1,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 376.3897,
+      "first": {
+        "WallMs": 1226.1265,
+        "CpuPercent": 22.619505409923036,
+        "ManagedBytes": 43120,
+        "NativeAllocations": 61381,
+        "NativeBytes": 287141764,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 1222.2791,
+            "ProcessingMs": 1213.8622,
+            "QueueAndDispatchMs": 8.416899999999941,
+            "Rtf": 0.1790357227138643
+          },
+          {
+            "LatencyMs": 1203.4361,
+            "ProcessingMs": 1173.2186,
+            "QueueAndDispatchMs": 30.217499999999973,
+            "Rtf": 0.17304109144542773
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 787.6044,
+          "CpuPercent": 26.038214743340692,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 61352,
+          "NativeBytes": 277291588,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 787.5789,
+              "ProcessingMs": 787.4555,
+              "QueueAndDispatchMs": 0.12339999999994689,
+              "Rtf": 0.11614387905604719
+            },
+            {
+              "LatencyMs": 781.5373,
+              "ProcessingMs": 781.4884,
+              "QueueAndDispatchMs": 0.048900000000003274,
+              "Rtf": 0.11526377581120943
+            }
+          ]
+        },
+        {
+          "WallMs": 791.1106,
+          "CpuPercent": 25.18216163454263,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 61349,
+          "NativeBytes": 285931080,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 787.5351,
+              "ProcessingMs": 787.3928,
+              "QueueAndDispatchMs": 0.14230000000009113,
+              "Rtf": 0.11613463126843658
+            },
+            {
+              "LatencyMs": 791.0396,
+              "ProcessingMs": 790.9902,
+              "QueueAndDispatchMs": 0.04939999999999145,
+              "Rtf": 0.11666522123893805
+            }
+          ]
+        },
+        {
+          "WallMs": 772.0909,
+          "CpuPercent": 25.549533740133448,
+          "ManagedBytes": 16656,
+          "NativeAllocations": 61326,
+          "NativeBytes": 270442460,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 772.0754,
+              "ProcessingMs": 771.9848,
+              "QueueAndDispatchMs": 0.0905999999999949,
+              "Rtf": 0.11386206489675514
+            },
+            {
+              "LatencyMs": 770.4713,
+              "ProcessingMs": 770.4244,
+              "QueueAndDispatchMs": 0.04690000000005057,
+              "Rtf": 0.11363191740412978
+            }
+          ]
+        },
+        {
+          "WallMs": 914.501,
+          "CpuPercent": 24.56086707395618,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 61463,
+          "NativeBytes": 321214132,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 914.4767,
+              "ProcessingMs": 914.3857,
+              "QueueAndDispatchMs": 0.09100000000000819,
+              "Rtf": 0.13486514749262538
+            },
+            {
+              "LatencyMs": 896.0841,
+              "ProcessingMs": 895.5771,
+              "QueueAndDispatchMs": 0.5070000000000618,
+              "Rtf": 0.13209101769911505
+            }
+          ]
+        },
+        {
+          "WallMs": 831.1201,
+          "CpuPercent": 24.674908596242588,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 61359,
+          "NativeBytes": 279444804,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 813.0173,
+              "ProcessingMs": 812.9089,
+              "QueueAndDispatchMs": 0.10839999999996053,
+              "Rtf": 0.11989806784660767
+            },
+            {
+              "LatencyMs": 831.0288,
+              "ProcessingMs": 830.9888,
+              "QueueAndDispatchMs": 0.04000000000007731,
+              "Rtf": 0.12256471976401179
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 117514240,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "native",
+      "diagnostic": true,
+      "threads": 4,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 255.0424,
+      "first": {
+        "WallMs": 365.3791,
+        "CpuPercent": 32.072852552321685,
+        "ManagedBytes": 33280,
+        "NativeAllocations": 33499,
+        "NativeBytes": 160761027,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 362.4819,
+            "ProcessingMs": 356.8772,
+            "QueueAndDispatchMs": 5.60469999999998,
+            "Rtf": 0.05263675516224189
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 332.842,
+          "CpuPercent": 33.4477394679758,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 33479,
+          "NativeBytes": 160782944,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 332.827,
+              "ProcessingMs": 332.7704,
+              "QueueAndDispatchMs": 0.05660000000000309,
+              "Rtf": 0.04908117994100295
+            }
+          ]
+        },
+        {
+          "WallMs": 352.9893,
+          "CpuPercent": 37.07176818107518,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 33478,
+          "NativeBytes": 160287328,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 352.974,
+              "ProcessingMs": 352.928,
+              "QueueAndDispatchMs": 0.04599999999999227,
+              "Rtf": 0.052054277286135694
+            }
+          ]
+        },
+        {
+          "WallMs": 334.5965,
+          "CpuPercent": 36.7747047563259,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 33479,
+          "NativeBytes": 160782944,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 334.5799,
+              "ProcessingMs": 334.5386,
+              "QueueAndDispatchMs": 0.0413000000000352,
+              "Rtf": 0.04934197640117993
+            }
+          ]
+        },
+        {
+          "WallMs": 345.4745,
+          "CpuPercent": 36.747466166099095,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 33479,
+          "NativeBytes": 160782944,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 345.4592,
+              "ProcessingMs": 345.4164,
+              "QueueAndDispatchMs": 0.04279999999999973,
+              "Rtf": 0.05094637168141593
+            }
+          ]
+        },
+        {
+          "WallMs": 333.8119,
+          "CpuPercent": 38.031335911032535,
+          "ManagedBytes": 4784,
+          "NativeAllocations": 33479,
+          "NativeBytes": 160782944,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 333.7972,
+              "ProcessingMs": 333.7418,
+              "QueueAndDispatchMs": 0.055399999999963256,
+              "Rtf": 0.04922445427728614
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 103997440,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": true,
+      "threads": 4,
+      "parallel": 1,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 267.5789,
+      "first": {
+        "WallMs": 369.9232,
+        "CpuPercent": 38.01464736464217,
+        "ManagedBytes": 33784,
+        "NativeAllocations": 33499,
+        "NativeBytes": 160287939,
+        "PeakConcurrent": 1,
+        "Requests": [
+          {
+            "LatencyMs": 367.2025,
+            "ProcessingMs": 363.0579,
+            "QueueAndDispatchMs": 4.1445999999999685,
+            "Rtf": 0.05354836283185841
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 354.5257,
+          "CpuPercent": 39.11475952237031,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 33478,
+          "NativeBytes": 160287328,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 354.5114,
+              "ProcessingMs": 354.444,
+              "QueueAndDispatchMs": 0.06739999999996371,
+              "Rtf": 0.05227787610619469
+            }
+          ]
+        },
+        {
+          "WallMs": 376.5997,
+          "CpuPercent": 31.635878892096834,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 33476,
+          "NativeBytes": 159859384,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 376.5862,
+              "ProcessingMs": 376.5159,
+              "QueueAndDispatchMs": 0.07030000000003156,
+              "Rtf": 0.0555333185840708
+            }
+          ]
+        },
+        {
+          "WallMs": 445.1062,
+          "CpuPercent": 39.491979666875004,
+          "ManagedBytes": 11712,
+          "NativeAllocations": 33479,
+          "NativeBytes": 160782944,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 445.0927,
+              "ProcessingMs": 445.0347,
+              "QueueAndDispatchMs": 0.057999999999992724,
+              "Rtf": 0.06563933628318584
+            }
+          ]
+        },
+        {
+          "WallMs": 354.5919,
+          "CpuPercent": 29.743699729181632,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 33475,
+          "NativeBytes": 159580536,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 354.5736,
+              "ProcessingMs": 354.5018,
+              "QueueAndDispatchMs": 0.07179999999999609,
+              "Rtf": 0.052286401179940996
+            }
+          ]
+        },
+        {
+          "WallMs": 449.3553,
+          "CpuPercent": 31.72948555408159,
+          "ManagedBytes": 5520,
+          "NativeAllocations": 33476,
+          "NativeBytes": 159827640,
+          "PeakConcurrent": 1,
+          "Requests": [
+            {
+              "LatencyMs": 449.3388,
+              "ProcessingMs": 449.2653,
+              "QueueAndDispatchMs": 0.07349999999996726,
+              "Rtf": 0.0662633185840708
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 104669184,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "native",
+      "diagnostic": true,
+      "threads": 4,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 349.6589,
+      "first": {
+        "WallMs": 730.4652,
+        "CpuPercent": 48.930719081483964,
+        "ManagedBytes": 56552,
+        "NativeAllocations": 66984,
+        "NativeBytes": 338620771,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 727.5556,
+            "ProcessingMs": 721.8978,
+            "QueueAndDispatchMs": 5.657800000000066,
+            "Rtf": 0.10647460176991148
+          },
+          {
+            "LatencyMs": 708.5426,
+            "ProcessingMs": 705.4966,
+            "QueueAndDispatchMs": 3.046000000000049,
+            "Rtf": 0.10405554572271385
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 662.138,
+          "CpuPercent": 48.96543469790285,
+          "ManagedBytes": 9872,
+          "NativeAllocations": 66943,
+          "NativeBytes": 312390728,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 662.0998,
+              "ProcessingMs": 662.0125,
+              "QueueAndDispatchMs": 0.08729999999991378,
+              "Rtf": 0.0976419616519174
+            },
+            {
+              "LatencyMs": 604.8379,
+              "ProcessingMs": 604.7905,
+              "QueueAndDispatchMs": 0.047400000000038744,
+              "Rtf": 0.08920213864306782
+            }
+          ]
+        },
+        {
+          "WallMs": 607.9374,
+          "CpuPercent": 48.833152887122914,
+          "ManagedBytes": 13168,
+          "NativeAllocations": 66937,
+          "NativeBytes": 316068008,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 591.2325,
+              "ProcessingMs": 591.1394,
+              "QueueAndDispatchMs": 0.09309999999993579,
+              "Rtf": 0.08718870206489675
+            },
+            {
+              "LatencyMs": 607.8169,
+              "ProcessingMs": 607.4276,
+              "QueueAndDispatchMs": 0.3893000000000484,
+              "Rtf": 0.08959109144542772
+            }
+          ]
+        },
+        {
+          "WallMs": 632.1688,
+          "CpuPercent": 46.65239331646864,
+          "ManagedBytes": 8992,
+          "NativeAllocations": 66927,
+          "NativeBytes": 330638596,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 632.1554,
+              "ProcessingMs": 632.097,
+              "QueueAndDispatchMs": 0.058400000000006,
+              "Rtf": 0.09322964601769912
+            },
+            {
+              "LatencyMs": 628.5882,
+              "ProcessingMs": 628.5517,
+              "QueueAndDispatchMs": 0.036500000000046384,
+              "Rtf": 0.09270674041297934
+            }
+          ]
+        },
+        {
+          "WallMs": 596.0797,
+          "CpuPercent": 46.527964297391776,
+          "ManagedBytes": 8992,
+          "NativeAllocations": 66949,
+          "NativeBytes": 327048984,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 541.0005,
+              "ProcessingMs": 540.4535,
+              "QueueAndDispatchMs": 0.5470000000000255,
+              "Rtf": 0.07971290560471975
+            },
+            {
+              "LatencyMs": 596.0369,
+              "ProcessingMs": 595.9893,
+              "QueueAndDispatchMs": 0.04759999999998854,
+              "Rtf": 0.08790402654867255
+            }
+          ]
+        },
+        {
+          "WallMs": 581.9633,
+          "CpuPercent": 45.97852218516185,
+          "ManagedBytes": 8992,
+          "NativeAllocations": 66930,
+          "NativeBytes": 319323700,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 581.9473,
+              "ProcessingMs": 581.2885,
+              "QueueAndDispatchMs": 0.658800000000042,
+              "Rtf": 0.08573576696165192
+            },
+            {
+              "LatencyMs": 496.8521,
+              "ProcessingMs": 496.8137,
+              "QueueAndDispatchMs": 0.03840000000002419,
+              "Rtf": 0.07327635693215338
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 114196480,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    },
+    {
+      "path": "sdk",
+      "diagnostic": true,
+      "threads": 4,
+      "parallel": 2,
+      "input": "tests/fixtures/speech/fa/neyshekar_054756.wav",
+      "seconds": 6.78,
+      "inputHash": "AA87D69B89A2FE36B4AE86D398BE9C6A5F30AB1F58D7C256CA701F7E694278B8",
+      "modelHash": "A80A02AD9EBF8D07B44AB748F7117A76406DAB060B4DB24D919095E4AAB18D8E",
+      "vadHash": "F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31",
+      "dllHash": "EDA4B6B6557A6823185EC1AF2A5F43D99DC0A9910DF739ACDE66426862AE285B",
+      "runtime": ".NET 10.0.13",
+      "processorCount": 8,
+      "initializationMs": 286.9523,
+      "first": {
+        "WallMs": 570.3705,
+        "CpuPercent": 49.31005372823454,
+        "ManagedBytes": 47760,
+        "NativeAllocations": 66947,
+        "NativeBytes": 318211107,
+        "PeakConcurrent": 2,
+        "Requests": [
+          {
+            "LatencyMs": 566.8966,
+            "ProcessingMs": 562.3842,
+            "QueueAndDispatchMs": 4.512400000000071,
+            "Rtf": 0.08294752212389381
+          },
+          {
+            "LatencyMs": 563.2178,
+            "ProcessingMs": 561.1561,
+            "QueueAndDispatchMs": 2.0616999999999734,
+            "Rtf": 0.08276638643067848
+          }
+        ]
+      },
+      "batches": [
+        {
+          "WallMs": 561.9589,
+          "CpuPercent": 51.090813758799804,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 66959,
+          "NativeBytes": 340289196,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 555.1295,
+              "ProcessingMs": 555.0395,
+              "QueueAndDispatchMs": 0.09000000000003183,
+              "Rtf": 0.08186423303834808
+            },
+            {
+              "LatencyMs": 561.9218,
+              "ProcessingMs": 561.8506,
+              "QueueAndDispatchMs": 0.07119999999997617,
+              "Rtf": 0.08286882005899704
+            }
+          ]
+        },
+        {
+          "WallMs": 689.9828,
+          "CpuPercent": 44.441778113889214,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 66956,
+          "NativeBytes": 327097400,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 689.9516,
+              "ProcessingMs": 689.4868,
+              "QueueAndDispatchMs": 0.46479999999996835,
+              "Rtf": 0.10169421828908555
+            },
+            {
+              "LatencyMs": 620.5478,
+              "ProcessingMs": 619.8531,
+              "QueueAndDispatchMs": 0.6947000000000116,
+              "Rtf": 0.09142376106194691
+            }
+          ]
+        },
+        {
+          "WallMs": 588.4322,
+          "CpuPercent": 45.14113945497884,
+          "ManagedBytes": 16656,
+          "NativeAllocations": 66957,
+          "NativeBytes": 319596272,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 588.4063,
+              "ProcessingMs": 588.2438,
+              "QueueAndDispatchMs": 0.16250000000002274,
+              "Rtf": 0.08676162241887905
+            },
+            {
+              "LatencyMs": 479.8001,
+              "ProcessingMs": 479.6822,
+              "QueueAndDispatchMs": 0.11789999999996326,
+              "Rtf": 0.07074958702064897
+            }
+          ]
+        },
+        {
+          "WallMs": 566.6916,
+          "CpuPercent": 42.392436203395285,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 66934,
+          "NativeBytes": 329337496,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 538.601,
+              "ProcessingMs": 538.5132,
+              "QueueAndDispatchMs": 0.08780000000001564,
+              "Rtf": 0.07942672566371682
+            },
+            {
+              "LatencyMs": 566.6447,
+              "ProcessingMs": 566.6061,
+              "QueueAndDispatchMs": 0.03859999999997399,
+              "Rtf": 0.08357022123893805
+            }
+          ]
+        },
+        {
+          "WallMs": 668.9972,
+          "CpuPercent": 46.71170522088882,
+          "ManagedBytes": 10464,
+          "NativeAllocations": 66944,
+          "NativeBytes": 327159484,
+          "PeakConcurrent": 2,
+          "Requests": [
+            {
+              "LatencyMs": 668.9829,
+              "ProcessingMs": 668.904,
+              "QueueAndDispatchMs": 0.07889999999997599,
+              "Rtf": 0.098658407079646
+            },
+            {
+              "LatencyMs": 574.3562,
+              "ProcessingMs": 574.2942,
+              "QueueAndDispatchMs": 0.06199999999989814,
+              "Rtf": 0.08470415929203541
+            }
+          ]
+        }
+      ],
+      "peakWorkingSetBytes": 117968896,
+      "transcript": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی."
+    }
+  ]
+}

@@ -3,8 +3,8 @@
 Each language folder contains its own provenance, terms and references.
 Use the [model inventory](../../../models/README.md) to select a compatible pack.
 
-- [Persian](fa/README.md) — Formal and conversational speech.
-- [English](en/README.md) — A speech and two real meeting excerpts.
+- [Persian](fa/README.md) — Formal and conversational speech plus a Persian–English interview.
+- [English](en/README.md) — A speech, a full meeting and three meeting excerpts.
 - [German](de/README.md) and [Italian](it/README.md) — Sentence recordings with references.
 - [Arabic](ar/README.md) — A spoken command with labeled keywords.
 

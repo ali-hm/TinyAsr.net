@@ -35,7 +35,7 @@ while accepted requests finish on their original model.
 The [streaming API](../../specs/005-streaming-voice-activity/quickstart.md)
 provides independent sessions and ordered updates with required Silero VAD.
 The [speech fixtures](../../tests/fixtures/speech/README.md) include all five
-languages and two English meetings. [Spec 009](../../specs/009-tinylid-language-detection/spec.md)
+languages, two English meetings and a Persian–English interview. [Spec 009](../../specs/009-tinylid-language-detection/spec.md)
 defines optional TinyLID detection and mixed-language transcription.
 
 Build with `dotnet build TinyAsr.NET.sln -c Release`. Run the test executables
@@ -46,3 +46,8 @@ Run `pwsh -NoProfile -File scripts/build-native.ps1` to rebuild the DLL.
 Run `python tests/native/smoke.py` with the local models to repeat the offline check.
 
 Use `git status --short` to inspect local changes and `git ls-files` to list tracked files. For documentation changes, verify the referenced paths and review the changed files.
+
+
+[Spec 006](../../specs/006-integration-cpu-benchmarks/verification.md) records
+the accuracy baseline, one-hour test and native versus SDK benchmarks.
+Use `--meetings`, `--quality`, `--stream` or `--long` with the integration runner.

@@ -6,6 +6,11 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added a full four-speaker AMI meeting, a three-minute meeting excerpt and
+  a Persian–English interview with source credits in the speech fixtures.
+- Added [accuracy and CPU measurements](../specs/006-integration-cpu-benchmarks/verification.md)
+  for real speech, including an hour of Persian audio and two concurrent requests.
+
 - Added native live sessions with provisional updates, timed words and
   final transcript replay. See the [streaming guide](../specs/005-streaming-voice-activity/quickstart.md).
 

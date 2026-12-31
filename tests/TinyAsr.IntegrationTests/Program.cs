@@ -5,6 +5,56 @@ using TinyAsr.NET;
 using TinyAsr.NET.Native;
 
 Console.OutputEncoding = Encoding.UTF8;
+if (args.FirstOrDefault() == "--benchmark")
+{
+    await Benchmark.RunAsync(args[1..]);
+    return;
+}
+var required = new List<string> { Path.Combine(AppContext.BaseDirectory, "tinyasr.dll") };
+if (args.Contains("--meetings"))
+{
+    required.AddRange(["models/en-ru-uk/model.tzf", "models/en-ru-uk/silero_vad.onnx"]);
+}
+else
+{
+    required.AddRange(["models/fa/model.tzf", "models/fa/silero_vad.onnx"]);
+    if (!args.Contains("--quality") && !args.Contains("--stream"))
+        required.Add("tests/native/fixtures/persian-digits.wav");
+}
+var missing = required.Where(path => !File.Exists(path)).ToArray();
+if (missing.Length != 0)
+{
+    var suite = args.Contains("--stream") ? "streaming and VAD" :
+        args.Contains("--quality") ? "corpus accuracy" :
+        args.Contains("--meetings") ? "meetings" :
+        "Persian recognition, reuse, cancellation, disposal, concurrency and pack switching";
+    Console.Error.WriteLine($"SKIP {suite}. Missing {string.Join(", ", missing)}. Required validation outstanding.");
+    Environment.ExitCode = 2;
+    return;
+}
+if (args.Contains("--meetings"))
+{
+    await using var meetingEngine = await TinyAsrEngine.CreateAsync(new()
+    {
+        ModelPath = ModelCatalog.ResolvePath("models", "en"), Language = "en", Threads = 4
+    });
+    foreach (var name in new[] { "ami-es2002a-full", "ami-es2002b-3min" })
+    {
+        var path = $"tests/fixtures/speech/en/{name}";
+        var result = await meetingEngine.TranscribeFileAsync(path + ".wav");
+        var annotations = File.ReadLines(path + ".tsv").Skip(1).Select(line => line.Split('\t')).ToArray();
+        var speakers = annotations.Select(row => row[2]).Distinct().Count();
+        Check(speakers >= 3 && result.Segments.Count > 0 && result.AudioDuration.TotalMinutes >= 3, name);
+        Console.WriteLine($"PASS {name} {result.AudioDuration}, {speakers} reference speakers, {result.Segments.Count} recognized words");
+        Console.WriteLine(result.Text[..Math.Min(result.Text.Length, 120)]);
+    }
+    return;
+}
+if (args.Contains("--quality"))
+{
+    await Accuracy.RunAsync("specs/006-integration-cpu-benchmarks/quality.json");
+    return;
+}
 if (args.Contains("--stream"))
 {
     await StreamingTests.RunAsync();
@@ -135,6 +185,9 @@ try
 
         if (args.Contains("--long"))
         {
+            using var process = System.Diagnostics.Process.GetCurrentProcess();
+            process.Refresh();
+            Console.WriteLine($"Short peak process working set {process.PeakWorkingSet64}, transcript UTF-8 bytes {Encoding.UTF8.GetByteCount(first.Text)}");
             var hour = Path.Combine(scratch.FullName, "hour.wav");
             WriteWav(hour, data, 16000, 1, 180);
             var prior = engine.PeakAudioBufferBytes;
@@ -145,6 +198,8 @@ try
             Check(engine.PeakAudioBufferBytes == prior, "Long file increased the audio buffer bound");
             Console.WriteLine($"PASS one-hour WAV, {longRun.Segments.Count} words, {longRun.ProcessingDuration}");
             Console.WriteLine($"PCM16 mono buffers {shortBufferBytes} bytes, peak across formats {prior} bytes");
+            process.Refresh();
+            Console.WriteLine($"Hour peak process working set {process.PeakWorkingSet64}, transcript UTF-8 bytes {Encoding.UTF8.GetByteCount(longRun.Text)}");
         }
         Check(ModelHandle.Loads == loads + 1 && ModelHandle.Releases == releases, "Unexpected reload");
     }

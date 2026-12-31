@@ -1,0 +1,681 @@
+{
+  "revision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+  "clips": [
+    {
+      "File": "mana-217-142.wav",
+      "Category": "formal",
+      "Reference": "از خدمات آیرا استفاده می‌کنم.",
+      "Text": "از خدمات آیرو استفاده می‌کنم.",
+      "Raw": {
+        "WordErrors": 1,
+        "Words": 5,
+        "CharacterErrors": 1,
+        "Characters": 29
+      },
+      "Normalized": {
+        "WordErrors": 1,
+        "Words": 5,
+        "CharacterErrors": 1,
+        "Characters": 27
+      }
+    },
+    {
+      "File": "mana-37-72.wav",
+      "Category": "formal",
+      "Reference": "در امور خود به استقلال دست یابند. او هر سال کتاب‌های بریل را تهیه می‌کند",
+      "Text": "در امور خود به استقلال دست یابند. او در سال کتاب‌های بریل را تهیه می‌کند.",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 15,
+        "CharacterErrors": 2,
+        "Characters": 72
+      },
+      "Normalized": {
+        "WordErrors": 1,
+        "Words": 15,
+        "CharacterErrors": 1,
+        "Characters": 69
+      }
+    },
+    {
+      "File": "mana-379-46.wav",
+      "Category": "formal",
+      "Reference": "و در نظر بگیرید. تفکر انتقادی در مورد کنجکاوی، انعطاف‌پذیری و حفظ ذهن باز است؛",
+      "Text": "و در نظر بگیرید تفکر انتقادی در مورد کنجکاوی، انعطاف‌پذیری و حفظ ذهن باز است.",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 15,
+        "CharacterErrors": 2,
+        "Characters": 78
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 15,
+        "CharacterErrors": 0,
+        "Characters": 74
+      }
+    },
+    {
+      "File": "mana-40-87.wav",
+      "Category": "formal",
+      "Reference": "این اختلال، در زمره اختلالات خواب به شمار نمی‌رود؛",
+      "Text": "این اختلال در زمره اختلالات خواب به شمار نمی‌رود.",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 9,
+        "CharacterErrors": 2,
+        "Characters": 50
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 9,
+        "CharacterErrors": 0,
+        "Characters": 47
+      }
+    },
+    {
+      "File": "mana-475-119.wav",
+      "Category": "formal",
+      "Reference": "بااین‌حال، هر دوی ما هر کاری که قادر باشیم، برای خانواده‌هایمان انجام می‌دهیم. با اینکه آن‌ها",
+      "Text": "با این حال، هر دوی ما هر کاری که قادر باشیم برای خانواده‌هایمان انجام می‌دهیم با اینکه آنها",
+      "Raw": {
+        "WordErrors": 6,
+        "Words": 16,
+        "CharacterErrors": 5,
+        "Characters": 93
+      },
+      "Normalized": {
+        "WordErrors": 3,
+        "Words": 16,
+        "CharacterErrors": 2,
+        "Characters": 86
+      }
+    },
+    {
+      "File": "mana-48-76.wav",
+      "Category": "formal",
+      "Reference": "فایل صوتی آن نیز فراهم‌شده است، – تدریس به همکاران آموزشی در حوزه آسیب بینایی در سطح کشور، و تخصص در آموزش به کودکان نابینا-ناشنوا را",
+      "Text": "فایل صوتی آن نیز فراهم شده است. تدریس به همکاران آموزشی در حوزه آسیب بینایی در سطح کشور و تخصص در آموزش به کودکان نابینا ناشنوا را دارد.",
+      "Raw": {
+        "WordErrors": 7,
+        "Words": 26,
+        "CharacterErrors": 12,
+        "Characters": 133
+      },
+      "Normalized": {
+        "WordErrors": 5,
+        "Words": 25,
+        "CharacterErrors": 7,
+        "Characters": 127
+      }
+    },
+    {
+      "File": "mana-549-26.wav",
+      "Category": "formal",
+      "Reference": "استفاده ابزاری مخاطب اصلی و واقعی بعضی ضرب‌المثل‌ها نابینایان نیستند،",
+      "Text": "استفاده ابزاری، مخاطب اصلی و واقعی بعضی ضرب‌المثل‌ها نابینایان نیستند.",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 10,
+        "CharacterErrors": 2,
+        "Characters": 69
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 10,
+        "CharacterErrors": 0,
+        "Characters": 66
+      }
+    },
+    {
+      "File": "mana-77-49.wav",
+      "Category": "formal",
+      "Reference": "از صحبت‌های شما به این نتیجه می‌رسیم که وجود الگوهای عملی برای شما بسیار تأثیرگذار بوده است؛",
+      "Text": "از صحبت‌های شما به این نتیجه می‌رسیم که وجود الگوهای عملی برای شما بسیار تاثیرگذار بوده است.",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 17,
+        "CharacterErrors": 2,
+        "Characters": 92
+      },
+      "Normalized": {
+        "WordErrors": 1,
+        "Words": 17,
+        "CharacterErrors": 1,
+        "Characters": 89
+      }
+    },
+    {
+      "File": "neyshekar_000112.wav",
+      "Category": "numbers",
+      "Reference": "برای مهمونی شب عید جمعا ۲۰ نفر قراره بیان.",
+      "Text": "برای مهمونی شب عید جمعا ۲۰ نفر قراره بیان.",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 9,
+        "CharacterErrors": 0,
+        "Characters": 42
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 9,
+        "CharacterErrors": 0,
+        "Characters": 41
+      }
+    },
+    {
+      "File": "neyshekar_000141.wav",
+      "Category": "numbers",
+      "Reference": "نیچه در ۱۸ سالگی به ایمان خود شک کرد.",
+      "Text": "در ۱۸ سالگی به ایمان خود شک کرد.",
+      "Raw": {
+        "WordErrors": 1,
+        "Words": 9,
+        "CharacterErrors": 5,
+        "Characters": 37
+      },
+      "Normalized": {
+        "WordErrors": 1,
+        "Words": 9,
+        "CharacterErrors": 5,
+        "Characters": 36
+      }
+    },
+    {
+      "File": "neyshekar_000204.wav",
+      "Category": "names",
+      "Reference": "مریم بهتر از من با اینترنت و ثبت‌نام سر درمی‌اره.",
+      "Text": "مریم بهتر از من با اینترنت و ثبت‌نام سر در میاره.",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 10,
+        "CharacterErrors": 2,
+        "Characters": 49
+      },
+      "Normalized": {
+        "WordErrors": 2,
+        "Words": 10,
+        "CharacterErrors": 1,
+        "Characters": 46
+      }
+    },
+    {
+      "File": "neyshekar_000986.wav",
+      "Category": "code-switching",
+      "Reference": "دوستان این قسمت وقتی پرداخت داشتیم برا رزرو خوابگاه دانشگاه باید بزنیم yes؟",
+      "Text": "دوستان، این قسمت وقتی پرداخت داشتیم برای رزرو خوابگاه دانشگاه باید بزنیم؟",
+      "Raw": {
+        "WordErrors": 4,
+        "Words": 13,
+        "CharacterErrors": 6,
+        "Characters": 75
+      },
+      "Normalized": {
+        "WordErrors": 2,
+        "Words": 13,
+        "CharacterErrors": 5,
+        "Characters": 74
+      }
+    },
+    {
+      "File": "neyshekar_002127.wav",
+      "Category": "code-switching",
+      "Reference": "چرا می‌گن MBA انتخاب نکنیم؟",
+      "Text": "چرا می‌گن ام‌بی‌ای انتخاب نکنیم؟",
+      "Raw": {
+        "WordErrors": 1,
+        "Words": 5,
+        "CharacterErrors": 8,
+        "Characters": 27
+      },
+      "Normalized": {
+        "WordErrors": 1,
+        "Words": 5,
+        "CharacterErrors": 6,
+        "Characters": 25
+      }
+    },
+    {
+      "File": "neyshekar_003343.wav",
+      "Category": "code-switching",
+      "Reference": "راهی هست بتونیم مصاحبه یا مذاکره کرد و GRE رو از سر باز کرد؟",
+      "Text": "راهی هست بتونه مصاحبه یا مذاکره کرد و GRE را از سر باز کرد؟",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 14,
+        "CharacterErrors": 3,
+        "Characters": 60
+      },
+      "Normalized": {
+        "WordErrors": 2,
+        "Words": 14,
+        "CharacterErrors": 3,
+        "Characters": 59
+      }
+    },
+    {
+      "File": "neyshekar_010274.wav",
+      "Category": "code-switching",
+      "Reference": "دوستان سلام، PR انگلیس چند ساله‌ست؟",
+      "Text": "دوستان سلام. پی‌آر انگلیس چند ساله است؟",
+      "Raw": {
+        "WordErrors": 4,
+        "Words": 6,
+        "CharacterErrors": 8,
+        "Characters": 35
+      },
+      "Normalized": {
+        "WordErrors": 3,
+        "Words": 6,
+        "CharacterErrors": 6,
+        "Characters": 32
+      }
+    },
+    {
+      "File": "neyshekar_022868.wav",
+      "Category": "formal",
+      "Reference": "همچنین، می‌توانند توافق کنند که اگر یکی‌از طرفین بدون دلیل موجه از ادامه تحصیل خودداری کند، این موضوع می‌تواند منجر به فسخ عقد شود.",
+      "Text": "همچنین می‌توانند توافق کنند که اگر یکی از طرفین بدون دلیل موجه از ادامه تحصیل خودداری کند، این موضوع می‌تواند منجر به فسخ عقد شود.",
+      "Raw": {
+        "WordErrors": 3,
+        "Words": 24,
+        "CharacterErrors": 2,
+        "Characters": 131
+      },
+      "Normalized": {
+        "WordErrors": 2,
+        "Words": 24,
+        "CharacterErrors": 1,
+        "Characters": 125
+      }
+    },
+    {
+      "File": "neyshekar_026145.wav",
+      "Category": "conversational",
+      "Reference": "و صبح با صدای پرنده‌ها و یه غذای سنتی بیدار بشی.",
+      "Text": "و صبح با صدای پرنده‌ها و یه غذای سنتی بیدار بشی.",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 11,
+        "CharacterErrors": 0,
+        "Characters": 48
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 11,
+        "CharacterErrors": 0,
+        "Characters": 46
+      }
+    },
+    {
+      "File": "neyshekar_027405.wav",
+      "Category": "formal",
+      "Reference": "شاید این آخرین روزی بود که او می‌توانست به دیدن کلاغ‌ها برود.",
+      "Text": "شاید این آخرین روزی بود که او می‌توانست به دیدن کلاغ‌ها برود.",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 12,
+        "CharacterErrors": 0,
+        "Characters": 61
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 12,
+        "CharacterErrors": 0,
+        "Characters": 58
+      }
+    },
+    {
+      "File": "neyshekar_032732.wav",
+      "Category": "formal",
+      "Reference": "حمایت خانواده و دوستان نیز بسیار حیاتی است.",
+      "Text": "حمایت خانواده و دوستان نیز بسیار حیاتی است.",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 8,
+        "CharacterErrors": 0,
+        "Characters": 43
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 8,
+        "CharacterErrors": 0,
+        "Characters": 42
+      }
+    },
+    {
+      "File": "neyshekar_036803.wav",
+      "Category": "formal",
+      "Reference": "وقتی مستندساز اولین لقمه را خورد، چشمانش از حیرت برق زد.",
+      "Text": "وقتی مستندساز اولین لقمه را خورد، چشمانش از حیرت برق زد.",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 11,
+        "CharacterErrors": 0,
+        "Characters": 56
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 11,
+        "CharacterErrors": 0,
+        "Characters": 54
+      }
+    },
+    {
+      "File": "neyshekar_046787.wav",
+      "Category": "formal",
+      "Reference": "بارتون از ایران تا ترکیه کمتر هست.",
+      "Text": "بارتون از ایران تا ترکیه کمتر است.",
+      "Raw": {
+        "WordErrors": 1,
+        "Words": 7,
+        "CharacterErrors": 1,
+        "Characters": 34
+      },
+      "Normalized": {
+        "WordErrors": 1,
+        "Words": 7,
+        "CharacterErrors": 1,
+        "Characters": 33
+      }
+    },
+    {
+      "File": "neyshekar_047788.wav",
+      "Category": "conversational",
+      "Reference": "شنیدی که ممکنه قیمتا بازم بره بالا؟",
+      "Text": "شنیدی که ممکنه قیمتا بازم بره بالا؟",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 7,
+        "CharacterErrors": 0,
+        "Characters": 35
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 7,
+        "CharacterErrors": 0,
+        "Characters": 34
+      }
+    },
+    {
+      "File": "neyshekar_049054.wav",
+      "Category": "conversational",
+      "Reference": "مادرت از اینکه اینجا کار ساختمون می‌کنی راضیه؟",
+      "Text": "مادرت از اینکه اینجا کار ساختمون می‌کنی راضیه؟",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 8,
+        "CharacterErrors": 0,
+        "Characters": 46
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 8,
+        "CharacterErrors": 0,
+        "Characters": 44
+      }
+    },
+    {
+      "File": "neyshekar_054756.wav",
+      "Category": "names",
+      "Reference": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی.",
+      "Text": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی.",
+      "Raw": {
+        "WordErrors": 0,
+        "Words": 11,
+        "CharacterErrors": 0,
+        "Characters": 51
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 11,
+        "CharacterErrors": 0,
+        "Characters": 50
+      }
+    },
+    {
+      "File": "neyshekar_054756.wav",
+      "Category": "noise",
+      "Reference": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی.",
+      "Text": "پسر دومم آرمان دبیرستانی است و دلش پر از شعور جوانی",
+      "Raw": {
+        "WordErrors": 2,
+        "Words": 11,
+        "CharacterErrors": 2,
+        "Characters": 51
+      },
+      "Normalized": {
+        "WordErrors": 1,
+        "Words": 11,
+        "CharacterErrors": 1,
+        "Characters": 50
+      }
+    },
+    {
+      "File": "neyshekar_056004.wav",
+      "Category": "names",
+      "Reference": "گاهی شهرزاد برای آرش کتاب می‌برد.",
+      "Text": "گاهی شهرزاد برای آرش کتاب می‌برد",
+      "Raw": {
+        "WordErrors": 1,
+        "Words": 6,
+        "CharacterErrors": 1,
+        "Characters": 33
+      },
+      "Normalized": {
+        "WordErrors": 0,
+        "Words": 6,
+        "CharacterErrors": 0,
+        "Characters": 31
+      }
+    }
+  ],
+  "groups": [
+    {
+      "category": "formal",
+      "clips": 13,
+      "raw": {
+        "words": 175,
+        "chars": 941,
+        "wordErrors": 28,
+        "characterErrors": 31,
+        "wer": 0.16,
+        "cer": 0.03294367693942614
+      },
+      "normalized": {
+        "words": 174,
+        "chars": 897,
+        "wordErrors": 14,
+        "characterErrors": 14,
+        "wer": 0.08045977011494253,
+        "cer": 0.01560758082497213
+      }
+    },
+    {
+      "category": "numbers",
+      "clips": 2,
+      "raw": {
+        "words": 18,
+        "chars": 79,
+        "wordErrors": 1,
+        "characterErrors": 5,
+        "wer": 0.05555555555555555,
+        "cer": 0.06329113924050633
+      },
+      "normalized": {
+        "words": 18,
+        "chars": 77,
+        "wordErrors": 1,
+        "characterErrors": 5,
+        "wer": 0.05555555555555555,
+        "cer": 0.06493506493506493
+      }
+    },
+    {
+      "category": "names",
+      "clips": 3,
+      "raw": {
+        "words": 27,
+        "chars": 133,
+        "wordErrors": 3,
+        "characterErrors": 3,
+        "wer": 0.1111111111111111,
+        "cer": 0.022556390977443608
+      },
+      "normalized": {
+        "words": 27,
+        "chars": 127,
+        "wordErrors": 2,
+        "characterErrors": 1,
+        "wer": 0.07407407407407407,
+        "cer": 0.007874015748031496
+      }
+    },
+    {
+      "category": "code-switching",
+      "clips": 4,
+      "raw": {
+        "words": 38,
+        "chars": 197,
+        "wordErrors": 11,
+        "characterErrors": 25,
+        "wer": 0.2894736842105263,
+        "cer": 0.12690355329949238
+      },
+      "normalized": {
+        "words": 38,
+        "chars": 190,
+        "wordErrors": 8,
+        "characterErrors": 20,
+        "wer": 0.21052631578947367,
+        "cer": 0.10526315789473684
+      }
+    },
+    {
+      "category": "conversational",
+      "clips": 3,
+      "raw": {
+        "words": 26,
+        "chars": 129,
+        "wordErrors": 0,
+        "characterErrors": 0,
+        "wer": 0,
+        "cer": 0
+      },
+      "normalized": {
+        "words": 26,
+        "chars": 124,
+        "wordErrors": 0,
+        "characterErrors": 0,
+        "wer": 0,
+        "cer": 0
+      }
+    },
+    {
+      "category": "noise",
+      "clips": 1,
+      "raw": {
+        "words": 11,
+        "chars": 51,
+        "wordErrors": 2,
+        "characterErrors": 2,
+        "wer": 0.18181818181818182,
+        "cer": 0.0392156862745098
+      },
+      "normalized": {
+        "words": 11,
+        "chars": 50,
+        "wordErrors": 1,
+        "characterErrors": 1,
+        "wer": 0.09090909090909091,
+        "cer": 0.02
+      }
+    },
+    {
+      "category": "overall",
+      "clips": 26,
+      "raw": {
+        "words": 295,
+        "chars": 1530,
+        "wordErrors": 45,
+        "characterErrors": 66,
+        "wer": 0.15254237288135594,
+        "cer": 0.043137254901960784
+      },
+      "normalized": {
+        "words": 294,
+        "chars": 1465,
+        "wordErrors": 26,
+        "characterErrors": 41,
+        "wer": 0.08843537414965986,
+        "cer": 0.027986348122866895
+      }
+    }
+  ],
+  "otherLanguages": [
+    {
+      "language": "en",
+      "model": "models\\en-ru-uk\\model.tzf",
+      "name": "ami-es2002a.wav",
+      "reference": null,
+      "Text": "Hi, I'm David, and I'm supposed to be an industrial designer. Okay. And I'm Andrew, and I'm our marketing expert. I'm Greg, and I'm new to your interface. Great. Okay. So we're designing a new remote control, and, oh, I have to record he's here actually. So David, Andrew, and Craig, isn't it?",
+      "seconds": 26
+    },
+    {
+      "language": "en",
+      "model": "models\\en-ru-uk\\model.tzf",
+      "name": "ami-es2002b.wav",
+      "reference": null,
+      "Text": "That's cool. Someone turned these on. Sorry? Did someone turn these on for us? Great. Okay, everybody, all set to start the meeting. Okay, I've got half an hour for this one to discuss the functional design. All ready to go? Okay. So hopefully, while I've been working away and I've put the minutes of the last meeting in the project folder.",
+      "seconds": 30.39
+    },
+    {
+      "language": "en",
+      "model": "models\\en-ru-uk\\model.tzf",
+      "name": "jfk.wav",
+      "reference": "And so, my fellow Americans: ask not what your country can do for you--ask what you can do for your country.",
+      "Text": "And so my fellow Americans. Ask not what your country can do for you. Ask what you can do for your country.",
+      "seconds": 11
+    },
+    {
+      "language": "de",
+      "model": "models\\fr-de\\model.tzf",
+      "name": "test_de.wav",
+      "reference": "Die Werbung vermittelt einen falschen Eindruck.",
+      "Text": "Die Werbung vermittelt einen falschen Eindruck.",
+      "seconds": 3.456
+    },
+    {
+      "language": "de",
+      "model": "models\\fr-de\\model.tzf",
+      "name": "test_de_norm.wav",
+      "reference": "Meine Lieblingszahl ist 268.",
+      "Text": "Meine Lieblingszahl ist 268.",
+      "seconds": 4.5743124
+    },
+    {
+      "language": "ar",
+      "model": "models\\ar\\model.tzf",
+      "name": "hummus-simple-context_ar.wav",
+      "reference": null,
+      "Text": "الحمص أعطني خوخ.",
+      "seconds": 4.6404375
+    },
+    {
+      "language": "it",
+      "model": "models\\en-es-it-pt\\model.tzf",
+      "name": "test_it.wav",
+      "reference": "Dal passo si sale sulla vetta lungo la cresta sud.",
+      "Text": "Dal passo si sale sulla vetta lungo la cresta sud.",
+      "seconds": 4.752
+    },
+    {
+      "language": "it",
+      "model": "models\\en-es-it-pt\\model.tzf",
+      "name": "test_it_norm.wav",
+      "reference": "Il mio numero preferito è 26.",
+      "Text": "Il mio numero preferito è 26.",
+      "seconds": 2.5541875
+    }
+  ]
+}

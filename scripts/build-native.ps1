@@ -1,12 +1,15 @@
 #Requires -Version 7.0
 # Build the audited desktop C ABI without downloading the upstream model collection.
 [CmdletBinding()]
-param()
+param([switch]$ProfileAllocations)
 
 $ErrorActionPreference = 'Stop'
 $revision = 'c2e03f26442ab2e4b9e14c3919a85eede2f86d84'
 $target = 'x86_64-pc-windows-msvc'
 $destination = Join-Path $PSScriptRoot '../runtimes/win-x64/native'
+if ($ProfileAllocations) {
+    $destination = Join-Path $PSScriptRoot '../obj/profiling'
+}
 $sourceUrl = "https://raw.githubusercontent.com/dkaraush/tinyasr/$revision"
 $sourceFiles = @{
     'Cargo.toml' = '23592e87e9ab4211b50490d267fc4fa648f87811'
@@ -105,6 +108,10 @@ try {
 
     Write-Host "Building TinyASR $revision"
     Get-VerifiedSource $root
+    if ($ProfileAllocations) {
+        [IO.File]::Copy("$PSScriptRoot/../tests/native/allocations.rs", "$root/src/allocations.rs")
+        [IO.File]::AppendAllText("$root/src/lib.rs", "`nmod allocations;`n")
+    }
     cargo rustc --offline --release --lib --features c-api --crate-type cdylib --manifest-path "$root/Cargo.toml"
     if ($LASTEXITCODE -ne 0) { throw 'TinyASR shared library build failed.' }
     $dll = "$root/target/release/tinyasr.dll"

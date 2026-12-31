@@ -65,6 +65,13 @@ replay.Apply(new TinyAsrUpdate(TinyAsrUpdateKind.Replace, words, []));
 Check(replay.Text == "می‌روم، خانه", "Final replacement");
 Console.WriteLine("PASS streaming replay and replacement");
 
+Check(Accuracy.Normalize("كِتاب‌هاي ۲۵،") == "کتابهای 25", "Persian normalization");
+var score = Accuracy.Count("یک دو سه", "یک سه چهار");
+Check(score.WordErrors == 2 && score.Words == 3, "Word edit distance");
+Check(Accuracy.Count("الف", "الف").CharacterErrors == 0, "Character equality");
+Check(Accuracy.Count("🙂", "").Characters == 1, "Unicode scalar count");
+Console.WriteLine("PASS scoring and Persian normalization");
+
 var temp = Path.GetTempFileName();
 try
 {
