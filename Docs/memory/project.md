@@ -51,3 +51,8 @@ Use `git status --short` to inspect local changes and `git ls-files` to list tra
 [Spec 006](../../specs/006-integration-cpu-benchmarks/verification.md) records
 the accuracy baseline, one-hour test and native versus SDK benchmarks.
 Use `--meetings`, `--quality`, `--stream` or `--long` with the integration runner.
+
+
+The [deployment guide](../DEPLOYMENT.md) covers NuGet runtime assets for Windows
+and Linux x64, Windows embedding and native update checks. Use
+`pwsh -NoProfile -File scripts/package.ps1` to produce the verified local package.

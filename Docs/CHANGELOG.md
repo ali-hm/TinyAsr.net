@@ -6,6 +6,10 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added [NuGet packaging and deployment checks](../Docs/DEPLOYMENT.md) for
+  Windows x64 and Linux x64, optional Windows DLL embedding and verified
+  native rebuilds with a read-only upstream revision check.
+
 - Added a full four-speaker AMI meeting, a three-minute meeting excerpt and
   a Persian–English interview with source credits in the speech fixtures.
 - Added [accuracy and CPU measurements](../specs/006-integration-cpu-benchmarks/verification.md)

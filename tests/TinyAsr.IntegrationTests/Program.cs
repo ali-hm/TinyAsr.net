@@ -10,7 +10,7 @@ if (args.FirstOrDefault() == "--benchmark")
     await Benchmark.RunAsync(args[1..]);
     return;
 }
-var required = new List<string> { Path.Combine(AppContext.BaseDirectory, "tinyasr.dll") };
+var required = new List<string> { Path.Combine(AppContext.BaseDirectory, NativeLibraryResolver.LibraryName) };
 if (args.Contains("--meetings"))
 {
     required.AddRange(["models/en-ru-uk/model.tzf", "models/en-ru-uk/silero_vad.onnx"]);

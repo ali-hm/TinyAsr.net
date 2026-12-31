@@ -1,4 +1,4 @@
-"""Offline development probe for the pinned TinyASR Windows x64 DLL."""
+"""Offline development probe for the pinned TinyASR shared library."""
 
 import argparse
 import ctypes as c
@@ -16,10 +16,10 @@ SAMPLE_RATE = 16000
 REFERENCE = "یک دو سه چهار پنج شش هفت هشت نه صفر"
 
 
-def bind_native():
-    if sys.platform != "win32" or c.sizeof(c.c_void_p) != 8:
-        raise ValueError("This probe requires Windows x64 Python.")
-    api = c.CDLL(str(DLL))
+def bind_native(path):
+    if c.sizeof(c.c_void_p) != 8:
+        raise ValueError("This probe requires 64-bit Python.")
+    api = c.CDLL(str(path.resolve()))
     ptr, size, string, uint = c.c_void_p, c.c_size_t, c.c_char_p, c.c_uint32
     signatures = {
         "tinyasr_version": (uint, []),
@@ -82,7 +82,7 @@ def transcribe(api, model, wav_path, report):
 
 
 def run(args, report):
-    api = bind_native()
+    api = bind_native(args.dll)
     report["abi"] = api.tinyasr_version()
     error = c.create_string_buffer(1024)
     model = api.tinyasr_load_file(
@@ -112,6 +112,7 @@ def run(args, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wav", type=Path, nargs="?", default=FIXTURE)
+    parser.add_argument("--dll", type=Path, default=DLL, help="Staged native library.")
     parser.add_argument("--expected", help="Reference words for a custom WAV.")
     parser.add_argument("--model", type=Path, default=MODELS / "model.tzf")
     parser.add_argument("--vad", type=Path, default=MODELS / "silero_vad.onnx")
@@ -119,9 +120,9 @@ def main():
     report = dict(models_opened=0, models_released=0, contexts_opened=0, contexts_released=0)
     try:
         run(args, report)
-        for key, path in (("dll", DLL), ("model", args.model), ("vad", args.vad), ("wav", args.wav)):
+        for key, path in (("dll", args.dll), ("model", args.model), ("vad", args.vad), ("wav", args.wav)):
             with path.open("rb") as data:
-                report[key + "_sha256"] = hashlib.file_digest(data, "sha256").hexdigest()
+                report[key + "_sha256"] = hashlib.sha256(data.read()).hexdigest()
         expected = args.expected
         if expected is None and args.wav.resolve() == FIXTURE.resolve():
             expected = REFERENCE

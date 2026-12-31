@@ -1,0 +1,72 @@
+# TinyAsr.NET deployment
+
+TinyAsr.NET targets .NET 10. The package includes Windows x64 and Linux x64
+native assets. Install a compatible model and its Silero VAD file separately.
+The recognizer uses the CPU and reads local files. End users need neither the
+Rust compiler nor Python.
+
+Windows requires the x64 Visual C++ runtime including VCRUNTIME140.dll.
+Linux requires glibc 2.34 or newer and libgcc_s.so.1. macOS builds require
+verification on their target hardware before inclusion in a release.
+
+Use `NativeLibraryPath` for an explicit library. The first successful load
+fixes the library for the process. The optional Windows assembly build uses
+`-p:TinyAsrEmbedWindows=true` to embed the original DLL. Its verified copy
+is under `%LOCALAPPDATA%/TinyAsr.NET/native/<SHA-256>/tinyasr.dll`.
+An invalid cache entry stops startup. Remove that entry before retrying.
+
+## Installation and publishing
+
+Build the package from the repository root and install it from the local feed.
+
+```powershell
+pwsh -NoProfile -File scripts/package.ps1
+dotnet add package TinyAsr.NET --version 0.1.0 --source D:/projects/TinyAsr.net/obj/packages
+```
+
+Use the package command in the consumer project. The feed path above is the
+local development checkout. The model path must point to a compatible file
+with its VAD alongside it. See the [model inventory](../models/README.md).
+
+For a framework-dependent app, install the .NET 10 runtime. Self-contained
+apps include the runtime. Single-file publication requires native extraction
+and a writable per-user extraction directory. Use `DOTNET_BUNDLE_EXTRACT_BASE_DIR`
+to select a private directory. These examples use win-x64. Substitute linux-x64
+for Linux.
+
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained false
+dotnet publish -c Release -r win-x64 --self-contained true
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+```
+
+The standard package uses `runtimes/<rid>/native/`. The host supplies the
+resolved native directories. A project reference copies the matching library
+beside the app. A Windows embedded build reads its resource and publishes a
+verified copy atomically. Concurrent launches share the same digest directory.
+Old digest directories persist until removed by the user after applications exit.
+An explicit override takes precedence over both mechanisms.
+
+## Native builds and updates
+
+Build tools require Rust, a native linker and Python 3 for source verification
+and the developer smoke test. Use Python 3.10 or later. Windows also needs
+PowerShell 7, MSVC and the Windows SDK. On Linux use Bash, binutils and a C
+linker. macOS requires Apple command-line tools. The source manifest lists the
+approved revision and Git blob IDs. A check only reports upstream changes.
+
+```powershell
+pwsh -NoProfile -File scripts/build-native.ps1 -Check
+pwsh -NoProfile -File scripts/build-native.ps1 -Revision c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+```
+
+```bash
+bash scripts/build-native.sh --check
+bash scripts/build-native.sh c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+```
+
+Rebuilding requires the local Persian model, VAD and digit fixture. The script
+checks the staged binary before replacing the installed file. A new revision
+requires a fresh API audit, updated source pins and release verification.
+A different build digest requires review before packaging or embedding.
+See the [verification matrix](../specs/007-cross-platform-packaging/verification.md).

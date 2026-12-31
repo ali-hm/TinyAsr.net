@@ -27,7 +27,7 @@ internal static class NativeLibraryResolver
                 return;
             }
 
-            var path = overridePath ?? Path.Combine(AppContext.BaseDirectory, "tinyasr.dll");
+            var path = overridePath ?? ResolvePackagedPath();
             if (!File.Exists(path))
                 throw new TinyAsrException(TinyAsrError.NativeLibraryNotFound, $"TinyASR library not found at {path}.");
             try
@@ -61,6 +61,36 @@ internal static class NativeLibraryResolver
                     $"Cannot load TinyASR from {path}. Check architecture, exports and runtime dependencies. {ex.Message}", ex);
             }
         }
+    }
+
+    internal static string LibraryName => (OperatingSystem.IsWindows(), OperatingSystem.IsLinux(),
+        OperatingSystem.IsMacOS(), RuntimeInformation.ProcessArchitecture) switch
+    {
+        (true, _, _, Architecture.X64) => "tinyasr.dll",
+        (_, true, _, Architecture.X64) => "libtinyasr.so",
+        (_, _, true, Architecture.X64 or Architecture.Arm64) => "libtinyasr.dylib",
+        _ => throw new TinyAsrException(TinyAsrError.NativeLibraryNotFound,
+            $"Unsupported TinyASR target {RuntimeInformation.RuntimeIdentifier}.")
+    };
+
+    private static string ResolvePackagedPath()
+    {
+        var name = LibraryName;
+        if (OperatingSystem.IsWindows())
+        {
+            using var resource = typeof(NativeMethods).Assembly.GetManifestResourceStream(EmbeddedLibrary.Resource);
+            if (resource != null) return EmbeddedLibrary.Extract(resource);
+        }
+
+        // Portable NuGet and single-file hosts advertise their resolved native asset directories.
+        var directories = AppContext.GetData("NATIVE_DLL_SEARCH_DIRECTORIES") as string;
+        foreach (var directory in (directories ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (!Path.IsPathFullyQualified(directory)) continue;
+            var candidate = Path.Combine(directory, name);
+            if (File.Exists(candidate)) return candidate;
+        }
+        return Path.Combine(AppContext.BaseDirectory, name);
     }
 
     private static unsafe uint ReadVersion(nint candidate)

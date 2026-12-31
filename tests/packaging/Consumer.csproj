@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RestoreSources>$(MSBuildThisFileDirectory)../../obj/packages</RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TinyAsr.NET" Version="0.1.0" />
+  </ItemGroup>
+</Project>

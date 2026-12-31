@@ -1,15 +1,45 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Offline CPU speech recognition for .NET using TinyASR and separately installed model packs.</Description>
+    <Authors>Ali Hamidi</Authors>
+    <Version>0.1.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TinyAsrEmbedWindows Condition="'$(TinyAsrEmbedWindows)' == ''">false</TinyAsrEmbedWindows>
+    <TinyAsrAssetRoot>../../runtimes</TinyAsrAssetRoot>
+    <TinyAsrRid Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</TinyAsrRid>
+    <TinyAsrRid Condition="'$(TinyAsrRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</TinyAsrRid>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../models/manifest.json" LogicalName="TinyAsr.NET.models.json" />
     <InternalsVisibleTo Include="TinyAsr.Tests" />
     <InternalsVisibleTo Include="TinyAsr.IntegrationTests" />
-    <None Include="../../runtimes/win-x64/native/tinyasr.dll" Link="tinyasr.dll"
-          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="../../runtimes/win-x64/native/TinyASR-LICENSE.txt" Link="TinyASR-LICENSE.txt"
-          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../NOTICE;../../LICENSE;../../runtimes/win-x64/native/TinyASR-LICENSE.txt" Pack="true" PackagePath="/" />
+    <None Include="../../Docs/DEPLOYMENT.md" Pack="true" PackagePath="README.md" />
+
   </ItemGroup>
+  <ItemGroup Condition="'$(TinyAsrEmbedWindows)' == 'true'">
+    <EmbeddedResource Include="$(TinyAsrAssetRoot)/win-x64/native/tinyasr.dll" LogicalName="TinyAsr.NET.win-x64.tinyasr.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TinyAsrEmbedWindows)' != 'true'">
+    <None Include="$(TinyAsrAssetRoot)/win-x64/native/tinyasr.dll" Pack="true" PackagePath="runtimes/win-x64/native/" />
+    <None Include="$(TinyAsrAssetRoot)/linux-x64/native/libtinyasr.so" Pack="true" PackagePath="runtimes/linux-x64/native/" />
+    <None Update="$(TinyAsrAssetRoot)/win-x64/native/tinyasr.dll" Condition="'$(TinyAsrRid)' == 'win-x64'"
+          Link="tinyasr.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="$(TinyAsrAssetRoot)/linux-x64/native/libtinyasr.so" Condition="'$(TinyAsrRid)' == 'linux-x64'"
+          Link="libtinyasr.so" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(TinyAsrAssetRoot)/$(TinyAsrRid)/native/libtinyasr.dylib" Condition="'$(TinyAsrRid)' == 'osx-x64' Or '$(TinyAsrRid)' == 'osx-arm64'"
+          Link="libtinyasr.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="false" />
+  </ItemGroup>
+  <Target Name="VerifyEmbedding" BeforeTargets="PrepareForBuild" Condition="'$(TinyAsrEmbedWindows)' == 'true'">
+    <Error Condition="'$(TinyAsrRid)' != 'win-x64'" Text="Windows embedding requires win-x64." />
+    <GetFileHash Files="$(TinyAsrAssetRoot)/win-x64/native/tinyasr.dll">
+      <Output TaskParameter="Items" ItemName="EmbeddedDll" />
+    </GetFileHash>
+    <Error Condition="'%(EmbeddedDll.FileHash)' != '2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50'" Text="The DLL does not match the audited Windows build." />
+  </Target>
+  <Target Name="VerifyPackProfile" BeforeTargets="Pack" Condition="'$(TinyAsrEmbedWindows)' == 'true'">
+    <Error Text="Use the standard RID assets for NuGet packaging." />
+  </Target>
 </Project>
