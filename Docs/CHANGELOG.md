@@ -11,5 +11,8 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added the Windows x64 TinyASR DLL and an offline Persian WAV smoke test.
+  The [verification record](../specs/002-windows-native-inference/verification.md)
+  documents the build, inputs and results.
 - Documented local Persian model setup with verified download hashes for the
   TinyASR recognizer and Silero VAD companion. See [model setup](../models/README.md).

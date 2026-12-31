@@ -1,0 +1,14 @@
+# Local build intermediates and developer caches
+target/
+__pycache__/
+*.py[cod]
+*.pdb
+*.ilk
+*.exp
+*.obj
+*.log
+.venv/
+.pytest_cache/
+.vs/
+bin/
+obj/
