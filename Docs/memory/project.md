@@ -1,0 +1,27 @@
+# TinyAsr.net project map
+
+The Git repository started with commit `ce03a51` on 2026-12-31. The root `LICENSE` grants the MIT license and names Ali Hamidi as the copyright holder.
+
+## Project goal
+
+TinyAsr.NET provides a cross-platform C# SDK and a separate CLI for offline, CPU-only
+speech recognition using official TinyASR models. Persian comes first. Developers can
+reuse one loaded model for recordings of any supported length, with predictable audio
+memory use and measurable transcription accuracy. Explicit setup prepares the complete
+local asset set. Recognition runs offline.
+
+## Current structure
+
+- `AGENTS.md` defines the workflow for repository changes.
+- `Docs/memory/` records project facts, conventions, decisions, examples and known issues.
+- `Docs/CHANGELOG.md` tracks changes that affect users or operators.
+
+## Development
+
+The [constitution](../../.specify/memory/constitution.md) governs the
+[eight feature specs](../../specs/). The [upstream audit](../UPSTREAM_API_AUDIT.md)
+records the native API and the [Persian model setup](../../models/README.md).
+The initial target is .NET 8 on Windows 11 x64. The next milestone is the
+[native smoke test](../../specs/002-windows-native-inference/spec.md).
+
+Use `git status --short` to inspect local changes and `git ls-files` to list tracked files. For documentation changes, verify the referenced paths and review the changed files.
