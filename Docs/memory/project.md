@@ -29,6 +29,9 @@ verified the project DLL with recorded Persian digits. The
 [managed engine](../../specs/003-managed-file-transcription/quickstart.md)
 loads the recognizer and VAD once and gives each request its own file context.
 The [model inventory](../../models/README.md) lists the five checked-in packs.
+The [model tool](../../specs/004-model-pack-management/quickstart.md) checks
+upstream changes and installs verified pairs. ModelManager switches engines
+while accepted requests finish on their original model.
 
 Build with `dotnet build TinyAsr.NET.sln -c Release`. Run the test executables
 from the repository root with `dotnet run --project tests/TinyAsr.Tests -c Release --no-build`

@@ -41,12 +41,7 @@ public sealed class TinyAsrEngine : IAsyncDisposable
         return Task.Run(() =>
         {
             cancellationToken.ThrowIfCancellationRequested();
-            foreach (var path in new[] { validated.ModelPath, validated.VadModelPath! })
-                if (!File.Exists(path))
-                    throw new TinyAsrException(TinyAsrError.ModelNotFound, $"Required model file not found: {path}");
-
-            NativeLibraryResolver.EnsureLoaded(validated.NativeLibraryPath);
-            var model = ModelHandle.Load(validated.ModelPath, validated.VadModelPath!);
+            var model = ModelHandle.Load(validated.ModelPath, validated.VadModelPath!, validated.NativeLibraryPath);
             try
             {
                 cancellationToken.ThrowIfCancellationRequested();

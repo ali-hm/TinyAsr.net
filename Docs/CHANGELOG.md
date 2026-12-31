@@ -11,6 +11,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added offline model discovery, safe switching and explicit acquisition.
+  The model tool checks for upstream changes and verifies each installed pair.
+
 - Added a .NET 10 SDK for offline PCM WAV and in-memory transcription. Reuse
   one model across requests and configure per-engine concurrency. See the
   [managed quickstart](../specs/003-managed-file-transcription/quickstart.md).

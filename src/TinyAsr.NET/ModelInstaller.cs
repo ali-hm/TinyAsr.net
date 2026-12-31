@@ -1,0 +1,135 @@
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text.Json;
+
+namespace TinyAsr.NET;
+
+public sealed record ModelUpdateReport(string InstalledRevision, string LatestRevision, IReadOnlyList<string> ChangedAssets);
+
+/// <summary>Explicit network operations for the audited catalog. Discovery and recognition stay offline.</summary>
+public sealed class ModelInstaller(HttpClient client)
+{
+    private static readonly SemaphoreSlim Installation = new(1, 1);
+    private const string Source = "https://raw.githubusercontent.com/dkaraush/tinyasr/";
+    private const string Api = "https://api.github.com/repos/dkaraush/tinyasr/git/trees/";
+
+    public static IReadOnlyList<string> Describe(IEnumerable<string> languages) =>
+        ModelCatalog.SelectPacks(languages).Select(p =>
+            $"{p.Pack} ({string.Join(", ", p.Languages)}) {p.Bytes:N0} bytes unpacked, Apache-2.0; Silero VAD {ModelCatalog.Manifest.Vad.Bytes:N0} bytes, MIT")
+            .ToArray();
+
+    public async Task<ModelUpdateReport> CheckForUpdatesAsync(CancellationToken token = default)
+    {
+        var pinned = await ReadTreeAsync(ModelCatalog.Revision, token).ConfigureAwait(false);
+        var latest = await ReadTreeAsync("HEAD", token).ConfigureAwait(false);
+        var assets = ModelCatalog.Manifest.Packs.Select(p => $"models/{p.Pack}.tzf.gz")
+            .Append("models/silero_vad.onnx.gz");
+        var changed = assets.Where(path => !pinned.Files.TryGetValue(path, out var old) ||
+            !latest.Files.TryGetValue(path, out var current) || old != current).ToArray();
+        return new(ModelCatalog.Revision, latest.Revision, changed);
+    }
+
+    private async Task<(string Revision, Dictionary<string, string> Files)> ReadTreeAsync(string revision, CancellationToken token)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"{Api}{revision}?recursive=1");
+        request.Headers.UserAgent.ParseAdd("TinyAsr.NET/1.0");
+        using var response = await client.SendAsync(request, token).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        var root = json.RootElement;
+        if (root.GetProperty("truncated").GetBoolean())
+            throw new InvalidDataException("Incomplete upstream tree.");
+        var files = root.GetProperty("tree").EnumerateArray().Where(e => e.GetProperty("type").GetString() == "blob")
+            .ToDictionary(e => e.GetProperty("path").GetString()!, e => e.GetProperty("sha").GetString()!);
+        return (root.GetProperty("sha").GetString()!, files);
+    }
+
+    public async Task<IReadOnlyList<string>> InstallAsync(string root, IEnumerable<string> languages,
+        CancellationToken token = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(root);
+        var packs = ModelCatalog.SelectPacks(languages);
+        var paths = new List<string>();
+        await Installation.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            foreach (var pack in packs)
+            {
+                token.ThrowIfCancellationRequested();
+                var directory = Path.GetFullPath(Path.Combine(root, pack.Pack));
+                var active = ModelCatalog.ActiveDirectory(directory);
+                if (!ValidPair(active, pack))
+                    active = await InstallPairAsync(directory, pack, token).ConfigureAwait(false);
+                paths.Add(Path.Combine(active, "model.tzf"));
+            }
+            return paths.AsReadOnly();
+        }
+        finally
+        {
+            Installation.Release();
+        }
+    }
+
+    private static bool ValidPair(string directory, ModelPack pack) =>
+        Matches(Path.Combine(directory, "model.tzf"), pack.Sha256, pack.Bytes) &&
+        Matches(Path.Combine(directory, "silero_vad.onnx"), ModelCatalog.Manifest.Vad.Sha256, ModelCatalog.Manifest.Vad.Bytes);
+
+    private static bool Matches(string path, string digest, long bytes)
+    {
+        if (!File.Exists(path) || new FileInfo(path).Length != bytes)
+            return false;
+        using var file = File.OpenRead(path);
+        return Convert.ToHexString(SHA256.HashData(file)).Equals(digest, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private async Task<string> InstallPairAsync(string directory, ModelPack pack, CancellationToken token)
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var stage = Directory.CreateDirectory(Path.Combine(directory, ".versions", id));
+        var pointer = Path.Combine(directory, "current");
+        var pending = Path.Combine(directory, $".{id}.pending");
+        try
+        {
+            var model = Path.Combine(stage.FullName, "model.tzf");
+            var vad = Path.Combine(stage.FullName, "silero_vad.onnx");
+            await FetchAsync($"{pack.Pack}.tzf.gz", pack.ArchiveSha256, model, token).ConfigureAwait(false);
+            await FetchAsync("silero_vad.onnx.gz", ModelCatalog.Manifest.Vad.ArchiveSha256, vad, token).ConfigureAwait(false);
+            if (!ValidPair(stage.FullName, pack))
+                throw new InvalidDataException("Expanded model or VAD digest mismatch.");
+            var info = ModelCatalog.Inspect(model, vad);
+            if (!info.IsValid || !info.Languages.SequenceEqual(pack.Languages, StringComparer.OrdinalIgnoreCase))
+                throw new InvalidDataException(info.Error ?? "Unexpected model language list.");
+
+            await File.WriteAllTextAsync(pending, id, token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            // The immutable pair is complete before a single same-volume rename makes it visible.
+            File.Move(pending, pointer, overwrite: true);
+            return stage.FullName;
+        }
+        catch
+        {
+            File.Delete(pending);
+            stage.Delete(recursive: true);
+            throw;
+        }
+    }
+
+    private async Task FetchAsync(string filename, string digest, string destination, CancellationToken token)
+    {
+        var url = $"{Source}{ModelCatalog.Revision}/models/{filename}";
+        using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        await using var input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+        await using var archive = new FileStream(destination + ".gz", FileMode.CreateNew, FileAccess.ReadWrite,
+            FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
+        await input.CopyToAsync(archive, token).ConfigureAwait(false);
+        archive.Position = 0;
+        var hash = await SHA256.HashDataAsync(archive, token).ConfigureAwait(false);
+        if (!Convert.ToHexString(hash).Equals(digest, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException($"Archive digest mismatch for {filename}.");
+        archive.Position = 0;
+        await using var gzip = new GZipStream(archive, CompressionMode.Decompress);
+        await using var file = File.Create(destination);
+        await gzip.CopyToAsync(file, token).ConfigureAwait(false);
+    }
+}

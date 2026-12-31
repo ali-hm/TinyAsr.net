@@ -169,6 +169,7 @@ try
         Console.WriteLine("PASS independent fa and en models processing the same input concurrently");
     }
     Check(ModelHandle.Loads == ModelHandle.Releases, "Leaked models");
+    await ModelTests.RunAsync(Path.Combine(scratch.FullName, "packs"), fixture);
 }
 finally
 {

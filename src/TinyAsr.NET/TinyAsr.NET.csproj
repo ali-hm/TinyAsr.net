@@ -4,6 +4,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../../models/manifest.json" LogicalName="TinyAsr.NET.models.json" />
     <InternalsVisibleTo Include="TinyAsr.Tests" />
     <InternalsVisibleTo Include="TinyAsr.IntegrationTests" />
     <None Include="../../runtimes/win-x64/native/tinyasr.dll" Link="tinyasr.dll"

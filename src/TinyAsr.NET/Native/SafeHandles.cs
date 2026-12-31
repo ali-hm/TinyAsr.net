@@ -10,8 +10,13 @@ internal sealed class ModelHandle() : SafeHandle(nint.Zero, true)
     internal static int Releases => Volatile.Read(ref releases);
     public override bool IsInvalid => handle == nint.Zero;
 
-    internal static ModelHandle Load(string modelPath, string vadPath)
+    internal static ModelHandle Load(string modelPath, string vadPath, string? nativePath = null)
     {
+        foreach (var path in new[] { modelPath, vadPath })
+            if (!File.Exists(path))
+                throw new TinyAsrException(TinyAsrError.ModelNotFound, $"Required model file not found: {path}");
+
+        NativeLibraryResolver.EnsureLoaded(nativePath);
         var error = new byte[1024];
         var model = NativeMethods.tinyasr_load_file(modelPath, vadPath, error, (nuint)error.Length);
         if (model.IsInvalid)

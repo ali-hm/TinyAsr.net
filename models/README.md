@@ -33,3 +33,11 @@ and Silero VAD uses [MIT](Silero-VAD-LICENSE.txt). See the
 [model card](https://huggingface.co/TelegramMessenger/TinyASR/blob/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/README.md)
 and [upstream audit](../Docs/UPSTREAM_API_AUDIT.md). The default NuGet package
 requires separate model deployment.
+
+## Setup and updates
+
+Use the [model tool](../specs/004-model-pack-management/quickstart.md) to list
+local packs, check upstream changes or install the approved revision. The check
+is read-only. Installation verifies both files and publishes the pair together.
+When a different revision appears, review its compatibility and license, update
+the pinned manifest and rebuild the tool before applying the new assets.
