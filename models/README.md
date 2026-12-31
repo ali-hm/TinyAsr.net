@@ -1,30 +1,35 @@
-# TinyAsr.NET local models
+# TinyAsr.NET model packs
 
-Persian recognition requires both files below. The native loader reads uncompressed
-files. Keep the two assets together and select language `fa`.
+The repository includes five verified TinyASR packs. Each directory includes
+`model.tzf` and `silero_vad.onnx`. Both files are required for recognition.
+The [manifest](manifest.json) records the source revision, language codes reported
+by the Windows DLL, compressed and uncompressed SHA-256 digests and file sizes.
 
-| Local file | Official compressed download | SHA-256 of download |
+| Requested language | Local recognizer | Other selectable codes |
 | --- | --- | --- |
-| `fa/model.tzf` | [Persian recognizer](https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/fa.tzf.gz) | `aaec798b1752cac92070a21f76ade1eb5773d118990345006f92891978a81514` |
-| `fa/silero_vad.onnx` | [Silero VAD](https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/silero_vad.onnx.gz) | `4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13` |
+| ar | `ar/model.tzf` | ar-EG, ar-Levantine, ar-Gulf, ar-IQ, ar-MA, ar-DZ, ar-TN, ar-LY, ar-SD, ar-YE, ar-MR |
+| it | `en-es-it-pt/model.tzf` | en, es, pt |
+| en | `en-ru-uk/model.tzf` | ru, uk |
+| fa | `fa/model.tzf` | None |
+| de | `fr-de/model.tzf` | fr |
 
-This checkout uses the pinned TinyASR engine repository for both downloads.
-The Persian archive in the separate model catalog has a different digest.
-Use the links above to reproduce the installed files.
+For Persian use `models/fa/model.tzf` with `models/fa/silero_vad.onnx`. The English
+pack is `en-ru-uk`. English is also selectable in `en-es-it-pt` according to
+the loaded model, although the upstream web demo lists only Spanish, Italian and
+Portuguese for that pack. The native language list takes precedence.
 
-| Uncompressed file | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `fa/model.tzf` | 40114515 | `a80a02ad9ebf8d07b44ab748f7117a76406dab060b4db24d919095e4aab18d8e` |
-| `fa/silero_vad.onnx` | 2204103 | `f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31` |
+## Reproduce the assets
 
-Download both files into a temporary directory. Compare each compressed file's
-SHA-256 with the table before decompressing. For example, use
-`Get-FileHash -Algorithm SHA256 .\fa.tzf.gz` in PowerShell or
-`sha256sum fa.tzf.gz` in a shell. Extract the gzip streams and place the
-uncompressed files at the paths above only after both checks pass.
+Use the [pinned TinyASR source tree](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models).
+Download the corresponding `<pack>.tzf.gz` and [silero_vad.onnx.gz](https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/silero_vad.onnx.gz)
+into temporary storage. Check the compressed hashes in the manifest, decompress
+the files and verify their uncompressed hashes before installing the pair.
+Use `Get-FileHash -Algorithm SHA256` in PowerShell or `sha256sum` in a shell.
+The separate Hugging Face catalog has different compressed hashes for Persian and
+Arabic. Reproduce this checkout using the pinned GitHub revision.
 
-The [pinned model card](https://huggingface.co/TelegramMessenger/TinyASR/blob/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/README.md)
-identifies Apache 2.0 for TinyASR models and MIT for Silero VAD. The
-[upstream audit](../Docs/UPSTREAM_API_AUDIT.md) lists additional language packs.
-The model files are visible to Git. Keep them unstaged and out of commits and
-default NuGet packages. Each checkout needs its own local copies.
+TinyASR recognizers use [Apache 2.0](../runtimes/win-x64/native/TinyASR-LICENSE.txt)
+and Silero VAD uses [MIT](Silero-VAD-LICENSE.txt). See the
+[model card](https://huggingface.co/TelegramMessenger/TinyASR/blob/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/README.md)
+and [upstream audit](../Docs/UPSTREAM_API_AUDIT.md). The default NuGet package
+requires separate model deployment.

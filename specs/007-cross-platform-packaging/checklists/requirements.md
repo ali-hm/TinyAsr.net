@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Reviewed three user stories, 6 measurable outcomes and 9 requirements. Checks cover specification quality only.
+- Reviewed three user stories, 7 measurable outcomes and 10 requirements. Checks cover specification quality only.
 - Embedding requires an offline load without a sidecar and a verified fallback when infeasible.
 - Mandatory platform and integration constraints come from the project brief and constitution.

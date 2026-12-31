@@ -62,7 +62,7 @@ As a release engineer, I need to reproduce the package from verified source revi
 
 ### Functional Requirements
 
-- **FR-001**: Target .NET 8 initially. Provide reproducible PowerShell and shell native builds using audited flags and toolchains for Windows x64, Linux x64 and macOS ARM64. Include macOS x64 only where upstream and dependencies permit it.
+- **FR-001**: Target .NET 10 initially. Provide reproducible PowerShell and shell native builds using audited flags and toolchains for Windows x64, Linux x64 and macOS ARM64. Include macOS x64 only where upstream and dependencies permit it.
 - **FR-002**: Verify actual output names, architecture, exports and runtime dependencies. Include or document required runtime libraries, including Windows dependencies.
 - **FR-003**: Provide a NuGet packaging script and place verified native assets in the corresponding runtime-specific native directories. Support automatic resolution and the documented optional override.
 - **FR-004**: Test framework-dependent and self-contained deployments on each advertised target. Verify single-file publishing before claiming compatibility and document any extraction requirements.
@@ -71,6 +71,7 @@ As a release engineer, I need to reproduce the package from verified source revi
 - **FR-007**: Evaluate embedding the original Windows x64 DLL built in 002 as a resource in the C# SDK assembly. Prefer embedding when redistribution, architecture selection, dependency loading and supported publishing modes pass verification. Include any required adapter and document the linkage. Record a concrete blocker if embedding is infeasible.
 - **FR-008**: Verify the embedded binary against the original build digest. If extraction is necessary, use a protected location, validate the extracted file before loading and handle concurrent launches, upgrades and incomplete files safely. Document extraction and cleanup behavior.
 - **FR-009**: Retain runtime-specific native assets for unsupported embedding cases and the standard NuGet distribution. Document which mode is selected, how an explicit override takes precedence and how failures are reported. Do not silently load an unverified replacement.
+- **FR-010**: Extend the update tool to check the engine revision and rebuild from an explicitly approved and audited revision. Stage the binary, verify the ABI, dependencies and real Persian smoke test, then activate it. Keep the previous binary if any check fails.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -87,6 +88,7 @@ As a release engineer, I need to reproduce the package from verified source revi
 - **SC-004**: A clean end-user environment without Python, Rust or a GPU completes the documented setup and transcription.
 - **SC-005**: The Windows embedding decision includes a recorded feasibility result. If viable, two concurrent offline launches without a sidecar TinyASR DLL load the verified build and produce the expected Persian text. Otherwise the verified native package works and the blocker is documented.
 - **SC-006**: A damaged extracted copy is rejected or safely replaced before use. An explicit valid override selects the documented library and an invalid override reports a failure.
+- **SC-007**: A revision check leaves the installed DLL unchanged. An audited rebuild passes all native checks. A failed or unaudited candidate leaves the previous DLL digest intact.
 
 ## Assumptions
 

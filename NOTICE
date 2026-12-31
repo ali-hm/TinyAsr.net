@@ -9,5 +9,5 @@ Its license is included in runtimes/win-x64/native/TinyASR-LICENSE.txt.
 The Persian digit fixture is adapted from Samad Valipour's PASR corpus.
 The MIT license and copyright notice are in tests/native/fixtures/PASR-LICENSE.txt.
 
-The separately acquired TinyASR recognizer is distributed under Apache 2.0.
-Silero VAD is distributed under MIT. See models/README.md for the source links.
+The TinyASR recognizers are distributed under Apache 2.0. Silero VAD is
+distributed under MIT. See models/Silero-VAD-LICENSE.txt and models/README.md.

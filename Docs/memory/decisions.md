@@ -26,5 +26,19 @@ supported streaming behavior. See [validation](../../specs/006-integration-cpu-b
 The [upstream audit](../UPSTREAM_API_AUDIT.md) supports direct use of TinyASR's C
 exports. Build a shared library from the pinned source for P/Invoke. A separate
 Rust adapter requires a verified gap. Both file and streaming recognition require
-Silero VAD. Keep the [Persian asset pair](../../models/README.md) visible in Git
-status and out of commits, as requested by the project owner.
+Silero VAD. The [asset inventory](../../models/README.md) records the verified
+recognizers and their shared companion.
+
+## 2026-12-31 — Managed target framework
+
+The project owner selected .NET 10 before the first managed implementation.
+Constitution v2.0.0 replaces the earlier .NET 8 target. Use `net10.0` for the
+SDK, samples, tests and CLI. Existing native consumers require no migration.
+Managed consumers need a compatible .NET 10 runtime.
+
+## 2026-12-31 — Repository model packs
+
+The project owner approved committing the Persian, English, German, Arabic and
+Italian packs and their VAD files to provide a ready-to-test checkout. Preserve
+source revisions, asset hashes and license notices. This replaces the earlier
+local-only rule. Default NuGet packages still require separate model deployment.

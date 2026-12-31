@@ -26,7 +26,7 @@ Principles I–V pass the design gate. The [audit](../../Docs/UPSTREAM_API_AUDIT
 pins the build and defines the ownership rules. The test copies borrowed output
 before the next call, releases children first and never downloads assets. Real
 speech, a recorded source label, a CPU-only build and observable cleanup are
-required for acceptance. Keep the models out of commits.
+required for acceptance. Verify model provenance and licenses.
 
 ## Project Structure
 

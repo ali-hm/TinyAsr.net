@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Reviewed three user stories, 6 measurable outcomes and 8 requirements. Checks cover specification quality only.
+- Reviewed three user stories, 7 measurable outcomes and 9 requirements. Checks cover specification quality only.
 - Verify complete Persian setup and recovery from failed updates.
 - Mandatory platform and integration constraints come from the project brief and constitution.

@@ -66,11 +66,12 @@ As a deployer, I need to install a licensed pack from its documented source.
 - **FR-001**: Discover local packs and resolve explicit model paths. Report identity, location, compatibility, supported languages and available metadata without assuming filenames.
 - **FR-002**: Validate pack format, required files and selected language. Distinguish missing, corrupt and incompatible inputs.
 - **FR-003**: Allow safe switching and explicit unloading. Preserve active work, retain the previous usable model on failed replacement and release retired resources when safe.
-- **FR-004**: Provide explicit PowerShell and shell download commands for verified packs with source, revision, terms and validation instructions. Keep model binaries outside Git and default packages.
+- **FR-004**: Provide explicit PowerShell and shell download commands for verified packs with source, revision, terms and validation instructions. Keep verified repository models outside default packages.
 - **FR-005**: Keep listing, initialization and recognition offline. Never trigger a download during engine creation.
 - **FR-006**: Offer a Persian-only default for explicit setup. Let users request English, German, Arabic and Italian individually or together. Provide instructions for other verified languages. Show the selected pack, all covered languages, download size, destination and terms before acquisition.
 - **FR-007**: Resolve language requests against the audited catalog. Reuse an existing valid pack, deduplicate shared downloads and report unavailable languages without substituting a different language. Validate the downloaded artifact before installation.
 - **FR-008**: Resolve the full required asset set per mode, including VAD when required. Pin source revisions and verify each downloaded asset against a trusted digest and the audited compatibility rules. Stage the complete set before activation. Preserve the previous usable installation if verification, download or activation fails.
+- **FR-009**: Provide an explicit update tool that checks upstream model revisions and reports changed assets without modifying the installation. Apply selected updates only after verifying the source, digests, licenses and compatibility with the current DLL. Preserve the previous working pair on failure.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -88,6 +89,7 @@ As a deployer, I need to install a licensed pack from its documented source.
 - **SC-004**: After explicit acquisition, listing and transcription complete with zero network requests.
 - **SC-005**: Default setup acquires one Persian recognizer and its required dependencies. Each optional language request resolves to its verified pack or reports an explicit blocker. Repeating setup with valid local copies transfers zero model bytes.
 - **SC-006**: Explicit Persian setup installs every required asset and validates every digest before activation. Tests with an interrupted transfer, a mismatched digest and a missing dependency leave the previous installation usable offline.
+- **SC-007**: A check-only run changes zero local assets. A verified update replaces the selected pair together. A failed update preserves both previous hashes.
 
 ## Assumptions
 

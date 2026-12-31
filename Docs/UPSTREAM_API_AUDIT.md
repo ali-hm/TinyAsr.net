@@ -91,8 +91,9 @@ supplies uncompressed files. The recognizer accepts TZF1 through TZF7 according 
 weights for the 16 kHz branch. Both memory and path loaders reject a missing VAD.
 There is no disable switch. The 512-sample VAD frame is internal.
 
-For English use `en-ru-uk`. The prefix in `en-es-it-pt` does not make English
-selectable in that pack. The model repository also lists `en-fa.tzf.gz`, but the
+For English use `en-ru-uk`. The web demo omits English from `en-es-it-pt`, but
+the loaded model reports `en, es, it, pt`. The [installed pack inventory](../models/README.md)
+records the actual language lists for all five GitHub packs. The model repository also lists `en-fa.tzf.gz`, but the
 pinned demo does not select it. Exclude it from defaults pending a load and language
 enumeration test. At runtime use the loaded model's language list as authoritative.
 Language matching is case-insensitive. Use the exact variant code where relevant.

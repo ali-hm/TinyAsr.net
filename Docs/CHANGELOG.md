@@ -11,6 +11,8 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added verified Persian, English, German, Arabic and Italian model packs with
+  their VAD companions. See the [model inventory](../models/README.md).
 - Added the Windows x64 TinyASR DLL and an offline Persian WAV smoke test.
   The [verification record](../specs/002-windows-native-inference/verification.md)
   documents the build, inputs and results.

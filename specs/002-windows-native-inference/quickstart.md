@@ -4,8 +4,8 @@ Run the following commands in PowerShell 7 from the repository root. The test
 uses x64 Python 3.11 and its standard library. The deployed DLL requires the
 Windows runtime libraries listed in [verification.md](verification.md).
 
-1. Install the two local files using the [Persian setup guide](../../models/README.md).
-   The recognizer and VAD are deliberately outside the commit.
+1. Verify the two local files using the [Persian setup guide](../../models/README.md).
+   The checkout includes the recognizer and VAD.
 2. To rebuild the DLL, install the stable Rust MSVC toolchain, Visual Studio
    x64 C++ tools and Windows SDK. The build downloads the pinned source,
    verifies it in a fresh temporary directory, runs a Rust probe and replaces the

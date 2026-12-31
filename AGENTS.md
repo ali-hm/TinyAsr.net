@@ -24,8 +24,8 @@ For research-only work, record the evidence and decisions in the specified deliv
 
 After each spec meets its acceptance criteria, verify the results, update the relevant
 documentation and commit that spec's changes separately before starting the next one.
-Stage only intended files. Keep local model binaries visible in Git status and out of
-commits. Include a verified native DLL when requested. Report the commit and any
+Stage only intended files. Include owner-approved model binaries with verified hashes,
+source revisions and license notices. Include a verified native DLL when requested. Report the commit and any
 remaining checks. This standing authorization applies to completed TinyAsr.NET specs.
 
 ## 1. Repository-First Rule

@@ -23,7 +23,7 @@ local asset set. Recognition runs offline.
 The [constitution](../../.specify/memory/constitution.md) governs the
 [eight feature specs](../../specs/). The [upstream audit](../UPSTREAM_API_AUDIT.md)
 records the native API and the [Persian model setup](../../models/README.md).
-The initial target is .NET 8 on Windows 11 x64. The
+The initial target is .NET 10 on Windows 11 x64. The
 [native smoke test](../../specs/002-windows-native-inference/verification.md)
 verified the project DLL with recorded Persian digits. The next milestone is
 the [managed transcription engine](../../specs/003-managed-file-transcription/spec.md).

@@ -1,0 +1,72 @@
+{
+  "revision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+  "vad": {
+    "archiveSha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+    "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+    "bytes": 2204103
+  },
+  "packs": [
+    {
+      "pack": "ar",
+      "languages": [
+        "ar",
+        "ar-EG",
+        "ar-Levantine",
+        "ar-Gulf",
+        "ar-IQ",
+        "ar-MA",
+        "ar-DZ",
+        "ar-TN",
+        "ar-LY",
+        "ar-SD",
+        "ar-YE",
+        "ar-MR"
+      ],
+      "archiveSha256": "5fe1ead077de58c3ad899b9ca8f25bf64797872ca8f8a380d41a8ed927e8cbb4",
+      "sha256": "9d7104277ee5cb5e6e2b66ad135ea1eea841ea43b1eb4108227e1ad47bcfaf41",
+      "bytes": 47732701
+    },
+    {
+      "pack": "en-es-it-pt",
+      "languages": [
+        "en",
+        "es",
+        "it",
+        "pt"
+      ],
+      "archiveSha256": "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20",
+      "sha256": "93d31b5893148bc52012611ad0075fd84d1b51eee5b32bac8fca39fa1c8afdf3",
+      "bytes": 36923569
+    },
+    {
+      "pack": "en-ru-uk",
+      "languages": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "archiveSha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
+      "sha256": "78ab8bfdf294829dcc804ec9403283bb9ce4e69483ea59812c49ea5934b7ee69",
+      "bytes": 38257705
+    },
+    {
+      "pack": "fa",
+      "languages": [
+        "fa"
+      ],
+      "archiveSha256": "aaec798b1752cac92070a21f76ade1eb5773d118990345006f92891978a81514",
+      "sha256": "a80a02ad9ebf8d07b44ab748f7117a76406dab060b4db24d919095e4aab18d8e",
+      "bytes": 40114515
+    },
+    {
+      "pack": "fr-de",
+      "languages": [
+        "fr",
+        "de"
+      ],
+      "archiveSha256": "bad824503ae2250abab9004e36e863746e540209e01200a2294314e185a6b226",
+      "sha256": "18d414e8063fc51930fde88790432d1072043f8a23962c494371471d3cdbb4dc",
+      "bytes": 37013290
+    }
+  ]
+}

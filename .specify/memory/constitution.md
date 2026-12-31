@@ -49,7 +49,8 @@ Persian (`fa`) MUST be the first language validated with a real model. Support o
 languages through verified TinyASR packs. Validate model files, metadata and language
 compatibility before inference. Document verified download URLs and licenses. Downloads
 MUST be explicit. Engine creation and transcription MUST work offline with local assets.
-Never commit model binaries or bundle them in the default NuGet package.
+Commit the owner-approved, verified model packs with their licenses and provenance.
+Keep model binaries outside the default NuGet package.
 
 Explicit Persian setup MUST install a complete, compatible asset set. Pin source revisions
 and verify each asset against a trusted digest before activation. Failed or interrupted
@@ -109,7 +110,7 @@ commands. Record the evidence for each condition before declaring the milestone 
 
 ## Platform and Distribution Constraints
 
-- Target `net8.0` initially. Windows 11 x64 is the primary development and test platform.
+- Target `net10.0` initially. Windows 11 x64 is the primary development and test platform.
   Target Linux x64 and macOS ARM64, with macOS x64 conditional on upstream support.
 - Build shared libraries using verified upstream tools and flags. Verify filenames, exports,
   dependencies and loading on each advertised platform. Package native assets under
@@ -153,4 +154,4 @@ Use semantic versioning. Increment MAJOR for incompatible removals or redefiniti
 MINOR for new principles, sections or material expansions, and PATCH for clarifications
 that preserve obligations.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 2.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
