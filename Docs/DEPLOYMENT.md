@@ -70,3 +70,31 @@ checks the staged binary before replacing the installed file. A new revision
 requires a fresh API audit, updated source pins and release verification.
 A different build digest requires review before packaging or embedding.
 See the [verification matrix](../specs/007-cross-platform-packaging/verification.md).
+
+
+## Standalone CLI
+
+Build the CLI independently from the repository root. These commands create
+self-contained executables. The model directory remains separate. Use the
+Windows executable on Windows and the Linux executable on Linux.
+
+```powershell
+dotnet publish src/TinyAsr.Cli -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o obj/cli-final/win-x64
+dotnet publish src/TinyAsr.Cli -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o obj/cli-final/linux-x64
+```
+
+On Windows use a native absolute path with backslashes if overriding
+`DOTNET_BUNDLE_EXTRACT_BASE_DIR`. Forward slashes failed during host startup
+on the tested machine. The default extraction location also passed.
+
+```powershell
+obj/cli-final/win-x64/TinyAsr.Cli.exe transcribe --root obj/cli-setup --input tests/native/fixtures/persian-digits.wav
+```
+
+```bash
+obj/cli-final/linux-x64/TinyAsr.Cli transcribe --root obj/cli-setup --input tests/native/fixtures/persian-digits.wav
+```
+
+Both commands use the [explicit model setup](MODEL_MANAGEMENT.md) and should
+print all ten digits. For Linux with a fresh checkout, use the existing
+`models` root instead of `obj/cli-setup`.

@@ -56,3 +56,7 @@ Use `--meetings`, `--quality`, `--stream` or `--long` with the integration runne
 The [deployment guide](../DEPLOYMENT.md) covers NuGet runtime assets for Windows
 and Linux x64, Windows embedding and native update checks. Use
 `pwsh -NoProfile -File scripts/package.ps1` to produce the verified local package.
+
+
+The [README](../../README.md) covers the standalone CLI, offline recognition,
+explicit model installation, the console demo and live transcript replay.

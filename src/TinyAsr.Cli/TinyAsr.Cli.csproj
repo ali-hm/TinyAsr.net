@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>TinyAsr.Cli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TinyAsr.NET/TinyAsr.NET.csproj">
+      <AdditionalProperties Condition="'$(RuntimeIdentifier)' != ''">TinyAsrRid=$(RuntimeIdentifier)</AdditionalProperties>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

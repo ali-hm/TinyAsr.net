@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added the standalone CLI, console commands and streaming replay sample.
+  The [quickstart](../README.md) includes Persian setup and meeting transcription.
+
 - Added [NuGet packaging and deployment checks](../Docs/DEPLOYMENT.md) for
   Windows x64 and Linux x64, optional Windows DLL embedding and verified
   native rebuilds with a read-only upstream revision check.

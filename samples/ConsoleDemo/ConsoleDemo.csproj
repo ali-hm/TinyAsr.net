@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <AssemblyName>TinyAsrDemo</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../src/TinyAsr.Cli/Commands.cs" Link="Commands.cs" />
     <ProjectReference Include="../../src/TinyAsr.NET/TinyAsr.NET.csproj" />
   </ItemGroup>
 </Project>
