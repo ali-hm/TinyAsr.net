@@ -45,3 +45,8 @@ pack used by a running engine.
 For a missing or invalid model, verify both files and select the correct
 language code. Use `ModelCatalog.ResolvePath` with a versioned root instead
 of assuming a flat file. `ModelCatalog.List` inspects installed packs offline.
+
+
+For automatic detection install the optional TinyLID pair separately with
+`models install-lid`. Its archive participates in the read-only update check.
+See [language detection](LANGUAGE_DETECTION.md) for routing and confidence limits.

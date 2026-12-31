@@ -36,7 +36,7 @@ The [streaming API](../../specs/005-streaming-voice-activity/quickstart.md)
 provides independent sessions and ordered updates with required Silero VAD.
 The [speech fixtures](../../tests/fixtures/speech/README.md) include all five
 languages, two English meetings and a Persian–English interview. [Spec 009](../../specs/009-tinylid-language-detection/spec.md)
-defines optional TinyLID detection and mixed-language transcription.
+implements optional TinyLID detection and mixed-language transcription.
 
 Build with `dotnet build TinyAsr.NET.sln -c Release`. Run the test executables
 from the repository root with `dotnet run --project tests/TinyAsr.Tests -c Release --no-build`
@@ -60,3 +60,8 @@ and Linux x64, Windows embedding and native update checks. Use
 
 The [README](../../README.md) covers the standalone CLI, offline recognition,
 explicit model installation, the console demo and live transcript replay.
+
+
+[Language detection](../LANGUAGE_DETECTION.md) uses the verified TinyLID pair
+under models/lid. Run the integration tests with `--lid` for real language
+classification, mixed turns, availability and disposal checks.

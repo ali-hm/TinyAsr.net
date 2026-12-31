@@ -265,3 +265,38 @@ to validate recognition. Python was used only for the local probe.
 - **003–006** must verify managed ownership, streaming replay, long-file behavior,
   accuracy and comparative benchmarks. **007** must verify each advertised
   platform and embedding mode. Platform and performance claims require execution evidence.
+
+## TinyLID addendum
+
+The [pinned header](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/include/tinylid.h)
+and [Rust ABI](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/src/lid/ffi.rs)
+were checked against both deployed shared libraries. The header Git blob is
+`67c2980ec9ce21c59df2096e2b38519986e9a090`. Desktop Cdecl imports used by
+the SDK are listed below.
+
+```c
+TinylidModel *tinylid_load(const uint8_t *model, size_t len);
+void tinylid_free(TinylidModel *m);
+int32_t tinylid_set_vad(TinylidModel *m, const uint8_t *vad, size_t len);
+uint32_t tinylid_num_languages(const TinylidModel *m);
+const char *tinylid_language(const TinylidModel *m, uint32_t i);
+int64_t tinylid_speech(const TinylidModel *m, const float *audio, size_t n, float *out);
+int32_t tinylid_predict(const TinylidModel *m, const float *audio, size_t n,
+                        uint32_t sample_rate, int32_t exact, float *probs_out);
+```
+
+Loading copies the bytes and returns null for an invalid model. Set VAD before
+sharing the immutable handle. VAD copies the bytes, returning zero on success.
+Language names are borrowed until model release. The native speech filter writes
+at most n samples into a separate caller buffer and returns their count or -1.
+Prediction requires an output float per class and returns zero on success.
+Use fast mode with exact=0. The [Rust implementation](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/src/lid/mod.rs)
+caps prediction at 30 seconds. VAD removes short sounds below 250 ms, adds
+200 ms padding around speech and concatenates ranges. That output has no
+source offsets. The SDK therefore retains original windows for recognition.
+
+The native `tinylid_detect` convenience call returns one candidate and may
+redistribute probability to related languages when candidates are restricted.
+The SDK uses unrestricted prediction to preserve `other` and unavailable codes.
+The loaded model reports 79 classes, including `other`. The [detector guide](LANGUAGE_DETECTION.md)
+covers the resulting status and timing semantics.

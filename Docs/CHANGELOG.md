@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added [TinyLID language detection](LANGUAGE_DETECTION.md) and opt-in
+  automatic and segmented recognition with explicit uncertainty reporting.
+
 - Added the standalone CLI, console commands and streaming replay sample.
   The [quickstart](../README.md) includes Persian setup and meeting transcription.
 

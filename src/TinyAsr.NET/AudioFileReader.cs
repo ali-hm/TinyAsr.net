@@ -81,6 +81,12 @@ internal sealed class AudioFileReader : IDisposable
 
     internal void Read(Action<ReadOnlyMemory<float>> consume, CancellationToken token)
     {
+        foreach (var block in ReadBlocks(token)) consume(block);
+    }
+
+    // Consume each block before moving to the next. The backing buffer is reused.
+    internal IEnumerable<ReadOnlyMemory<float>> ReadBlocks(CancellationToken token)
+    {
         var buffer = new byte[AudioConverter.BlockSize * frameSize];
         var mono = new float[AudioConverter.BlockSize];
         for (long remaining = frameCount; remaining > 0;)
@@ -106,7 +112,7 @@ internal sealed class AudioFileReader : IDisposable
                 }
                 mono[i] = sum / channels;
             }
-            consume(mono.AsMemory(0, frames));
+            yield return mono.AsMemory(0, frames);
             remaining -= frames;
         }
     }

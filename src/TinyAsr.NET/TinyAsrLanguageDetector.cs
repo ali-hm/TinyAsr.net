@@ -1,0 +1,261 @@
+using System.Collections.Concurrent;
+using TinyAsr.NET.Native;
+
+namespace TinyAsr.NET;
+
+public enum LanguageStatus { Identified, NoSpeech, Uncertain, Unavailable }
+
+public sealed record LanguageDecision(LanguageStatus Status, string? Language, float Confidence,
+    TimeSpan AnalyzedDuration, string? ModelPath);
+
+public sealed record LanguageInterval(TimeSpan Start, TimeSpan End, LanguageDecision Decision,
+    TinyAsrResult? Transcript);
+
+/// <summary>Opt-in offline detection. A detector owns its VAD and reuses recognizers by language.</summary>
+public sealed class TinyAsrLanguageDetector : IAsyncDisposable
+{
+    private const int Rate = 16000;
+    private const int WindowSize = 8 * Rate;
+    private const int SpeechLimit = 30 * Rate;
+    private readonly string root;
+    private readonly float threshold;
+    private readonly DetectorHandle handle;
+    private readonly ConcurrentDictionary<string, string> verifiedPaths = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, TinyAsrEngine> engines = new(StringComparer.OrdinalIgnoreCase);
+    private readonly SemaphoreSlim creation = new(1, 1);
+    private readonly SemaphoreSlim capacity = new(2, 2);
+    private readonly CancellationTokenSource shutdown = new();
+    private readonly Lock gate = new();
+    private readonly TaskCompletionSource drained = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private int admitted;
+    private Task? disposal;
+
+    private TinyAsrLanguageDetector(string root, float threshold, DetectorHandle handle)
+    {
+        this.root = root;
+        this.threshold = threshold;
+        this.handle = handle;
+    }
+
+    /// <summary>Open an installed detector. No downloads or fallback language selection occur.</summary>
+    public static Task<TinyAsrLanguageDetector> CreateAsync(string modelRoot, float threshold = 0.60f,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(modelRoot);
+        if (!float.IsFinite(threshold) || threshold is < 0 or > 1)
+            throw new ArgumentOutOfRangeException(nameof(threshold));
+        var root = Path.GetFullPath(modelRoot);
+        return Task.Run(() =>
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var folder = ModelCatalog.ActiveDirectory(Path.Combine(root, "lid"));
+            var detector = DetectorHandle.Load(folder);
+            if (cancellationToken.IsCancellationRequested)
+            {
+                detector.Dispose();
+                cancellationToken.ThrowIfCancellationRequested();
+            }
+            return new TinyAsrLanguageDetector(root, threshold, detector);
+        }, cancellationToken);
+    }
+
+    public Task<LanguageDecision> DetectAsync(ReadOnlyMemory<float> samples, int sampleRate,
+        CancellationToken cancellationToken = default)
+    {
+        if (samples.IsEmpty) throw new TinyAsrException(TinyAsrError.InvalidAudio, "Expected nonempty audio.");
+        return RunAsync(token => Task.FromResult(Identify(Windows([samples], sampleRate, token), token)), cancellationToken);
+    }
+
+    public Task<LanguageDecision> DetectFileAsync(string path, CancellationToken cancellationToken = default) =>
+        RunAsync(token => Task.FromResult(Identify(FileWindows(path, token), token)), cancellationToken);
+
+    /// <summary>Use one decision for the entire file or one per successive eight-second interval.</summary>
+    public Task<IReadOnlyList<LanguageInterval>> TranscribeFileAsync(string path, bool segmented = false,
+        CancellationToken cancellationToken = default) =>
+        RunAsync<IReadOnlyList<LanguageInterval>>(async token =>
+        {
+            var results = new List<LanguageInterval>();
+            if (!segmented)
+            {
+                using var reader = new AudioFileReader(path);
+                var decision = Identify(Windows(reader.ReadBlocks(token), reader.SampleRate, token), token);
+                var engine = await ResolveEngineAsync(decision, token).ConfigureAwait(false);
+                var result = engine == null ? null : await engine.TranscribeFileAsync(path, token).ConfigureAwait(false);
+                results.Add(new(TimeSpan.Zero, reader.Duration, decision, result));
+                return results.AsReadOnly();
+            }
+
+            long position = 0;
+            var speech = new float[WindowSize];
+            foreach (var window in FileWindows(path, token))
+            {
+                var start = TimeSpan.FromSeconds((double)position / Rate);
+                position += window.Length;
+                var end = TimeSpan.FromSeconds((double)position / Rate);
+                int count = handle.Speech(window.Span, speech);
+                var decision = Predict(speech.AsSpan(0, count), token);
+                var engine = await ResolveEngineAsync(decision, token).ConfigureAwait(false);
+                TinyAsrResult? result = null;
+                if (engine != null)
+                {
+                    var local = await engine.TranscribeAsync(window, Rate, token).ConfigureAwait(false);
+                    var words = local.Segments.Select(w => w with { Start = w.Start + start, End = w.End + start });
+                    result = local with { Segments = Array.AsReadOnly(words.ToArray()) };
+                }
+                results.Add(new(start, end, decision, result));
+            }
+            return results.AsReadOnly();
+        }, cancellationToken);
+
+    private async Task<TinyAsrEngine?> ResolveEngineAsync(LanguageDecision decision, CancellationToken token)
+    {
+        if (decision.Status != LanguageStatus.Identified) return null;
+        await creation.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            var language = decision.Language!;
+            if (engines.TryGetValue(language, out var existing)) return existing;
+            var engine = await TinyAsrEngine.CreateAsync(new()
+            {
+                Language = language, ModelPath = decision.ModelPath!, MaximumConcurrentRequests = 2, Threads = 4
+            }, token).ConfigureAwait(false);
+            engines.Add(language, engine);
+            return engine;
+        }
+        finally { creation.Release(); }
+    }
+
+    private LanguageDecision Identify(IEnumerable<ReadOnlyMemory<float>> windows, CancellationToken token)
+    {
+        var speech = new float[SpeechLimit];
+        var scratch = new float[WindowSize];
+        int total = 0;
+        foreach (var window in windows)
+        {
+            token.ThrowIfCancellationRequested();
+            int found = handle.Speech(window.Span, scratch);
+            int count = Math.Min(found, SpeechLimit - total);
+            scratch.AsSpan(0, count).CopyTo(speech.AsSpan(total));
+            total += count;
+            if (total == SpeechLimit) break;
+        }
+        return Predict(speech.AsSpan(0, total), token);
+    }
+
+    private LanguageDecision Predict(ReadOnlySpan<float> speech, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        if (speech.IsEmpty) return new(LanguageStatus.NoSpeech, null, 0, TimeSpan.Zero, null);
+        var duration = TimeSpan.FromSeconds((double)speech.Length / Rate);
+        var (language, confidence) = handle.Predict(speech);
+        token.ThrowIfCancellationRequested();
+        if (language == "nospeech") return new(LanguageStatus.NoSpeech, null, confidence, duration, null);
+        if (language == "other" || confidence < threshold)
+            return new(LanguageStatus.Uncertain, null, confidence, duration, null);
+        if (!verifiedPaths.TryGetValue(language, out var path))
+        {
+            path = ModelCatalog.VerifiedPack(root, language);
+            if (path != null) verifiedPaths.TryAdd(language, path);
+        }
+        return new(path == null ? LanguageStatus.Unavailable : LanguageStatus.Identified,
+            language, confidence, duration, path);
+    }
+
+    private static IEnumerable<ReadOnlyMemory<float>> FileWindows(string path, CancellationToken token)
+    {
+        using var reader = new AudioFileReader(path);
+        foreach (var block in Windows(reader.ReadBlocks(token), reader.SampleRate, token))
+            yield return block;
+    }
+
+    // One window plus the converter's bounded blocks. Never retain the complete WAV.
+    private static IEnumerable<ReadOnlyMemory<float>> Windows(IEnumerable<ReadOnlyMemory<float>> input,
+        int rate, CancellationToken token)
+    {
+        var pending = new Queue<ReadOnlyMemory<float>>();
+        var window = new float[WindowSize];
+        int written = 0;
+        var converter = new AudioConverter(rate, block =>
+        {
+            while (!block.IsEmpty)
+            {
+                int count = Math.Min(block.Length, window.Length - written);
+                block[..count].CopyTo(window.AsMemory(written));
+                written += count;
+                block = block[count..];
+                if (written == window.Length)
+                {
+                    pending.Enqueue(window);
+                    window = new float[WindowSize];
+                    written = 0;
+                }
+            }
+        });
+        foreach (var block in input)
+        {
+            for (int i = 0; i < block.Length; i += AudioConverter.BlockSize)
+            {
+                token.ThrowIfCancellationRequested();
+                converter.Push(block.Slice(i, Math.Min(AudioConverter.BlockSize, block.Length - i)));
+                while (pending.TryDequeue(out var complete)) yield return complete;
+            }
+        }
+        converter.Finish();
+        while (pending.TryDequeue(out var complete)) yield return complete;
+        if (written != 0) yield return window.AsMemory(0, written);
+    }
+
+    private async Task<T> RunAsync<T>(Func<CancellationToken, Task<T>> operation, CancellationToken token)
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(disposal != null, this);
+            admitted++;
+        }
+        try
+        {
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(token, shutdown.Token);
+            await capacity.WaitAsync(linked.Token).ConfigureAwait(false);
+            try
+            {
+                return await Task.Run(() => operation(linked.Token), linked.Token).ConfigureAwait(false);
+            }
+            finally { capacity.Release(); }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new TinyAsrException(TinyAsrError.InvalidAudio, ex.Message, ex);
+        }
+        finally
+        {
+            lock (gate)
+            {
+                if (--admitted == 0 && disposal != null) drained.TrySetResult();
+            }
+        }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        lock (gate)
+        {
+            if (disposal == null)
+            {
+                if (admitted == 0) drained.TrySetResult();
+                disposal = DisposeCoreAsync();
+            }
+            return new ValueTask(disposal);
+        }
+    }
+
+    private async Task DisposeCoreAsync()
+    {
+        await shutdown.CancelAsync().ConfigureAwait(false);
+        await drained.Task.ConfigureAwait(false);
+        foreach (var engine in engines.Values) await engine.DisposeAsync().ConfigureAwait(false);
+        handle.Dispose();
+        creation.Dispose();
+        capacity.Dispose();
+        shutdown.Dispose();
+    }
+}

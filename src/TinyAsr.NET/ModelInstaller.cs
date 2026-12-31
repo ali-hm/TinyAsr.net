@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
+using TinyAsr.NET.Native;
 
 namespace TinyAsr.NET;
 
@@ -23,7 +24,7 @@ public sealed class ModelInstaller(HttpClient client)
         var pinned = await ReadTreeAsync(ModelCatalog.Revision, token).ConfigureAwait(false);
         var latest = await ReadTreeAsync("HEAD", token).ConfigureAwait(false);
         var assets = ModelCatalog.Manifest.Packs.Select(p => $"models/{p.Pack}.tzf.gz")
-            .Append("models/silero_vad.onnx.gz");
+            .Append("models/silero_vad.onnx.gz").Append("models/tinylid.bin.gz");
         var changed = assets.Where(path => !pinned.Files.TryGetValue(path, out var old) ||
             !latest.Files.TryGetValue(path, out var current) || old != current).ToArray();
         return new(ModelCatalog.Revision, latest.Revision, changed);
@@ -70,8 +71,35 @@ public sealed class ModelInstaller(HttpClient client)
         }
     }
 
-    private static bool ValidPair(string directory, ModelPack pack) =>
-        Matches(Path.Combine(directory, "model.tzf"), pack.Sha256, pack.Bytes) &&
+    /// <summary>Install the optional language detector and its VAD as one verified pair.</summary>
+    public async Task<string> InstallDetectorAsync(string root, CancellationToken token = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(root);
+        await Installation.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            var directory = Path.GetFullPath(Path.Combine(root, "lid"));
+            var active = ModelCatalog.ActiveDirectory(directory);
+            if (!ValidDetector(active))
+                active = await InstallPairAsync(directory, null, token).ConfigureAwait(false);
+            return Path.Combine(active, "tinylid.bin");
+        }
+        finally
+        {
+            Installation.Release();
+        }
+    }
+
+    internal static bool ValidDetector(string directory)
+    {
+        var asset = ModelCatalog.Manifest.Detector;
+        return Matches(Path.Combine(directory, "tinylid.bin"), asset.Sha256, asset.Bytes) && ValidVad(directory);
+    }
+
+    internal static bool ValidPair(string directory, ModelPack pack) =>
+        Matches(Path.Combine(directory, "model.tzf"), pack.Sha256, pack.Bytes) && ValidVad(directory);
+
+    private static bool ValidVad(string directory) =>
         Matches(Path.Combine(directory, "silero_vad.onnx"), ModelCatalog.Manifest.Vad.Sha256, ModelCatalog.Manifest.Vad.Bytes);
 
     private static bool Matches(string path, string digest, long bytes)
@@ -82,7 +110,7 @@ public sealed class ModelInstaller(HttpClient client)
         return Convert.ToHexString(SHA256.HashData(file)).Equals(digest, StringComparison.OrdinalIgnoreCase);
     }
 
-    private async Task<string> InstallPairAsync(string directory, ModelPack pack, CancellationToken token)
+    private async Task<string> InstallPairAsync(string directory, ModelPack? pack, CancellationToken token)
     {
         var id = Guid.NewGuid().ToString("N");
         var stage = Directory.CreateDirectory(Path.Combine(directory, ".versions", id));
@@ -90,15 +118,24 @@ public sealed class ModelInstaller(HttpClient client)
         var pending = Path.Combine(directory, $".{id}.pending");
         try
         {
-            var model = Path.Combine(stage.FullName, "model.tzf");
+            var model = Path.Combine(stage.FullName, pack == null ? "tinylid.bin" : "model.tzf");
             var vad = Path.Combine(stage.FullName, "silero_vad.onnx");
-            await FetchAsync($"{pack.Pack}.tzf.gz", pack.ArchiveSha256, model, token).ConfigureAwait(false);
+            var archive = pack == null ? "tinylid.bin.gz" : $"{pack.Pack}.tzf.gz";
+            await FetchAsync(archive, pack?.ArchiveSha256 ?? ModelCatalog.Manifest.Detector.ArchiveSha256, model, token)
+                .ConfigureAwait(false);
             await FetchAsync("silero_vad.onnx.gz", ModelCatalog.Manifest.Vad.ArchiveSha256, vad, token).ConfigureAwait(false);
-            if (!ValidPair(stage.FullName, pack))
-                throw new InvalidDataException("Expanded model or VAD digest mismatch.");
-            var info = ModelCatalog.Inspect(model, vad);
-            if (!info.IsValid || !info.Languages.SequenceEqual(pack.Languages, StringComparer.OrdinalIgnoreCase))
-                throw new InvalidDataException(info.Error ?? "Unexpected model language list.");
+            if (pack == null)
+            {
+                using var detector = DetectorHandle.Load(stage.FullName);
+            }
+            else
+            {
+                if (!ValidPair(stage.FullName, pack))
+                    throw new InvalidDataException("Expanded model or VAD digest mismatch.");
+                var info = ModelCatalog.Inspect(model, vad);
+                if (!info.IsValid || !info.Languages.SequenceEqual(pack.Languages, StringComparer.OrdinalIgnoreCase))
+                    throw new InvalidDataException(info.Error ?? "Unexpected model language list.");
+            }
 
             await File.WriteAllTextAsync(pending, id, token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();

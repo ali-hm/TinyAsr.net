@@ -63,6 +63,18 @@ internal static class NativeLibraryResolver
         }
     }
 
+    internal static void EnsureDetector()
+    {
+        EnsureLoaded(null);
+        foreach (var method in typeof(DetectorMethods).GetMethods(
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static))
+        {
+            if (method.IsDefined(typeof(DllImportAttribute), false) && !NativeLibrary.TryGetExport(library, method.Name, out _))
+                throw new TinyAsrException(TinyAsrError.NativeInitializationFailed,
+                    $"TinyLID requires {method.Name} in {loadedPath}.");
+        }
+    }
+
     internal static string LibraryName => (OperatingSystem.IsWindows(), OperatingSystem.IsLinux(),
         OperatingSystem.IsMacOS(), RuntimeInformation.ProcessArchitecture) switch
     {

@@ -41,3 +41,14 @@ local packs, check upstream changes or install the approved revision. The check
 is read-only. Installation verifies both files and publishes the pair together.
 When a different revision appears, review its compatibility and license, update
 the pinned manifest and rebuild the tool before applying the new assets.
+
+
+## Optional TinyLID
+
+The detector in `lid/tinylid.bin` uses `lid/silero_vad.onnx`. Its
+[archive](https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tinylid.bin.gz)
+comes from the same pinned revision as the recognizers and is covered by the
+[upstream Apache 2.0 license](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/README.md#license).
+The [manifest](manifest.json) records compressed and expanded hashes. The VAD
+is the same MIT-licensed file as in the other packs. Use
+`models install-lid` to acquire the pair. See [language detection](../Docs/LANGUAGE_DETECTION.md).

@@ -5,7 +5,7 @@ namespace TinyAsr.NET;
 
 internal sealed record ModelAsset(string ArchiveSha256, string Sha256, long Bytes);
 internal sealed record ModelPack(string Pack, string[] Languages, string ArchiveSha256, string Sha256, long Bytes);
-internal sealed record ModelManifest(string Revision, ModelAsset Vad, ModelPack[] Packs);
+internal sealed record ModelManifest(string Revision, ModelAsset Vad, ModelAsset Detector, ModelPack[] Packs);
 
 public static class ModelCatalog
 {
@@ -34,6 +34,17 @@ public static class ModelCatalog
     {
         var pack = SelectPacks([language]).Single();
         return Path.Combine(ActiveDirectory(Path.Combine(root, pack.Pack)), "model.tzf");
+    }
+
+    internal static string? VerifiedPack(string root, string language)
+    {
+        foreach (var pack in Manifest.Packs.Where(p => p.Languages.Contains(language, StringComparer.OrdinalIgnoreCase))
+            .OrderByDescending(p => p.Pack == "en-ru-uk"))
+        {
+            var directory = ActiveDirectory(Path.Combine(root, pack.Pack));
+            if (ModelInstaller.ValidPair(directory, pack)) return Path.Combine(directory, "model.tzf");
+        }
+        return null;
     }
 
     internal static string ActiveDirectory(string directory)

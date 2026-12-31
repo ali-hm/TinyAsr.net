@@ -2,13 +2,15 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using TinyAsr.NET;
 
 internal static class Commands
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        Converters = { new JsonStringEnumConverter() }
     };
 
     internal static async Task<int> RunAsync(string[] args, bool allowInstall)
@@ -26,25 +28,34 @@ internal static class Commands
             {
                 Console.WriteLine("transcribe|benchmark --input WAV [--model PATH] [--language CODE] [--threads N] [--root DIR] [--json]");
                 Console.WriteLine("models [--root DIR] [--json]");
-                if (allowInstall) Console.WriteLine("models install [--root DIR] [--language CODE] [--json]");
+                if (allowInstall)
+                {
+                    Console.WriteLine("models install [--root DIR] [--language CODE] [--json]");
+                    Console.WriteLine("models install-lid [--root DIR] [--json]");
+                    Console.WriteLine("detect --input WAV [--root DIR] [--json]");
+                    Console.WriteLine("transcribe --language auto --input WAV [--segmented] [--root DIR] [--json]");
+                }
                 return args.Length == 0 ? 2 : 0;
             }
 
             var command = args[0];
             bool install = command == "models" && args.ElementAtOrDefault(1) == "install";
-            if (command is not ("transcribe" or "benchmark" or "models") || install && !allowInstall)
+            bool installDetector = command == "models" && args.ElementAtOrDefault(1) == "install-lid";
+            if (command is not ("transcribe" or "benchmark" or "models" or "detect") ||
+                (!allowInstall && (install || installDetector || command == "detect")))
                 throw new ArgumentException("Unknown command. Use --help.");
             var values = new Dictionary<string, string>(StringComparer.Ordinal);
-            for (int i = install ? 2 : 1; i < args.Length; i++)
+            for (int i = install || installDetector ? 2 : 1; i < args.Length; i++)
             {
                 string key = args[i];
-                if (key == "--json")
+                if (key == "--json" || (key == "--segmented" && allowInstall && command == "transcribe"))
                 {
-                    if (!values.TryAdd(key, "")) throw new ArgumentException("Duplicate --json.");
+                    if (!values.TryAdd(key, "")) throw new ArgumentException($"Duplicate {key}.");
                     continue;
                 }
-                bool valid = key == "--root" || (key == "--language" && (install || command != "models")) ||
-                    (command != "models" && key is "--model" or "--input" or "--threads");
+                bool valid = key == "--root" || (key == "--input" && command != "models") ||
+                    (key == "--language" && install) ||
+                    (command is "transcribe" or "benchmark" && key is "--model" or "--language" or "--threads");
                 if (!valid || i + 1 == args.Length || args[i + 1].StartsWith("--") || string.IsNullOrWhiteSpace(args[i + 1]))
                     throw new ArgumentException($"Invalid option or missing value for {key}. Use --help.");
                 if (!values.TryAdd(key, args[++i])) throw new ArgumentException($"Duplicate {key}.");
@@ -55,6 +66,14 @@ internal static class Commands
             bool json = values.ContainsKey("--json");
             if (command == "models")
             {
+                if (installDetector)
+                {
+                    using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+                    var path = await new ModelInstaller(client).InstallDetectorAsync(root, cancellation.Token);
+                    if (json) Print(new { path, revision = ModelCatalog.Revision });
+                    else Console.WriteLine($"Ready {path}");
+                    return 0;
+                }
                 if (install)
                 {
                     var description = ModelInstaller.Describe([language]);
@@ -78,6 +97,27 @@ internal static class Commands
             }
 
             if (!values.TryGetValue("--input", out var input)) throw new ArgumentException("Provide --input WAV.");
+            bool segmented = values.ContainsKey("--segmented");
+            if (command == "detect" || language == "auto")
+            {
+                if (!allowInstall || command == "benchmark" || values.ContainsKey("--model") || values.ContainsKey("--threads"))
+                    throw new ArgumentException("Automatic language mode uses the local catalog. Specify --root and --input.");
+                await using var detector = await TinyAsrLanguageDetector.CreateAsync(root, cancellationToken: cancellation.Token);
+                if (command == "detect")
+                {
+                    var decision = await detector.DetectFileAsync(input, cancellation.Token);
+                    if (json) Print(decision);
+                    else Console.WriteLine(Describe(decision));
+                    return 0;
+                }
+                var intervals = await detector.TranscribeFileAsync(input, segmented, cancellation.Token);
+                if (json) Print(intervals);
+                else
+                    foreach (var interval in intervals)
+                        Console.WriteLine($"{interval.Start}–{interval.End} {Describe(interval.Decision)} {interval.Transcript?.Text}");
+                return intervals.Any(i => i.Transcript != null) ? 0 : 1;
+            }
+            if (segmented) throw new ArgumentException("Use --language auto with --segmented.");
             if (!int.TryParse(values.GetValueOrDefault("--threads", "4"), out var threads) || threads is < 1 or > 256)
                 throw new ArgumentException("Threads must be an integer from 1 to 256.");
             var model = values.GetValueOrDefault("--model") ?? ModelCatalog.ResolvePath(root, language);
@@ -130,6 +170,9 @@ internal static class Commands
             return 1;
         }
     }
+
+    private static string Describe(LanguageDecision decision) =>
+        FormattableString.Invariant($"{decision.Status} {decision.Language} confidence {decision.Confidence:F3} speech {decision.AnalyzedDuration.TotalSeconds:F2}s");
 
     private static void Print<T>(T result) => Console.WriteLine(JsonSerializer.Serialize(result, Json));
 }

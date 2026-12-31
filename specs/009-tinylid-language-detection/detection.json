@@ -1,0 +1,732 @@
+{
+  "revision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+  "threshold": 0.6,
+  "decisions": [
+    {
+      "file": "mana-217-142.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.93945783,
+      "AnalyzedDuration": "00:00:02.4300000"
+    },
+    {
+      "file": "mana-37-72.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9532195,
+      "AnalyzedDuration": "00:00:05.5540000"
+    },
+    {
+      "file": "mana-379-46.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9251945,
+      "AnalyzedDuration": "00:00:07.0760000"
+    },
+    {
+      "file": "mana-40-87.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.95222574,
+      "AnalyzedDuration": "00:00:04.4440000"
+    },
+    {
+      "file": "mana-475-119.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9417002,
+      "AnalyzedDuration": "00:00:06.6090000"
+    },
+    {
+      "file": "mana-48-76.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.932296,
+      "AnalyzedDuration": "00:00:11.6340000"
+    },
+    {
+      "file": "mana-549-26.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9069484,
+      "AnalyzedDuration": "00:00:06.1980000"
+    },
+    {
+      "file": "mana-77-49.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.93457973,
+      "AnalyzedDuration": "00:00:06.6400000"
+    },
+    {
+      "file": "neyshekar_000112.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9022016,
+      "AnalyzedDuration": "00:00:04.6240000"
+    },
+    {
+      "file": "neyshekar_000141.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9783271,
+      "AnalyzedDuration": "00:00:03.0880000"
+    },
+    {
+      "file": "neyshekar_000204.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.88510954,
+      "AnalyzedDuration": "00:00:03.7280000"
+    },
+    {
+      "file": "neyshekar_000986.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9703553,
+      "AnalyzedDuration": "00:00:05.4240000"
+    },
+    {
+      "file": "neyshekar_002127.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.87292695,
+      "AnalyzedDuration": "00:00:03.0560000"
+    },
+    {
+      "file": "neyshekar_003343.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.94209874,
+      "AnalyzedDuration": "00:00:05.1720000"
+    },
+    {
+      "file": "neyshekar_010274.wav",
+      "expected": "fa",
+      "Status": "Uncertain",
+      "Language": null,
+      "Confidence": 0.5325043,
+      "AnalyzedDuration": "00:00:03.7280000"
+    },
+    {
+      "file": "neyshekar_022868.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.96411973,
+      "AnalyzedDuration": "00:00:14.5080000"
+    },
+    {
+      "file": "neyshekar_026145.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.94221205,
+      "AnalyzedDuration": "00:00:04.3680000"
+    },
+    {
+      "file": "neyshekar_027405.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.91765606,
+      "AnalyzedDuration": "00:00:05.0400000"
+    },
+    {
+      "file": "neyshekar_032732.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.94847006,
+      "AnalyzedDuration": "00:00:04.1440000"
+    },
+    {
+      "file": "neyshekar_036803.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.81531984,
+      "AnalyzedDuration": "00:00:05.2960000"
+    },
+    {
+      "file": "neyshekar_046787.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.8317355,
+      "AnalyzedDuration": "00:00:02.2719999"
+    },
+    {
+      "file": "neyshekar_047788.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.95731604,
+      "AnalyzedDuration": "00:00:03.4400000"
+    },
+    {
+      "file": "neyshekar_049054.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9413654,
+      "AnalyzedDuration": "00:00:04.0800000"
+    },
+    {
+      "file": "neyshekar_054756.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.8909797,
+      "AnalyzedDuration": "00:00:06.2760000"
+    },
+    {
+      "file": "neyshekar_056004.wav",
+      "expected": "fa",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.90537214,
+      "AnalyzedDuration": "00:00:03.4400000"
+    },
+    {
+      "file": "ami-es2002a.wav",
+      "expected": "en",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.87772197,
+      "AnalyzedDuration": "00:00:22.6160000"
+    },
+    {
+      "file": "ami-es2002b.wav",
+      "expected": "en",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.8315691,
+      "AnalyzedDuration": "00:00:24.7040000"
+    },
+    {
+      "file": "jfk.wav",
+      "expected": "en",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.8753321,
+      "AnalyzedDuration": "00:00:08.9840000"
+    },
+    {
+      "file": "hummus-simple-context_ar.wav",
+      "expected": "ar",
+      "Status": "Identified",
+      "Language": "ar",
+      "Confidence": 0.91569465,
+      "AnalyzedDuration": "00:00:02.5920000"
+    },
+    {
+      "file": "test_de.wav",
+      "expected": "de",
+      "Status": "Identified",
+      "Language": "de",
+      "Confidence": 0.9677109,
+      "AnalyzedDuration": "00:00:02.4800000"
+    },
+    {
+      "file": "test_de_norm.wav",
+      "expected": "de",
+      "Status": "Identified",
+      "Language": "de",
+      "Confidence": 0.96293586,
+      "AnalyzedDuration": "00:00:03.5920000"
+    },
+    {
+      "file": "test_it.wav",
+      "expected": "it",
+      "Status": "Identified",
+      "Language": "it",
+      "Confidence": 0.9109067,
+      "AnalyzedDuration": "00:00:03.2799999"
+    },
+    {
+      "file": "test_it_norm.wav",
+      "expected": "it",
+      "Status": "Identified",
+      "Language": "it",
+      "Confidence": 0.9505228,
+      "AnalyzedDuration": "00:00:02.5541875"
+    }
+  ],
+  "errors": {
+    "fa": 1,
+    "en": 0,
+    "ar": 0,
+    "de": 0,
+    "it": 0
+  },
+  "controlled": [
+    {
+      "Start": "00:00:00",
+      "End": "00:00:08",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.8936335,
+      "AnalyzedDuration": "00:00:06.4800000",
+      "Text": "پسر دومم آرمان دبیرستانی است و دلش پر از شور جوانی.",
+      "FirstWord": "00:00:00.5600000",
+      "LastWord": "00:00:06.5199999"
+    },
+    {
+      "Start": "00:00:08",
+      "End": "00:00:16",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.90703803,
+      "AnalyzedDuration": "00:00:06.2880000",
+      "Text": "And so my fellow Americans. Ask not what your country can do for you...",
+      "FirstWord": "00:00:08.4800000",
+      "LastWord": "00:00:15.5600000"
+    },
+    {
+      "Start": "00:00:16",
+      "End": "00:00:24",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.69310313,
+      "AnalyzedDuration": "00:00:02.6960000",
+      "Text": "Ask what you can do for your country.",
+      "FirstWord": "00:00:16.3200000",
+      "LastWord": "00:00:18.5200000"
+    },
+    {
+      "Start": "00:00:24",
+      "End": "00:00:32",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.90537214,
+      "AnalyzedDuration": "00:00:03.4400000",
+      "Text": "گاهی شهرزاد برای آرش کتاب می‌برد.",
+      "FirstWord": "00:00:25.0800000",
+      "LastWord": "00:00:27.7600000"
+    }
+  ],
+  "interview": [
+    {
+      "Start": "00:00:00",
+      "End": "00:00:08",
+      "Status": "Uncertain",
+      "Language": null,
+      "Confidence": 0.1271373,
+      "AnalyzedDuration": "00:00:07.6880000",
+      "Text": null,
+      "FirstWord": null,
+      "LastWord": null
+    },
+    {
+      "Start": "00:00:08",
+      "End": "00:00:16",
+      "Status": "Uncertain",
+      "Language": null,
+      "Confidence": 0.44853297,
+      "AnalyzedDuration": "00:00:07.9520000",
+      "Text": null,
+      "FirstWord": null,
+      "LastWord": null
+    },
+    {
+      "Start": "00:00:16",
+      "End": "00:00:24",
+      "Status": "Uncertain",
+      "Language": null,
+      "Confidence": 0.23382747,
+      "AnalyzedDuration": "00:00:07.5920000",
+      "Text": null,
+      "FirstWord": null,
+      "LastWord": null
+    },
+    {
+      "Start": "00:00:24",
+      "End": "00:00:32",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.6456956,
+      "AnalyzedDuration": "00:00:07.9520000",
+      "Text": "You pleased to present yourself and also to explain how you have joined this group and also the work that you are doing and that you have...",
+      "FirstWord": "00:00:24.2000000",
+      "LastWord": "00:00:31.7200000"
+    },
+    {
+      "Start": "00:00:32",
+      "End": "00:00:40",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9320861,
+      "AnalyzedDuration": "00:00:07.3440000",
+      "Text": "ممنونم. من محسن هستم تقریبا بیشتر از",
+      "FirstWord": "00:00:35.2400000",
+      "LastWord": "00:00:39.6400000"
+    },
+    {
+      "Start": "00:00:40",
+      "End": "00:00:48",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.7085114,
+      "AnalyzedDuration": "00:00:07.9840000",
+      "Text": "۱۰ سال هستش که در ویکی‌پدیای فارسی مشغول به کار هستن و سعی می‌کنم که محتوای مفید رو به زبان فارسی",
+      "FirstWord": "00:00:40.8400000",
+      "LastWord": "00:00:47.1600000"
+    },
+    {
+      "Start": "00:00:48",
+      "End": "00:00:56",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9625643,
+      "AnalyzedDuration": "00:00:07.7920000",
+      "Text": "ایجاد بکنن. حقیقتش اینه که این بحث استراتژی برای بنیاد ویکی‌مدیا از سال ۲۰۱۵ شروع شد و در حال بررسی بقیه",
+      "FirstWord": "00:00:48",
+      "LastWord": "00:00:55.7200000"
+    },
+    {
+      "Start": "00:00:56",
+      "End": "00:01:04",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9506255,
+      "AnalyzedDuration": "00:00:07.3440000",
+      "Text": "که چطور میشه وضعیت رو بهتر کرد. در این استراتژی و این بحث‌های مربوط به اون",
+      "FirstWord": "00:00:56.2400000",
+      "LastWord": "00:01:02.3600000"
+    },
+    {
+      "Start": "00:01:04",
+      "End": "00:01:12",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.7897762,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "خیلی سعی می‌کردم و فکر می‌کردم که چطور می‌تونم نقشی داشته باشم. تا اینکه سال گذشته فرصتی پیش اومد و دعوتنامه اومد که اون",
+      "FirstWord": "00:01:04",
+      "LastWord": "00:01:11.7200000"
+    },
+    {
+      "Start": "00:01:12",
+      "End": "00:01:20",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9724492,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "کسایی که علاقه‌مند هستن به بحث‌های مربوط به استراتژی و آینده بیان ملحق بشن به گروه‌هایی که فکر می‌کنن بیشترین",
+      "FirstWord": "00:01:12",
+      "LastWord": "00:01:19.6400000"
+    },
+    {
+      "Start": "00:01:20",
+      "End": "00:01:28",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9130717,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "تناسب فکری یا قرابت فکری رو با اونا دارن. من بررسی کردم تو این ۹ تا گروهی که بودن، گروه ادوکسی که به معنی",
+      "FirstWord": "00:01:20",
+      "LastWord": "00:01:27.6400000"
+    },
+    {
+      "Start": "00:01:28",
+      "End": "00:01:36",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.7986514,
+      "AnalyzedDuration": "00:00:07.6640000",
+      "Text": "این هستش که گروه‌هایی که تلاش می‌کنن که وضعیت ویکی‌پدیا رو بهتر بکنن در سراسر جهان بپیوندن تقاضا کردن و",
+      "FirstWord": "00:01:28.6800000",
+      "LastWord": "00:01:35.6400000"
+    },
+    {
+      "Start": "00:01:36",
+      "End": "00:01:44",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.89052874,
+      "AnalyzedDuration": "00:00:07.6960000",
+      "Text": "تقاضای عضویت من قبول شد. من حالا جزئی از این هفت هشت نفری هستم که روی این با این تیم داریم روی این مسئله کار می‌کنیم. حدود یک",
+      "FirstWord": "00:01:36",
+      "LastWord": "00:01:43.6800000"
+    },
+    {
+      "Start": "00:01:44",
+      "End": "00:01:52",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.96320564,
+      "AnalyzedDuration": "00:00:07.8480000",
+      "Text": "یک سالی هستش که داریم روی این مسئله شروع کردیم کار کردن و سعی می‌کنیم با هم‌تیمی‌های محترم هم که از کشورهای مختلفی هستن.",
+      "FirstWord": "00:01:44",
+      "LastWord": "00:01:51.1600000"
+    },
+    {
+      "Start": "00:01:52",
+      "End": "00:02:00",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.944013,
+      "AnalyzedDuration": "00:00:07.9760000",
+      "Text": "هفته حداقل یک ساعت، دو ساعت جلسه داشته باشیم، صحبت بکنیم و بتونیم به توصیه‌نامه‌هایی برسیم که بنیاد ویکی‌مدیا اون‌ها رو برای سال",
+      "FirstWord": "00:01:52.2400000",
+      "LastWord": "00:01:59.6400000"
+    },
+    {
+      "Start": "00:02:00",
+      "End": "00:02:08",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9534015,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "آینده باید بررسی بکنه و تصویب بکنه و وقتی که تصویب بشن و توسط هیئت امنای بنیاد رسمی بشن، اونا باید",
+      "FirstWord": "00:02:00.2800000",
+      "LastWord": "00:02:07.6800000"
+    },
+    {
+      "Start": "00:02:08",
+      "End": "00:02:16",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9370619,
+      "AnalyzedDuration": "00:00:07.8080000",
+      "Text": "توسط بنیاد و سایر کارمنداش و همه چیش اجرا بشه و به عنوان استراتژی آینده بنیاد محسوب میشه. ممنونم محسن.",
+      "FirstWord": "00:02:08.3600000",
+      "LastWord": "00:02:15.6800000"
+    },
+    {
+      "Start": "00:02:16",
+      "End": "00:02:24",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.62404203,
+      "AnalyzedDuration": "00:00:07.7840000",
+      "Text": "The next question I would like to ask you, after the background that you have presented, you have now just finalized...",
+      "FirstWord": "00:02:16.7200000",
+      "LastWord": "00:02:23.6800000"
+    },
+    {
+      "Start": "00:02:24",
+      "End": "00:02:32",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.75302136,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "A draft of some recommendations. So I would like you to give us example of the recommendation that the advocacy group have presented and to detect...",
+      "FirstWord": "00:02:24",
+      "LastWord": "00:02:31.6800000"
+    },
+    {
+      "Start": "00:02:32",
+      "End": "00:02:40",
+      "Status": "Uncertain",
+      "Language": null,
+      "Confidence": 0.50784034,
+      "AnalyzedDuration": "00:00:08",
+      "Text": null,
+      "FirstWord": null,
+      "LastWord": null
+    },
+    {
+      "Start": "00:02:40",
+      "End": "00:02:48",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9697515,
+      "AnalyzedDuration": "00:00:07.5040000",
+      "Text": "که به توصیه‌هایی برسیم که به صورت جهانی و به صورت سراسری مقبول باشه. انجام چنین کاری خیلی سخته. حقیقتش در ادامه",
+      "FirstWord": "00:02:40.0400000",
+      "LastWord": "00:02:47.7200000"
+    },
+    {
+      "Start": "00:02:48",
+      "End": "00:02:56",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.8516497,
+      "AnalyzedDuration": "00:00:07.9840000",
+      "Text": "انقدر سخت به نظر نمی‌رسید، اما هر چقدر که جلوتر رفتیم متوجه شدیم که این کار خیلی کار سختی هست. اما یکی از نکاتی که ما راجع بهش تاپ کردیم.",
+      "FirstWord": "00:02:48.2000000",
+      "LastWord": "00:02:55.7200000"
+    },
+    {
+      "Start": "00:02:56",
+      "End": "00:03:04",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.90952,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "داریم و راجع بهش بحث کردیم، این هستش که بتونیم بنیاد ویکی‌مدیا رو قانع بکنیم که یک جایی به اسم سنترال هاب یا یک هاب مرکزی",
+      "FirstWord": "00:02:56.0400000",
+      "LastWord": "00:03:03.3200000"
+    },
+    {
+      "Start": "00:03:04",
+      "End": "00:03:12",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.98310596,
+      "AnalyzedDuration": "00:00:07.9200000",
+      "Text": "پایگاه مرکزی داشته باشن، کسانی که می‌خوان آگاهی رو نسبت به کارهایی که ویکی‌پدیا می‌کنه و نقشی که بنیاد می‌تونه داشته باشه زیر",
+      "FirstWord": "00:03:04.1200000",
+      "LastWord": "00:03:11.6800000"
+    },
+    {
+      "Start": "00:03:12",
+      "End": "00:03:20",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.81818926,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "بکنن، به اونجا ملحق بشن و به صورت مرکزی اون چیزایی که لازم دارن رو بگیرن، به صورت مرکزی سؤالاتشون رو مطرح بکنن، به صورت مرکزی جواب‌هاشون رو بگیرن.",
+      "FirstWord": "00:03:12.0400000",
+      "LastWord": "00:03:19.7600000"
+    },
+    {
+      "Start": "00:03:20",
+      "End": "00:03:28",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.92478895,
+      "AnalyzedDuration": "00:00:07.6000000",
+      "Text": "و این یکی از توصیه‌هایی هست که ما به بنیاد ویکیمدی خواهیم کرد که امیدواریم که این توصیه‌های هیئت من رو هم مصوب بکنه و به عنوان سیاست",
+      "FirstWord": "00:03:21.5200000",
+      "LastWord": "00:03:27.6800000"
+    },
+    {
+      "Start": "00:03:28",
+      "End": "00:03:36",
+      "Status": "Uncertain",
+      "Language": null,
+      "Confidence": 0.5912882,
+      "AnalyzedDuration": "00:00:07.4400000",
+      "Text": null,
+      "FirstWord": null,
+      "LastWord": null
+    },
+    {
+      "Start": "00:03:36",
+      "End": "00:03:44",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.8195698,
+      "AnalyzedDuration": "00:00:07.8800000",
+      "Text": "After you talked about the past, the present, I would like to know what are the next steps in the future for the working group in advocacy...",
+      "FirstWord": "00:03:36",
+      "LastWord": "00:03:43.6800000"
+    },
+    {
+      "Start": "00:03:44",
+      "End": "00:03:52",
+      "Status": "Identified",
+      "Language": "en",
+      "Confidence": 0.82731724,
+      "AnalyzedDuration": "00:00:07.3360000",
+      "Text": "In general for the strategy process, what are the plans for the future, and also what is the role of the community in these plans?",
+      "FirstWord": "00:03:44.1200000",
+      "LastWord": "00:03:51.1600000"
+    },
+    {
+      "Start": "00:03:52",
+      "End": "00:04:00",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9816357,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "حقیقتش اینه که ما بحث‌های خیلی زیادی رو کردیم و بحث‌های زیادی هم در پیش رو باقی مانده، ولی حالا ما داریم سعیمون رو می‌کنیم که واسه چند ماه آینده تا",
+      "FirstWord": "00:03:52.1600000",
+      "LastWord": "00:03:59"
+    },
+    {
+      "Start": "00:04:00",
+      "End": "00:04:08",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9025247,
+      "AnalyzedDuration": "00:00:07.9760000",
+      "Text": "یک ماه آینده یک سری از این توصیه‌نامه‌ها رو نهایی بکنیم. بعد یک جلسه برگزار خواهد شد که هماهنگسازی بشه بین ورکینگ گروپ‌های کار",
+      "FirstWord": "00:04:00.2800000",
+      "LastWord": "00:04:07.6800000"
+    },
+    {
+      "Start": "00:04:08",
+      "End": "00:04:16",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.92627084,
+      "AnalyzedDuration": "00:00:07.8160000",
+      "Text": "گروه‌های مختلفی که در کشورهای مختلف و گروه‌های مختلف کار می‌کنن، این‌ها بتونن این رو متمرکز بکنن و بحث رو",
+      "FirstWord": "00:04:08",
+      "LastWord": "00:04:15.3200000"
+    },
+    {
+      "Start": "00:04:16",
+      "End": "00:04:24",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.97617507,
+      "AnalyzedDuration": "00:00:07.9840000",
+      "Text": "به سویی پیش ببرن که به نتیجه برسه، اما این زمان می‌بره ما این رو می‌دونیم. اما خب برنامه ما اینه که تا چند ماه آینده اینو تموم بکنیم، توصیه‌نامه‌ها قطع بشه.",
+      "FirstWord": "00:04:16.0400000",
+      "LastWord": "00:04:23.7200000"
+    },
+    {
+      "Start": "00:04:24",
+      "End": "00:04:32",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.9717316,
+      "AnalyzedDuration": "00:00:08",
+      "Text": "به هیئت امنا فرستاده بشه. بعد از اینکه هیئت امنات تصویب کرد، این‌ها به صورت اجرایی برای اجرایی شدن به دست بنیاد خواهد رفت و امیدواریم که بعد از اینکه اجرایی",
+      "FirstWord": "00:04:24.2400000",
+      "LastWord": "00:04:31.6800000"
+    },
+    {
+      "Start": "00:04:32",
+      "End": "00:04:40",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.6934184,
+      "AnalyzedDuration": "00:00:07.6400000",
+      "Text": "ما سال دیگه فرصت این رو داشته باشیم که این‌ها رو یه بازبینی مجدد بکنیم ببینیم که از این توصیه‌نامه‌هایی که ما کردیم کدوم‌ها کار کردن، کدوم کار",
+      "FirstWord": "00:04:32.9200000",
+      "LastWord": "00:04:39.6800000"
+    },
+    {
+      "Start": "00:04:40",
+      "End": "00:04:48",
+      "Status": "Identified",
+      "Language": "fa",
+      "Confidence": 0.96519184,
+      "AnalyzedDuration": "00:00:07.6960000",
+      "Text": "کار نکردیم و کدوم‌ها باید تغییر پیدا بکنن. از برنامه ما این هستش که سال آینده روی بازبینی این‌ها کار بکنیم و زمان می‌گذاریم.",
+      "FirstWord": "00:04:40",
+      "LastWord": "00:04:46.7600000"
+    },
+    {
+      "Start": "00:04:48",
+      "End": "00:04:51.9277500",
+      "Status": "Uncertain",
+      "Language": null,
+      "Confidence": 0.19361413,
+      "AnalyzedDuration": "00:00:03.1440000",
+      "Text": null,
+      "FirstWord": null,
+      "LastWord": null
+    }
+  ]
+}

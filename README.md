@@ -35,7 +35,7 @@ dotnet run --project src/TinyAsr.Cli -c Release --no-build -- benchmark --model 
 dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --language en --input tests/fixtures/speech/en/ami-es2002a.wav
 ```
 
-Only `models install` requests downloads. Listing inspects local packs. The
+Only `models install` and `models install-lid` request downloads. Listing inspects local packs. The
 benchmark reports initialization, first use, three repeats and mean real-time
 factor. An RTF of 0.06 means 1.2 seconds to process 20 seconds of audio.
 The [full benchmark](specs/006-integration-cpu-benchmarks/verification.md) uses
@@ -73,6 +73,7 @@ dotnet run --project samples/ConsoleDemo -c Release --no-build -- models/fa/mode
 dotnet run --project samples/StreamingDemo -c Release --no-build -- models/fa/model.tzf tests/fixtures/speech/fa/neyshekar_054756.wav
 ```
 
+- [Automatic language detection and mixed-language recordings](Docs/LANGUAGE_DETECTION.md)
 - [Architecture, audio and streaming](Docs/ARCHITECTURE.md)
 - [Model setup, integrity and recovery](Docs/MODEL_MANAGEMENT.md)
 - [Native ownership and troubleshooting](Docs/NATIVE_INTEROP.md)
