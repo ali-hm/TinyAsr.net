@@ -32,6 +32,8 @@ The [model inventory](../../models/README.md) lists the five checked-in packs.
 The [model tool](../../specs/004-model-pack-management/quickstart.md) checks
 upstream changes and installs verified pairs. ModelManager switches engines
 while accepted requests finish on their original model.
+The [streaming API](../../specs/005-streaming-voice-activity/quickstart.md)
+provides independent sessions and ordered updates with required Silero VAD.
 The [speech fixtures](../../tests/fixtures/speech/README.md) include all five
 languages and two English meetings. [Spec 009](../../specs/009-tinylid-language-detection/spec.md)
 defines optional TinyLID detection and mixed-language transcription.

@@ -39,4 +39,18 @@ internal static class NativeMethods
 
     [DllImport(Library, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     internal static extern void tinyasr_file_free(nint file);
+
+    [DllImport(Library, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    internal static extern SessionHandle tinyasr_session_new(ModelHandle model,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string language, nint clock, uint beam, int lowCpu,
+        [Out] byte[] error, nuint length);
+
+    [DllImport(Library, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    internal static extern unsafe nint tinyasr_session_push(SessionHandle session, float* samples, nuint count);
+
+    [DllImport(Library, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    internal static extern nint tinyasr_session_finish(SessionHandle session);
+
+    [DllImport(Library, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    internal static extern void tinyasr_session_free(nint session);
 }

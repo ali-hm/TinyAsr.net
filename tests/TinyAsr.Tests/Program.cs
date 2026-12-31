@@ -50,6 +50,21 @@ var words = new[] { new TinyAsrSegment("می‌روم", default, default, false)
 Check(TinyAsrResult.ComposeText(words) == "می‌روم، خانه", "Unicode or join lost");
 Console.WriteLine("PASS Persian spacing");
 
+var replay = new TinyAsrTranscript();
+var updates = TinyAsrUpdate.Parse("""
+    [
+      {"type":"partial","open":[{"text":"اول","start":0,"end":0.1}],"tail":[]},
+      {"type":"partial","open":[{"text":"دوم","start":0,"end":0.1}],"tail":[]},
+      {"type":"commit","words":[{"text":"دوم","start":0,"end":0.1}]},
+      {"type":"commit","words":[{"text":"دوم","start":0.2,"end":0.3}]}
+    ]
+    """);
+foreach (var update in updates) replay.Apply(update);
+Check(replay.Text == "دوم دوم", "Partial replacement or repeated words");
+replay.Apply(new TinyAsrUpdate(TinyAsrUpdateKind.Replace, words, []));
+Check(replay.Text == "می‌روم، خانه", "Final replacement");
+Console.WriteLine("PASS streaming replay and replacement");
+
 var temp = Path.GetTempFileName();
 try
 {

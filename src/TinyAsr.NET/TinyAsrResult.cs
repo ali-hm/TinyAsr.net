@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 
 namespace TinyAsr.NET;
 
@@ -8,6 +9,15 @@ public sealed record TinyAsrSegment(string Text, TimeSpan Start, TimeSpan End, b
 public sealed record TinyAsrResult(string Text, IReadOnlyList<TinyAsrSegment> Segments,
     string Language, TimeSpan ProcessingDuration, TimeSpan AudioDuration)
 {
+    /// <summary>Events emitted by the final streaming call. Empty for recorded audio.</summary>
+    public IReadOnlyList<TinyAsrUpdate> FinalUpdates { get; init; } = [];
+
+    internal static TinyAsrSegment ReadWord(JsonElement word) => new(
+        word.GetProperty("text").GetString()!,
+        TimeSpan.FromSeconds(word.GetProperty("start").GetDouble()),
+        TimeSpan.FromSeconds(word.GetProperty("end").GetDouble()),
+        word.TryGetProperty("join", out var join) && join.GetBoolean());
+
     internal static string ComposeText(IEnumerable<TinyAsrSegment> words)
     {
         var text = new StringBuilder();

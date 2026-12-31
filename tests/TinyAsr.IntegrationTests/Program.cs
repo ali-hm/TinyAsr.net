@@ -5,6 +5,11 @@ using TinyAsr.NET;
 using TinyAsr.NET.Native;
 
 Console.OutputEncoding = Encoding.UTF8;
+if (args.Contains("--stream"))
+{
+    await StreamingTests.RunAsync();
+    return;
+}
 const string reference = "یک دو سه چهار پنج شش هفت هشت نه صفر";
 const string fixture = "tests/native/fixtures/persian-digits.wav";
 var options = new TinyAsrOptions { ModelPath = "models/fa/model.tzf", Threads = 4 };

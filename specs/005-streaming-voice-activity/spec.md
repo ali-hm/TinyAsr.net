@@ -28,15 +28,16 @@ As a live-caption developer, I need to feed successive audio chunks and finish a
 
 ### User Story 2 - Detect speech (Priority: P2)
 
-As a developer, I need optional voice activity detection to handle silence according to the verified model contract.
+As a developer, I need the required voice activity detector to distinguish speech from silence.
 
 **Why this priority**: Speech detection affects which audio reaches recognition.
 
-**Independent Test**: Compare speech and silence with the supported detector enabled and disabled.
+**Independent Test**: Compare speech and silence with the required detector and verify that a missing VAD asset prevents initialization.
 
 **Acceptance Scenarios**:
 
-1. **Given** a configurable detector and its required assets, **When** the caller enables detection, **Then** the documented speech and silence behavior is observable.
+1. **Given** the recognizer and required VAD assets, **When** the caller feeds speech and silence, **Then** the documented speech and silence behavior is observable.
+2. **Given** a missing VAD file, **When** the caller creates the engine, **Then** the error identifies the required companion file.
 
 ---
 

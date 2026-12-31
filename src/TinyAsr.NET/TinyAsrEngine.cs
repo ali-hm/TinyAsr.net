@@ -11,6 +11,7 @@ public sealed class TinyAsrEngine : IAsyncDisposable
     private readonly ModelHandle model;
     private readonly SemaphoreSlim capacity;
     private readonly Lock gate = new();
+    private readonly HashSet<TinyAsrStream> streams = [];
     private readonly CancellationTokenSource shutdown = new();
     private readonly TaskCompletionSource drained = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private Task? disposal;
@@ -95,6 +96,45 @@ public sealed class TinyAsrEngine : IAsyncDisposable
             cancellationToken);
     }
 
+    /// <summary>Reserve one request slot for a live session. Dispose the session when finished.</summary>
+    public Task<TinyAsrStream> StartStreamingAsync(CancellationToken cancellationToken = default)
+    {
+        return Task.Run(() =>
+        {
+            lock (gate)
+            {
+                ObjectDisposedException.ThrowIf(disposal != null, this);
+                cancellationToken.ThrowIfCancellationRequested();
+                if (!capacity.Wait(0))
+                    throw new InvalidOperationException("No free session slot. Finish a request or increase the engine limit.");
+                try
+                {
+                    var stream = new TinyAsrStream(this, SessionHandle.Create(model, Options.Language));
+                    streams.Add(stream);
+                    Interlocked.Increment(ref active);
+                    return stream;
+                }
+                catch
+                {
+                    capacity.Release();
+                    throw;
+                }
+            }
+        }, cancellationToken);
+    }
+
+    internal void CloseStream(TinyAsrStream stream)
+    {
+        lock (gate)
+        {
+            if (streams.Remove(stream))
+            {
+                Interlocked.Decrement(ref active);
+                capacity.Release();
+            }
+        }
+    }
+
     private async Task<TinyAsrResult> RunAsync(Func<CancellationToken, TinyAsrResult> work, CancellationToken token)
     {
         lock (gate)
@@ -164,10 +204,7 @@ public sealed class TinyAsrEngine : IAsyncDisposable
                     using var document = JsonDocument.Parse(json);
                     foreach (var word in document.RootElement.EnumerateArray())
                     {
-                        words.Add(new TinyAsrSegment(word.GetProperty("text").GetString()!,
-                            TimeSpan.FromSeconds(word.GetProperty("start").GetDouble()),
-                            TimeSpan.FromSeconds(word.GetProperty("end").GetDouble()),
-                            word.TryGetProperty("join", out var join) && join.GetBoolean()));
+                        words.Add(TinyAsrResult.ReadWord(word));
                     }
                 }
                 catch (Exception ex) when (ex is JsonException or InvalidOperationException or KeyNotFoundException)
@@ -196,6 +233,10 @@ public sealed class TinyAsrEngine : IAsyncDisposable
     private async Task DisposeCoreAsync()
     {
         await shutdown.CancelAsync().ConfigureAwait(false);
+        TinyAsrStream[] sessions;
+        lock (gate) sessions = streams.ToArray();
+        foreach (var session in sessions)
+            await session.DisposeAsync().ConfigureAwait(false);
         await drained.Task.ConfigureAwait(false);
         model.Dispose();
         capacity.Dispose();

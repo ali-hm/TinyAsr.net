@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added native live sessions with provisional updates, timed words and
+  final transcript replay. See the [streaming guide](../specs/005-streaming-voice-activity/quickstart.md).
+
 - Added [speech fixtures](../tests/fixtures/speech/README.md) for Persian,
   English, German, Arabic and Italian, including two annotated English meetings.
 

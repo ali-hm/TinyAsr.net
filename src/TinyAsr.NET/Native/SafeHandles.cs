@@ -48,31 +48,56 @@ internal sealed class ModelHandle() : SafeHandle(nint.Zero, true)
     }
 }
 
-internal sealed class FileHandle() : SafeHandle(nint.Zero, true)
+internal abstract class RecognitionHandle() : SafeHandle(nint.Zero, true)
 {
     private ModelHandle? parent;
     public override bool IsInvalid => handle == nint.Zero;
 
-    internal static FileHandle Create(ModelHandle model, string language)
+    protected void Retain(ModelHandle model, byte[] error)
     {
-        var error = new byte[1024];
-        var file = NativeMethods.tinyasr_file_new(model, language, 0, error, (nuint)error.Length);
-        if (file.IsInvalid)
+        if (IsInvalid)
         {
-            file.Dispose();
+            Dispose();
             throw new TinyAsrException(TinyAsrError.TranscriptionFailed, ModelHandle.ReadError(error));
         }
         // The engine holds the model during creation. Retain its lease through finalization too.
         var added = false;
         model.DangerousAddRef(ref added);
-        file.parent = model;
-        return file;
+        parent = model;
     }
 
     protected override bool ReleaseHandle()
     {
-        NativeMethods.tinyasr_file_free(handle);
+        Free(handle);
         parent?.DangerousRelease();
         return true;
     }
+
+    protected abstract void Free(nint value);
+}
+
+internal sealed class FileHandle : RecognitionHandle
+{
+    internal static FileHandle Create(ModelHandle model, string language)
+    {
+        var error = new byte[1024];
+        var file = NativeMethods.tinyasr_file_new(model, language, 0, error, (nuint)error.Length);
+        file.Retain(model, error);
+        return file;
+    }
+
+    protected override void Free(nint value) => NativeMethods.tinyasr_file_free(value);
+}
+
+internal sealed class SessionHandle : RecognitionHandle
+{
+    internal static SessionHandle Create(ModelHandle model, string language)
+    {
+        var error = new byte[1024];
+        var session = NativeMethods.tinyasr_session_new(model, language, 0, 0, 0, error, (nuint)error.Length);
+        session.Retain(model, error);
+        return session;
+    }
+
+    protected override void Free(nint value) => NativeMethods.tinyasr_session_free(value);
 }
