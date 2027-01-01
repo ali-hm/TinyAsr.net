@@ -5,6 +5,17 @@ Persian is the default. The project includes five model packs, a standalone
 CLI, a console example and a streaming sample. Verified targets are Windows x64
 and Linux x64. See the [deployment matrix](specs/007-cross-platform-packaging/verification.md).
 
+## NuGet
+
+```powershell
+dotnet add package AliHm.TinyAsr --version 0.1.0
+dotnet add package AliHm.TinyAsr.Models.Fa --version 0.1.0
+```
+
+The [deployment guide](Docs/DEPLOYMENT.md) lists the separate language packages,
+TinyLID and the optional speaker companion. Use the `models` directory under
+`AppContext.BaseDirectory` for installed model packages.
+
 ## First transcription
 
 From the checkout root, use the .NET 10 SDK. Windows needs the x64 Visual C++

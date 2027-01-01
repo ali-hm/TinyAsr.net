@@ -5,6 +5,7 @@
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="TinyAsr.NET" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Models.Fa" Version="0.1.0" />
   </ItemGroup>
 </Project>

@@ -87,3 +87,8 @@ require shared level correction before writing PCM16.
 The [meeting guide](../MEETINGS.md) covers the combined workflow. The
 `--meeting-transcript` integration suite checks both full recordings with
 names, turn and word clocks, overlap attribution and language evidence.
+
+The [deployment guide](../DEPLOYMENT.md) lists AliHm.TinyAsr and the optional
+packages. The local feed is obj/packages. Build it with scripts/package.ps1
+and verify the consumer with scripts/test-package.ps1. The publishing script
+uses a NuGet.org API key outside the checkout.

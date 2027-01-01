@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreSources>$(MSBuildThisFileDirectory)../../obj/packages;https://api.nuget.org/v3/index.json</RestoreSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AliHm.TinyAsr.Speakers" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Models.Fa" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Models.En" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Models.Ar" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Models.De" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Models.It" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Models.Lid" Version="0.1.0" />
+  </ItemGroup>
+</Project>

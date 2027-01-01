@@ -17,19 +17,38 @@ An invalid cache entry stops startup. Remove that entry before retrying.
 
 ## Installation and publishing
 
-Build the package from the repository root and install it from the local feed.
+Build all eight packages from the repository root. In a consumer project,
+install the SDK and one or more language packages. For a local test, use
+the feed in the example. For NuGet.org, omit the `--source` option.
 
 ```powershell
 pwsh -NoProfile -File scripts/package.ps1
-dotnet add package TinyAsr.NET --version 0.1.0 --source D:/projects/TinyAsr.net/obj/packages
+dotnet add package AliHm.TinyAsr --version 0.1.0 --source D:/projects/TinyAsr.net/obj/packages
+dotnet add package AliHm.TinyAsr.Models.Fa --version 0.1.0 --source D:/projects/TinyAsr.net/obj/packages
 ```
 
-Use the package command in the consumer project. The feed path above is the
-local development checkout. The model path must point to a compatible file
-with its VAD alongside it. See the [model inventory](../models/README.md).
+| Package | Model directory | Primary use |
+| --- | --- | --- |
+| AliHm.TinyAsr.Models.Fa | models/fa | Persian |
+| AliHm.TinyAsr.Models.En | models/en-ru-uk | English |
+| AliHm.TinyAsr.Models.Ar | models/ar | Arabic |
+| AliHm.TinyAsr.Models.De | models/fr-de | German |
+| AliHm.TinyAsr.Models.It | models/en-es-it-pt | Italian |
+| AliHm.TinyAsr.Models.Lid | models/lid | Language detection |
+
+A model package copies its model and Silero VAD into the application
+output and publish directories. Resolve the file with
+`ModelCatalog.ResolvePath(Path.Combine(AppContext.BaseDirectory, "models"), "fa")`.
+The [model inventory](../models/README.md) lists additional language codes.
+`AliHm.TinyAsr.Speakers` adds speaker analysis, depends on the SDK and CPU
+ONNX Runtime, and uses the separately installed [speaker assets](../models/speakers/README.md).
+
+The release script `scripts/publish-packages.ps1` checks the local package
+digests before uploading to NuGet.org. It uses the configured NuGet API
+key. Use it for a new release only. NuGet versions are immutable.
 
 For a framework-dependent app, install the .NET 10 runtime. Self-contained
-apps include the runtime. Single-file publication requires native extraction
+apps include the runtime. Single-file publication keeps model files alongside the application. Native libraries require extraction
 and a writable per-user extraction directory. Use `DOTNET_BUNDLE_EXTRACT_BASE_DIR`
 to select a private directory. These examples use win-x64. Substitute linux-x64
 for Linux.

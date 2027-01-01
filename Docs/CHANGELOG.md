@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added [NuGet packages](DEPLOYMENT.md) for the SDK, speaker companion,
+  five language packs and TinyLID. Each model package supplies its own VAD.
+
 - Added [meeting transcripts](MEETINGS.md) with caller-supplied speaker names,
   overlap handling, TinyLID evidence and time-stamped TinyASR words.
 

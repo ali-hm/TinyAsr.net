@@ -1,10 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageId>AliHm.TinyAsr.Speakers</PackageId>
+    <Authors>Ali Hamidi</Authors>
+    <PackageProjectUrl>https://github.com/ali-hm/TinyAsr.net</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>tinyasr;diarization;separation;speech-to-text</PackageTags>
     <Description>Optional offline speaker analysis for TinyAsr.NET.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Version>0.1.0</Version>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="../../packaging/Speakers.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../LICENSE;../../NOTICE" Pack="true" PackagePath="/" />
     <ProjectReference Include="../TinyAsr.NET/TinyAsr.NET.csproj">
       <AdditionalProperties Condition="'$(RuntimeIdentifier)' != ''">TinyAsrRid=$(RuntimeIdentifier)</AdditionalProperties>
     </ProjectReference>

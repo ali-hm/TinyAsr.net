@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageId>AliHm.TinyAsr</PackageId>
+    <PackageProjectUrl>https://github.com/ali-hm/TinyAsr.net</PackageProjectUrl>
+    <PackageTags>tinyasr;asr;offline;persian;speech-to-text</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Offline CPU speech recognition for .NET using TinyASR and separately installed model packs.</Description>
@@ -17,7 +20,7 @@
     <InternalsVisibleTo Include="TinyAsr.Tests" />
     <InternalsVisibleTo Include="TinyAsr.IntegrationTests" />
     <None Include="../../NOTICE;../../LICENSE;../../runtimes/win-x64/native/TinyASR-LICENSE.txt" Pack="true" PackagePath="/" />
-    <None Include="../../Docs/DEPLOYMENT.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../packaging/SDK.md" Pack="true" PackagePath="README.md" />
 
   </ItemGroup>
   <ItemGroup Condition="'$(TinyAsrEmbedWindows)' == 'true'">
