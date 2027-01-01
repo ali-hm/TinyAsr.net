@@ -74,3 +74,37 @@ handle count returned to zero and recognizer loads matched releases. Explicit
 recognition and offline inference work independently of detector acquisition.
 The isolated Persian digits scored 0.333 and returned Uncertain, while the
 explicit Persian mode returned all ten digits.
+
+
+## Configurable window verification
+
+The Release solution and unit suite passed. The original `--lid` suite
+retained its 33-clip baseline, controlled multilingual sequence and resource
+checks. The `--lid-windows` suite verified all 43 meeting intervals, no
+recognizer loads during detection, silence, final partial windows, cancellation
+and reuse. Invalid CLI settings returned exit status 2. A threshold of 1.0 on
+a repeated real Persian recording forced uncertain retries. The 40-second
+cap analyzed 32.400 seconds of speech. The 60-second cap analyzed 48.856
+seconds. The final partial intervals ended at exactly 64 seconds.
+
+| Recording and mode | Intervals | Decisions | Words |
+| --- | ---: | --- | ---: |
+| AMI ES2002a, fixed 30 s | 43 | 33 English, 10 uncertain | 1,843 |
+| AMI ES2002a, adaptive 40 s | 83 | 72 English, 7 uncertain, 3 no speech, 1 Danish | 1,861 |
+| Wikimedia interview, adaptive 60 s | 27 | 23 Persian, 2 English, 2 uncertain | 644 |
+
+All CLI intervals were contiguous and all word times remained inside their
+source intervals. The meeting ended at 21:12.64. Its last fixed interval lasted
+12.64 seconds. Using the [comparison methodology](window-comparison.md), fixed
+30-second detection covered 91.0% of annotated speech with no wrong language
+labels. Adaptive 40-second detection covered 92.3% and mislabeled 0.9% as Danish
+at 15:04–15:12. The adaptive interview left the opening minute uncertain. It
+covered approximately 35.6% of the sampled English and 85.8% of the sampled
+Persian, compared with 64.4% and 95.4% for the default eight-second windows.
+
+Run the additional checks on Windows x64 with the local models and fixtures.
+
+```powershell
+dotnet run --project tests/TinyAsr.IntegrationTests -c Release --no-build -- --lid-windows
+dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --language auto --adaptive --input tests/fixtures/speech/en/ami-es2002a-full.wav --json
+```

@@ -24,6 +24,27 @@ identified, confidence, analyzed speech duration and the compatible local path.
 Automatic transcription returns ordered intervals. JSON includes original word
 times and text. A request with no transcribed interval returns exit status 1.
 
+## Window size
+
+Use `--window-seconds` for fixed intervals of 1–60 whole seconds. Use
+`--adaptive` to start at eight seconds, extend an uncertain decision by five
+seconds and retry from the same start. The cap is 40 seconds by default.
+Set `--max-window-seconds 60` for a one-minute cap. The last step is shortened
+to reach the cap exactly. Silence, unavailable languages and confident
+decisions finish immediately. A partial interval ends at the recording boundary.
+
+```powershell
+dotnet run --project src/TinyAsr.Cli -c Release --no-build -- detect --input tests/fixtures/speech/en/ami-es2002a-full.wav --window-seconds 30 --json
+dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --language auto --segmented --window-seconds 30 --input tests/fixtures/speech/en/ami-es2002a-full.wav --json
+dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --language auto --adaptive --max-window-seconds 60 --input tests/fixtures/speech/fa/wikimedia-advocacy-interview.wav
+```
+
+Window options enable interval output for `detect` and segmented mode for
+`transcribe --language auto`. A detection-only interval has a null transcript.
+Without window options, `detect` returns one decision. With `--segmented` alone,
+transcription uses eight seconds. Combining a fixed duration other than eight
+with adaptive mode is a usage error.
+
 ## C# usage
 
 ```csharp
@@ -37,6 +58,13 @@ var turns = await detector.TranscribeFileAsync(
     "tests/fixtures/speech/fa/wikimedia-advocacy-interview.wav", segmented: true);
 foreach (var turn in turns)
     Console.WriteLine($"{turn.Start} {turn.Decision.Status} {turn.Decision.Language} {turn.Transcript?.Text}");
+```
+
+```csharp
+var meeting = "tests/fixtures/speech/en/ami-es2002a-full.wav";
+var intervals = await detector.DetectIntervalsAsync(meeting, new TinyAsrWindowOptions(30));
+var adaptive = new TinyAsrWindowOptions(Adaptive: true, MaxWindowSeconds: 60);
+var results = await detector.TranscribeFileAsync(meeting, adaptive);
 ```
 
 For prepared samples use `DetectAsync(samples, sampleRate, cancellationToken)`.
@@ -59,11 +87,20 @@ for its lifetime. Recreate it after replacing an installed pack.
 
 Single-language detection collects at most 30 seconds of VAD-selected speech
 and uses the decision for the entire recording. Segmented mode classifies
-successive eight-second windows and applies the selected recognizer to the
-original window. VAD resets at each boundary. Results retain the original
+successive windows and applies the selected recognizer to the original audio.
+VAD resets at each boundary and runs again over the extended interval on
+each retry. For more than 30 seconds of filtered speech the SDK uses two
+balanced predictions and averages the probabilities by speech length. Results retain the original
 clock across silence. A window may include multiple languages and speakers.
 Short turns, overlapping speech or a language change inside a window may
 produce an incorrect or uncertain decision. Speaker identity is outside scope.
+
+On the [English meeting](../specs/009-tinylid-language-detection/window-comparison.md),
+30-second windows improved English coverage. On the bilingual interview they
+missed every English turn. A 60-second adaptive run left the opening minute
+uncertain. Use shorter windows when preserving brief language changes matters.
+The meeting speaker labels are supplied by the corpus. The SDK performs
+neither speaker diarization nor separation of overlapping voices.
 
 The Persian digit recording yielded an uncertain score of 0.333. The explicit
 `--language fa` path recognized the ten digits. Explicit recognition needs

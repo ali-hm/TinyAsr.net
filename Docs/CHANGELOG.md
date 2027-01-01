@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added [fixed and adaptive TinyLID windows](LANGUAGE_DETECTION.md) for SDK and CLI
+  detection and segmented transcription. The default remains eight seconds.
+
 - Added [TinyLID language detection](LANGUAGE_DETECTION.md) and opt-in
   automatic and segmented recognition with explicit uncertainty reporting.
 

@@ -65,3 +65,8 @@ explicit model installation, the console demo and live transcript replay.
 [Language detection](../LANGUAGE_DETECTION.md) uses the verified TinyLID pair
 under models/lid. Run the integration tests with `--lid` for real language
 classification, mixed turns, availability and disposal checks.
+
+
+Use `--lid-windows` with the integration runner to check 30-second meeting
+detection, adaptive growth, both limits and cancellation. The [window comparison](../../specs/009-tinylid-language-detection/window-comparison.md)
+records the measured coverage and tradeoffs.

@@ -36,3 +36,12 @@ Docs/
 ## Complexity Tracking
 
 No constitution exceptions.
+
+
+## Configurable windows
+
+The SDK exposes a window policy for interval detection and segmented recognition.
+The CLI accepts fixed or adaptive settings. Preserve the existing single-decision
+API, eight-second segmented default, native VAD and offline model selection.
+Use a bounded input buffer with exact source positions. Test both caps and
+30-second recognition on the original AMI meeting. No constitution exceptions.

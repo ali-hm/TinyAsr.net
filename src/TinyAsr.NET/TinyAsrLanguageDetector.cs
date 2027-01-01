@@ -11,6 +11,26 @@ public sealed record LanguageDecision(LanguageStatus Status, string? Language, f
 public sealed record LanguageInterval(TimeSpan Start, TimeSpan End, LanguageDecision Decision,
     TinyAsrResult? Transcript);
 
+/// <summary>Fixed interval length, or adaptive growth from eight seconds to a 40- or 60-second cap.</summary>
+public sealed record TinyAsrWindowOptions(int WindowSeconds = 8, bool Adaptive = false, int? MaxWindowSeconds = null)
+{
+    internal int Limit => Adaptive ? MaxWindowSeconds ?? 40 : WindowSeconds;
+
+    public void Validate()
+    {
+        if (WindowSeconds is < 1 or > 60)
+            throw new ArgumentOutOfRangeException(nameof(WindowSeconds), "Use 1–60 whole seconds.");
+        if (Adaptive && WindowSeconds != 8)
+            throw new ArgumentException("Adaptive mode starts at eight seconds.");
+        if (!Adaptive && MaxWindowSeconds.HasValue)
+            throw new ArgumentException("A maximum window requires adaptive mode.");
+        if (MaxWindowSeconds is not (null or 40 or 60))
+            throw new ArgumentOutOfRangeException(nameof(MaxWindowSeconds), "Use 40 or 60 seconds.");
+    }
+
+    internal int NextSeconds(int current) => Math.Min(current + 5, Limit);
+}
+
 /// <summary>Opt-in offline detection. A detector owns its VAD and reuses recognizers by language.</summary>
 public sealed class TinyAsrLanguageDetector : IAsyncDisposable
 {
@@ -69,32 +89,46 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
     public Task<LanguageDecision> DetectFileAsync(string path, CancellationToken cancellationToken = default) =>
         RunAsync(token => Task.FromResult(Identify(FileWindows(path, token), token)), cancellationToken);
 
-    /// <summary>Use one decision for the entire file or one per successive eight-second interval.</summary>
+    /// <summary>Use one decision for the file or the default eight-second segmented mode.</summary>
     public Task<IReadOnlyList<LanguageInterval>> TranscribeFileAsync(string path, bool segmented = false,
+        CancellationToken cancellationToken = default)
+    {
+        if (segmented) return TranscribeFileAsync(path, new TinyAsrWindowOptions(), cancellationToken);
+        return RunAsync<IReadOnlyList<LanguageInterval>>(async token =>
+        {
+            using var reader = new AudioFileReader(path);
+            var decision = Identify(Windows(reader.ReadBlocks(token), reader.SampleRate, token), token);
+            var engine = await ResolveEngineAsync(decision, token).ConfigureAwait(false);
+            var result = engine == null ? null : await engine.TranscribeFileAsync(path, token).ConfigureAwait(false);
+            return [new(TimeSpan.Zero, reader.Duration, decision, result)];
+        }, cancellationToken);
+    }
+
+    /// <summary>Classify successive source intervals without loading recognizers. Transcripts are null.</summary>
+    public Task<IReadOnlyList<LanguageInterval>> DetectIntervalsAsync(string path, TinyAsrWindowOptions windows,
         CancellationToken cancellationToken = default) =>
-        RunAsync<IReadOnlyList<LanguageInterval>>(async token =>
+        ProcessIntervalsAsync(path, windows, transcribe: false, cancellationToken);
+
+    /// <summary>Transcribe successive intervals with a fixed or adaptive window policy.</summary>
+    public Task<IReadOnlyList<LanguageInterval>> TranscribeFileAsync(string path, TinyAsrWindowOptions windows,
+        CancellationToken cancellationToken = default) =>
+        ProcessIntervalsAsync(path, windows, transcribe: true, cancellationToken);
+
+    private Task<IReadOnlyList<LanguageInterval>> ProcessIntervalsAsync(string path, TinyAsrWindowOptions windows,
+        bool transcribe, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(windows);
+        windows.Validate();
+        return RunAsync<IReadOnlyList<LanguageInterval>>(async token =>
         {
             var results = new List<LanguageInterval>();
-            if (!segmented)
-            {
-                using var reader = new AudioFileReader(path);
-                var decision = Identify(Windows(reader.ReadBlocks(token), reader.SampleRate, token), token);
-                var engine = await ResolveEngineAsync(decision, token).ConfigureAwait(false);
-                var result = engine == null ? null : await engine.TranscribeFileAsync(path, token).ConfigureAwait(false);
-                results.Add(new(TimeSpan.Zero, reader.Duration, decision, result));
-                return results.AsReadOnly();
-            }
-
             long position = 0;
-            var speech = new float[WindowSize];
-            foreach (var window in FileWindows(path, token))
+            foreach (var (window, decision) in ReadIntervals(path, windows, token))
             {
                 var start = TimeSpan.FromSeconds((double)position / Rate);
                 position += window.Length;
                 var end = TimeSpan.FromSeconds((double)position / Rate);
-                int count = handle.Speech(window.Span, speech);
-                var decision = Predict(speech.AsSpan(0, count), token);
-                var engine = await ResolveEngineAsync(decision, token).ConfigureAwait(false);
+                var engine = transcribe ? await ResolveEngineAsync(decision, token).ConfigureAwait(false) : null;
                 TinyAsrResult? result = null;
                 if (engine != null)
                 {
@@ -106,6 +140,49 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
             }
             return results.AsReadOnly();
         }, cancellationToken);
+    }
+
+    // Reuse the buffers once the caller finishes each interval. Keep the unconsumed block tail.
+    private IEnumerable<(ReadOnlyMemory<float> Audio, LanguageDecision Decision)> ReadIntervals(
+        string path, TinyAsrWindowOptions windows, CancellationToken token)
+    {
+        using var blocks = FileWindows(path, token).GetEnumerator();
+        var remaining = ReadOnlyMemory<float>.Empty;
+        var audio = new float[windows.Limit * Rate];
+        var speech = new float[audio.Length];
+        while (true)
+        {
+            int length = 0;
+            int seconds = windows.WindowSeconds;
+            LanguageDecision? decision = null;
+            while (true)
+            {
+                int target = seconds * Rate;
+                int previous = length;
+                while (length < target)
+                {
+                    token.ThrowIfCancellationRequested();
+                    if (remaining.IsEmpty)
+                    {
+                        if (!blocks.MoveNext()) break;
+                        remaining = blocks.Current;
+                    }
+                    int count = Math.Min(remaining.Length, target - length);
+                    remaining[..count].CopyTo(audio.AsMemory(length));
+                    remaining = remaining[count..];
+                    length += count;
+                }
+                if (length == 0) yield break;
+                if (length == previous) break;
+                int found = handle.Speech(audio.AsSpan(0, length), speech);
+                decision = Predict(speech.AsSpan(0, found), token);
+                if (decision.Status != LanguageStatus.Uncertain || seconds == windows.Limit || length < target)
+                    break;
+                seconds = windows.NextSeconds(seconds);
+            }
+            yield return (audio.AsMemory(0, length), decision!);
+        }
+    }
 
     private async Task<TinyAsrEngine?> ResolveEngineAsync(LanguageDecision decision, CancellationToken token)
     {
@@ -147,7 +224,7 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
         token.ThrowIfCancellationRequested();
         if (speech.IsEmpty) return new(LanguageStatus.NoSpeech, null, 0, TimeSpan.Zero, null);
         var duration = TimeSpan.FromSeconds((double)speech.Length / Rate);
-        var (language, confidence) = handle.Predict(speech);
+        var (language, confidence) = handle.Predict(speech, token);
         token.ThrowIfCancellationRequested();
         if (language == "nospeech") return new(LanguageStatus.NoSpeech, null, confidence, duration, null);
         if (language == "other" || confidence < threshold)

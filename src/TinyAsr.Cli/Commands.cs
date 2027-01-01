@@ -33,6 +33,7 @@ internal static class Commands
                     Console.WriteLine("models install [--root DIR] [--language CODE] [--json]");
                     Console.WriteLine("models install-lid [--root DIR] [--json]");
                     Console.WriteLine("detect --input WAV [--root DIR] [--json]");
+                    Console.WriteLine("Window options for detect and auto transcription: --window-seconds 1..60 or --adaptive [--max-window-seconds 40|60]");
                     Console.WriteLine("transcribe --language auto --input WAV [--segmented] [--root DIR] [--json]");
                 }
                 return args.Length == 0 ? 2 : 0;
@@ -48,13 +49,15 @@ internal static class Commands
             for (int i = install || installDetector ? 2 : 1; i < args.Length; i++)
             {
                 string key = args[i];
-                if (key == "--json" || (key == "--segmented" && allowInstall && command == "transcribe"))
+                if (key == "--json" || (key == "--segmented" && allowInstall && command == "transcribe") ||
+                    (key == "--adaptive" && allowInstall && command is "detect" or "transcribe"))
                 {
                     if (!values.TryAdd(key, "")) throw new ArgumentException($"Duplicate {key}.");
                     continue;
                 }
                 bool valid = key == "--root" || (key == "--input" && command != "models") ||
                     (key == "--language" && install) ||
+                    (allowInstall && command is "detect" or "transcribe" && key is "--window-seconds" or "--max-window-seconds") ||
                     (command is "transcribe" or "benchmark" && key is "--model" or "--language" or "--threads");
                 if (!valid || i + 1 == args.Length || args[i + 1].StartsWith("--") || string.IsNullOrWhiteSpace(args[i + 1]))
                     throw new ArgumentException($"Invalid option or missing value for {key}. Use --help.");
@@ -97,27 +100,36 @@ internal static class Commands
             }
 
             if (!values.TryGetValue("--input", out var input)) throw new ArgumentException("Provide --input WAV.");
-            bool segmented = values.ContainsKey("--segmented");
+            bool adaptive = values.ContainsKey("--adaptive");
+            bool windowed = adaptive || values.ContainsKey("--window-seconds") || values.ContainsKey("--max-window-seconds");
+            bool segmented = values.ContainsKey("--segmented") || windowed;
             if (command == "detect" || language == "auto")
             {
                 if (!allowInstall || command == "benchmark" || values.ContainsKey("--model") || values.ContainsKey("--threads"))
                     throw new ArgumentException("Automatic language mode uses the local catalog. Specify --root and --input.");
+                var windows = new TinyAsrWindowOptions(
+                    ReadSeconds(values, "--window-seconds") ?? 8, adaptive, ReadSeconds(values, "--max-window-seconds"));
+                windows.Validate();
                 await using var detector = await TinyAsrLanguageDetector.CreateAsync(root, cancellationToken: cancellation.Token);
-                if (command == "detect")
+                if (command == "detect" && !windowed)
                 {
                     var decision = await detector.DetectFileAsync(input, cancellation.Token);
                     if (json) Print(decision);
                     else Console.WriteLine(Describe(decision));
                     return 0;
                 }
-                var intervals = await detector.TranscribeFileAsync(input, segmented, cancellation.Token);
+                var intervals = command == "detect"
+                    ? await detector.DetectIntervalsAsync(input, windows, cancellation.Token)
+                    : segmented
+                        ? await detector.TranscribeFileAsync(input, windows, cancellation.Token)
+                        : await detector.TranscribeFileAsync(input, cancellationToken: cancellation.Token);
                 if (json) Print(intervals);
                 else
                     foreach (var interval in intervals)
                         Console.WriteLine($"{interval.Start}–{interval.End} {Describe(interval.Decision)} {interval.Transcript?.Text}");
-                return intervals.Any(i => i.Transcript != null) ? 0 : 1;
+                return command == "detect" || intervals.Any(i => i.Transcript != null) ? 0 : 1;
             }
-            if (segmented) throw new ArgumentException("Use --language auto with --segmented.");
+            if (segmented) throw new ArgumentException("Use --language auto with segmented or window options.");
             if (!int.TryParse(values.GetValueOrDefault("--threads", "4"), out var threads) || threads is < 1 or > 256)
                 throw new ArgumentException("Threads must be an integer from 1 to 256.");
             var model = values.GetValueOrDefault("--model") ?? ModelCatalog.ResolvePath(root, language);
@@ -169,6 +181,13 @@ internal static class Commands
                 Console.Error.WriteLine("Check the recognizer and its Silero VAD. Use models install for explicit setup.");
             return 1;
         }
+    }
+
+    private static int? ReadSeconds(Dictionary<string, string> values, string option)
+    {
+        if (!values.TryGetValue(option, out var value)) return null;
+        if (!int.TryParse(value, out var seconds)) throw new ArgumentException($"Provide whole seconds for {option}.");
+        return seconds;
     }
 
     private static string Describe(LanguageDecision decision) =>

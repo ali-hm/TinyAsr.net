@@ -20,6 +20,32 @@ Reject<ArgumentOutOfRangeException>(() => (options with { MaximumConcurrentReque
 Reject<ArgumentException>(() => (options with { ModelPath = " " }).Validate());
 Console.WriteLine("PASS options and paths");
 
+var fixedWindow = new TinyAsrWindowOptions();
+Check(fixedWindow.WindowSeconds == 8 && !fixedWindow.Adaptive, "Default window");
+new TinyAsrWindowOptions(30).Validate();
+new TinyAsrWindowOptions(60).Validate();
+Reject<ArgumentOutOfRangeException>(() => new TinyAsrWindowOptions(0).Validate());
+Reject<ArgumentOutOfRangeException>(() => new TinyAsrWindowOptions(61).Validate());
+Reject<ArgumentException>(() => new TinyAsrWindowOptions(30, Adaptive: true).Validate());
+Reject<ArgumentException>(() => new TinyAsrWindowOptions(MaxWindowSeconds: 60).Validate());
+Reject<ArgumentOutOfRangeException>(() => new TinyAsrWindowOptions(Adaptive: true, MaxWindowSeconds: 45).Validate());
+foreach (var limit in new[] { 40, 60 })
+{
+    var adaptive = new TinyAsrWindowOptions(Adaptive: true, MaxWindowSeconds: limit);
+    adaptive.Validate();
+    int seconds = adaptive.WindowSeconds;
+    var sizes = new List<int> { seconds };
+    while (seconds < limit)
+    {
+        seconds = adaptive.NextSeconds(seconds);
+        sizes.Add(seconds);
+    }
+    int[] expected = limit == 40 ? [8, 13, 18, 23, 28, 33, 38, 40] :
+        [8, 13, 18, 23, 28, 33, 38, 43, 48, 53, 58, 60];
+    Check(sizes.SequenceEqual(expected), $"Adaptive growth to {limit}");
+}
+Console.WriteLine("PASS fixed and adaptive TinyLID window options");
+
 static float[] Convert(float[] input, int rate, int chunkSize)
 {
     var result = new List<float>();

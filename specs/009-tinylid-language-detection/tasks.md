@@ -38,6 +38,14 @@
 - [x] T010 Document commands, limits, results and provenance in Docs/ and specs/009-tinylid-language-detection/verification.md.
 - [x] T011 Review and update Docs/CHANGELOG.md and Docs/memory/.
 
+## Phase 7: Configurable and adaptive windows
+
+- [x] T012 Test option bounds and adaptive growth in tests/TinyAsr.Tests/Program.cs.
+- [x] T013 Implement fixed and adaptive detection and routing in src/TinyAsr.NET/TinyAsrLanguageDetector.cs and Native/DetectorMethods.cs.
+- [x] T014 Expose the settings and validate incompatible requests in src/TinyAsr.Cli/Commands.cs.
+- [x] T015 Verify both caps and 30-second recognition with real recordings in tests/TinyAsr.IntegrationTests/LanguageTests.cs.
+- [x] T016 Recheck the CLI and document results in Docs/LANGUAGE_DETECTION.md and specs/009-tinylid-language-detection/verification.md.
+
 ## Dependencies
 
 Complete setup and prerequisites before the stories. Run each story's independent

@@ -13,6 +13,60 @@ internal static class LanguageTests
     private const string Interview = Root + "/fa/wikimedia-advocacy-interview.wav";
     private const string Report = "specs/009-tinylid-language-detection/detection.json";
 
+    internal static async Task RunWindowsAsync(Action<string, byte[], int, int, int> writeWav)
+    {
+        const string meeting = Root + "/en/ami-es2002a-full.wav";
+        await using var detector = await TinyAsrLanguageDetector.CreateAsync("models");
+        var before = ModelHandle.Loads;
+        var fixedWindows = await detector.DetectIntervalsAsync(meeting, new(30));
+        CheckIntervals(fixedWindows, TimeSpan.FromSeconds(1272.64));
+        Check(fixedWindows.Count == 43 && fixedWindows[^1].Start == TimeSpan.FromSeconds(1260), "Final partial window");
+        Check(fixedWindows.Count(x => x.Decision.Language == "en") == 33 &&
+            fixedWindows.Count(x => x.Decision.Status == LanguageStatus.Uncertain) == 10, "Meeting baseline");
+        Check(fixedWindows.All(x => x.Transcript == null) && ModelHandle.Loads == before, "Detection loaded a recognizer");
+        Console.WriteLine("PASS 30-second meeting detection, 33 English and 10 uncertain intervals");
+
+        var adaptive = new TinyAsrWindowOptions(Adaptive: true);
+        var shortSpeech = await detector.DetectIntervalsAsync(Persian, adaptive);
+        Check(shortSpeech.Single().Decision.Language == "fa" && shortSpeech[0].End == TimeSpan.FromSeconds(6.78),
+            "Partial input");
+        var transcript = await detector.TranscribeFileAsync(English, new TinyAsrWindowOptions(30));
+        CheckIntervals(transcript, TimeSpan.FromSeconds(11));
+        Check(transcript.Single().Transcript?.Text.Contains("Americans") == true, "Fixed transcription");
+
+        var temp = Directory.CreateTempSubdirectory("TinyLidWindows-");
+        try
+        {
+            var path = Path.Combine(temp.FullName, "windows.wav");
+            var pcm = new byte[8 * 16000 * 2];
+            writeWav(path, pcm, 16000, 1, 2);
+            var silence = await detector.DetectIntervalsAsync(path, adaptive);
+            Check(silence.Count == 2 && silence.All(x => x.Decision.Status == LanguageStatus.NoSpeech), "Silence grew");
+
+            var samples = Samples(Persian);
+            for (int i = 0; i < samples.Length; i++)
+                BinaryPrimitives.WriteInt16LittleEndian(pcm.AsSpan(i * 2), (short)(samples[i] * 32768));
+            writeWav(path, pcm, 16000, 1, 8);
+            await using var strict = await TinyAsrLanguageDetector.CreateAsync("models", threshold: 1);
+            foreach (int limit in new[] { 40, 60 })
+            {
+                var policy = limit == 40 ? adaptive : adaptive with { MaxWindowSeconds = 60 };
+                var intervals = await strict.DetectIntervalsAsync(path, policy);
+                CheckIntervals(intervals, TimeSpan.FromSeconds(64));
+                Check(intervals.Count == 2 && intervals[0].End == TimeSpan.FromSeconds(limit), "Adaptive limit");
+                Check(intervals.All(x => x.Decision.Status == LanguageStatus.Uncertain), "Unexpected fallback");
+                Check(intervals[0].Decision.AnalyzedDuration > TimeSpan.FromSeconds(30), "Truncated speech");
+                Console.WriteLine($"PASS {limit}s cap and EOF, analyzed {intervals[0].Decision.AnalyzedDuration}");
+            }
+            using var cancel = new CancellationTokenSource();
+            var active = strict.DetectIntervalsAsync(path, adaptive, cancel.Token);
+            cancel.Cancel();
+            await Reject<OperationCanceledException>(active);
+            Check((await strict.DetectIntervalsAsync(Persian, adaptive)).Count == 1, "Reuse after cancellation");
+        }
+        finally { temp.Delete(true); }
+    }
+
     internal static async Task RunAsync(Action<string, byte[], int, int, int> writeWav)
     {
         var temp = Directory.CreateTempSubdirectory("TinyLidTests-");

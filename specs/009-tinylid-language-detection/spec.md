@@ -77,6 +77,10 @@ and a missing detector through the same workflow.
 - **FR-006**: Support bounded audio processing, cancellation and safe disposal during concurrent detection. Reuse the detector across requests. Keep explicit-language recognition available without detector assets.
 - **FR-007**: Provide examples and CLI access to opt-in detection and mixed-language transcription. Document confidence interpretation and test against licensed reference recordings.
 
+- **FR-008**: Expose fixed windows of 1–60 whole seconds in SDK and CLI. Default to eight seconds for segmented recognition.
+- **FR-009**: Offer adaptive intervals starting at eight seconds. Extend only uncertain decisions by five seconds at a time, clamping at 40 seconds by default or 60 seconds on request. Begin a new interval at the previous end.
+- **FR-010**: Apply the native 30-second prediction limit to each speech block. Preserve all speech in longer intervals. Reject incompatible window settings before loading assets.
+
 ### Key Entities *(include if feature involves data)*
 
 - Language decision — Language, confidence, speech duration and status.
@@ -92,6 +96,8 @@ and a missing detector through the same workflow.
 - **SC-003**: Silence, unavailable packs, low confidence and missing assets each return an explicit outcome with zero silent fallback selections.
 - **SC-004**: Two parallel detections and a cancelled run complete with balanced native resource counts. Explicit-language transcription succeeds without a detector.
 - **SC-005**: An offline run with local assets makes zero network requests. Detection and recognition preserve the documented audio buffer limit on long files.
+
+- **SC-006**: The full English meeting produces 43 contiguous 30-second intervals including the final partial window. Adaptive retries respect both caps, preserve original offsets, and stop at EOF.
 
 ## Assumptions
 

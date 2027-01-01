@@ -84,17 +84,40 @@ internal sealed class DetectorHandle() : SafeHandle(nint.Zero, true)
         }
     }
 
-    internal unsafe (string Language, float Confidence) Predict(ReadOnlySpan<float> speech)
+    internal (string Language, float Confidence) Predict(ReadOnlySpan<float> speech, CancellationToken token)
     {
+        // TinyLID consumes at most 30 seconds per prediction. Balance the blocks so a
+        // short remainder cannot dominate the vote, and weight by actual speech length.
+        const int maxSamples = 30 * 16000;
+        int blocks = (speech.Length + maxSamples - 1) / maxSamples;
+        var scores = new float[Languages.Length];
         var probabilities = new float[Languages.Length];
+        for (int i = 0; i < blocks; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            int start = i * speech.Length / blocks;
+            int end = (i + 1) * speech.Length / blocks;
+            PredictBlock(speech[start..end], probabilities);
+            if (blocks == 1)
+            {
+                scores = probabilities;
+                break;
+            }
+            float weight = (float)(end - start) / speech.Length;
+            for (int j = 0; j < scores.Length; j++) scores[j] += probabilities[j] * weight;
+        }
+        var best = scores.Max();
+        return (Languages[Array.IndexOf(scores, best)], best);
+    }
+
+    private unsafe void PredictBlock(ReadOnlySpan<float> speech, float[] probabilities)
+    {
         fixed (float* pcm = speech, scores = probabilities)
         {
             if (DetectorMethods.tinylid_predict(this, pcm, (nuint)speech.Length, 16000, 0, scores) != 0 ||
                 probabilities.Any(p => !float.IsFinite(p) || p is < 0 or > 1))
                 throw new TinyAsrException(TinyAsrError.TranscriptionFailed, "TinyLID prediction failed.");
         }
-        var best = probabilities.Max();
-        return (Languages[Array.IndexOf(probabilities, best)], best);
     }
 
     protected override bool ReleaseHandle()

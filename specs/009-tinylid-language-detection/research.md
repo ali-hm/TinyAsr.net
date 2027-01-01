@@ -22,3 +22,12 @@ speech and use independent eight-second windows for mixed audio. **Rationale**
 scored 0.53 for Uzbek. The VAD concatenates speech and discards source offsets.
 Preserve the original windows for transcription and report unclear windows.
 This approach has limited resolution for overlap or language changes within a window.
+
+
+## Window selection
+
+The [window comparison](window-comparison.md) supports keeping eight seconds
+for mixed speech. Thirty seconds improves coverage on the English meeting.
+Allow longer contexts only by request. For more than 30 seconds of filtered
+speech, use balanced blocks and a sample-weighted mean of the full probability
+vectors. This avoids giving a short trailing block equal influence.
