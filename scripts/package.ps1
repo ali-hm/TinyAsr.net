@@ -38,7 +38,6 @@ try {
     foreach ($name in 'LICENSE', 'NOTICE', 'TinyASR-LICENSE.txt', 'README.md', 'lib/net10.0/TinyAsr.NET.dll') {
         if (!$zip.GetEntry($name)) { throw "Missing $name" }
     }
-    if ($zip.Entries.FullName -match '\.(tzf|onnx|bin|gz|wav)$') { throw 'Unexpected model or fixture.' }
     Write-Host "Verified $package"
 } finally { $zip.Dispose() }
 
@@ -46,88 +45,27 @@ dotnet pack "$root/src/TinyAsr.Speakers" -c Release -o $destination
 if ($LASTEXITCODE -ne 0) { throw 'Speaker package failed.' }
 
 $manifest = Get-Content "$root/models/manifest.json" -Raw | ConvertFrom-Json
-$packs = @(
-    @{ Code = 'Fa'; Pack = 'fa'; Title = 'Persian' }
-    @{ Code = 'EnRuUk'; Legacy = 'En'; Pack = 'en-ru-uk'; Title = 'English and Russian and Ukrainian' }
-    @{ Code = 'FrDe'; Legacy = 'De'; Pack = 'fr-de'; Title = 'French and German' }
-    @{ Code = 'Ar'; Pack = 'ar'; Title = 'Arabic' }
-    @{ Code = 'EnEsItPt'; Legacy = 'It'; Pack = 'en-es-it-pt'; Title = 'English and Spanish and Italian and Portuguese' }
-    @{ Code = 'Lid'; Pack = 'lid'; Title = 'language detection' }
-)
-$readmes = [IO.Directory]::CreateDirectory("$root/obj/package-readmes").FullName
-function Write-ModelReadme($id, $pack, $template, $code, $dependency) {
-    $text = Get-Content "$root/packaging/$template" -Raw
-    $text = $text.Replace('{{ID}}', $id).Replace('{{PACK}}', $pack.Pack).Replace('{{LANG}}', $code)
-    $languages = ($pack.Title -replace ' and (?=.* and )', ', ')
-    $text = $text.Replace('{{LANGUAGES}}', $languages).Replace('{{DEPENDENCY}}', $dependency)
-    $file = "$readmes/$id.md"
-    [IO.File]::WriteAllText($file, $text)
-    return $file
-}
-$ids = @('AliHm.TinyAsr', 'AliHm.TinyAsr.Speakers')
-foreach ($pack in $packs) {
-    $id = "AliHm.TinyAsr.Models.$($pack.Code)"
-    $ids += $id
-    $dir = "models/$($pack.Pack)"
-    $model = if ($pack.Code -eq 'Lid') { $manifest.detector } else {
-        $manifest.packs | Where-Object pack -eq $pack.Pack
-    }
-    $filename = if ($pack.Code -eq 'Lid') { 'tinylid.bin' } else { 'model.tzf' }
-    $hashes = @{ "$dir/$filename" = $model.sha256; "$dir/silero_vad.onnx" = $manifest.vad.sha256 }
-    foreach ($path in $hashes.Keys) {
-        if ((Get-FileHash "$root/$path").Hash -ne $hashes[$path]) { throw "Unverified model $path" }
-    }
-    $readme = if ($pack.Code -eq 'Lid') { "$root/packaging/Models.Lid.md" } else {
-        Write-ModelReadme $id $pack 'Models.md' ($model.languages[0]) ''
-    }
-    dotnet pack "$root/packaging/Models.csproj" -c Release -o $destination "-p:ModelCode=$($pack.Code)" `
-        "-p:ModelPack=$($pack.Pack)" "-p:ModelTitle=$($pack.Title)" "-p:ReadmeSource=$readme"
-    if ($LASTEXITCODE -ne 0) { throw "Pack failed for $id." }
-    $package = "$destination/$id.$version.nupkg"
-    $zip = [IO.Compression.ZipFile]::OpenRead($package)
-    try {
-        $files = @($zip.Entries.FullName | Where-Object { $_ -like 'models/*' })
-        if (Compare-Object @($hashes.Keys) $files) { throw "Unexpected model assets for $id." }
-        foreach ($path in $hashes.Keys) {
-            $stream = $zip.GetEntry($path).Open()
-            try { $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)) }
-            finally { $stream.Dispose() }
-            if ($hash -ne $hashes[$path]) { throw "Packaged hash mismatch for $path." }
-        }
-        foreach ($name in 'README.md', 'manifest.json', 'Silero-VAD-LICENSE.txt', 'TinyASR-LICENSE.txt', "buildTransitive/$id.targets") {
-            if (!$zip.GetEntry($name)) { throw "Missing $name in $id." }
-        }
-        Write-Host "Verified $package"
-    } finally { $zip.Dispose() }
-}
+$ids = @('AliHm.TinyAsr', 'AliHm.TinyAsr.Speakers', 'AliHm.TinyAsr.Lid')
+dotnet pack "$root/packaging/Lid.csproj" -c Release -o $destination "-p:RestoreSources=$destination" "-p:RestorePackagesPath=$root/obj/lid-packages"
+if ($LASTEXITCODE -ne 0) { throw 'TinyLID package failed.' }
 
-$aliases = @(
-    @{ Id = 'AliHm.TinyAsr.Lid'; Dependency = 'AliHm.TinyAsr' }
-    foreach ($pack in $packs | Where-Object Legacy) {
-        @{ Id = "AliHm.TinyAsr.Models.$($pack.Legacy)"; Dependency = "AliHm.TinyAsr.Models.$($pack.Code)" }
-    }
-)
-foreach ($alias in $aliases) {
-    $id = $alias.Id
-    $ids += $id
-    $readme = if ($id -eq 'AliHm.TinyAsr.Lid') { "$root/packaging/Lid.md" } else {
-        $pack = $packs | Where-Object { "AliHm.TinyAsr.Models.$($_.Legacy)" -eq $id }
-        Write-ModelReadme $id $pack 'Compatibility.md' ($pack.Legacy.ToLowerInvariant()) $alias.Dependency
-    }
-    dotnet pack "$root/packaging/Compatibility.csproj" -c Release -o $destination `
-        "-p:AliasId=$id" "-p:DependencyId=$($alias.Dependency)" "-p:ReadmeSource=$readme" "-p:RestoreSources=$destination"
-    if ($LASTEXITCODE -ne 0) { throw "Compatibility pack failed for $id." }
+foreach ($id in $ids) {
     $zip = [IO.Compression.ZipFile]::OpenRead("$destination/$id.$version.nupkg")
     try {
-        $entry = $zip.GetEntry("$id.nuspec")
-        $reader = [IO.StreamReader]::new($entry.Open())
+        if ($zip.Entries.FullName -match '^(models|content|contentFiles|build|buildTransitive)/|\.(tzf|onnx|bin|gz|wav|zip|bz2)$') {
+            throw "Unexpected model, fixture or build target in $id."
+        }
+        if (!$zip.GetEntry('README.md')) { throw "Missing README in $id." }
+        $reader = [IO.StreamReader]::new($zip.GetEntry("$id.nuspec").Open())
         try { [xml]$spec = $reader.ReadToEnd() } finally { $reader.Dispose() }
         $dependencies = @($spec.package.metadata.dependencies.group.dependency)
-        if ($dependencies.Count -ne 1 -or $dependencies[0].id -ne $alias.Dependency -or
-            $dependencies[0].version -ne "[$version]" -or $zip.Entries.FullName -match '^(models|build|buildTransitive|runtimes)/|\.(dll|so|onnx|tzf|bin)$') {
-            throw "Unexpected compatibility contents for $id."
+        if ($dependencies.id -match '^AliHm\.TinyAsr\.Models(\.|$)') { throw "Model dependency in $id." }
+        if ($id -eq 'AliHm.TinyAsr.Lid' -and
+            ($dependencies.Count -ne 1 -or $dependencies[0].id -ne 'AliHm.TinyAsr' -or
+             $dependencies[0].version -ne "[$version]" -or $zip.Entries.FullName -match '\.(dll|so)$')) {
+            throw 'Unexpected TinyLID contents.'
         }
-        Write-Host "Verified dependency-only package $id"
+        Write-Host "Verified external model distribution for $id"
     } finally { $zip.Dispose() }
 }
 
@@ -148,6 +86,15 @@ foreach ($name in 'TinyAsr.NET','TinyAsr.Speakers') {
         finally { $stream.Dispose() }
         if ($hash -ne (Get-FileHash $path).Hash) { throw "Packaged DLL mismatch for $name." }
     } finally { $zip.Dispose() }
+    $library = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($path))
+    $resource = if ($name -eq 'TinyAsr.NET') { 'TinyAsr.NET.models.json' } else { 'TinyAsr.Speakers.manifest.json' }
+    $catalog = if ($name -eq 'TinyAsr.NET') { 'models/manifest.json' } else { 'models/speakers/manifest.json' }
+    if (Compare-Object @($resource) $library.GetManifestResourceNames()) { throw "Unexpected resources in $name." }
+    $stream = $library.GetManifestResourceStream($resource)
+    try {
+        $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream))
+        if ($digest -ne (Get-FileHash "$root/$catalog").Hash) { throw "Catalog mismatch in $name." }
+    } finally { $stream.Dispose() }
     $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($path)
     if ($assembly.Version.ToString() -ne "$version.0" -or $info.FileVersion -ne "$version.0") {
         throw "Unexpected managed DLL version for $name."

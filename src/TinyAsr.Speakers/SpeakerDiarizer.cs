@@ -22,6 +22,11 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
         this.embedding = embedding;
     }
 
+    /// <summary>Use ./models in the current working directory.</summary>
+    public static Task<SpeakerDiarizer> CreateAsync(bool downloadMissingModels = false,
+        CancellationToken cancellationToken = default) =>
+        CreateAsync(TinyAsrOptions.DefaultModelRoot, downloadMissingModels, cancellationToken: cancellationToken);
+
     public static Task<SpeakerDiarizer> CreateAsync(string modelRoot, int threads = 4,
         CancellationToken cancellationToken = default)
     {

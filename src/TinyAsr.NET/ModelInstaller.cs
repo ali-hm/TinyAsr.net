@@ -11,7 +11,7 @@ public sealed record ModelUpdateReport(string InstalledRevision, string LatestRe
 public sealed class ModelInstaller(HttpClient client)
 {
     /// <summary>Try the project repository for verified raw files when upstream is unavailable.</summary>
-    public bool UseRepositoryFallback { get; init; }
+    public bool UseRepositoryFallback { get; init; } = true;
 
     private static readonly SemaphoreSlim Installation = new(1, 1);
     private const string Source = "https://raw.githubusercontent.com/dkaraush/tinyasr/";
@@ -48,6 +48,10 @@ public sealed class ModelInstaller(HttpClient client)
         return (root.GetProperty("sha").GetString()!, files);
     }
 
+    /// <summary>Install language packs under ./models in the working directory.</summary>
+    public Task<IReadOnlyList<string>> InstallAsync(IEnumerable<string> languages, CancellationToken token = default) =>
+        InstallAsync(TinyAsrOptions.DefaultModelRoot, languages, token);
+
     public async Task<IReadOnlyList<string>> InstallAsync(string root, IEnumerable<string> languages,
         CancellationToken token = default)
     {
@@ -75,7 +79,7 @@ public sealed class ModelInstaller(HttpClient client)
     }
 
     /// <summary>Install the optional language detector and its VAD as one verified pair.</summary>
-    public async Task<string> InstallDetectorAsync(string root, CancellationToken token = default)
+    public async Task<string> InstallDetectorAsync(string root = TinyAsrOptions.DefaultModelRoot, CancellationToken token = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(root);
         await Installation.WaitAsync(token).ConfigureAwait(false);

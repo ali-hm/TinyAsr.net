@@ -19,7 +19,13 @@ Reject<ArgumentException>(() => (options with { Language = "fa,en" }).Validate()
 Reject<ArgumentOutOfRangeException>(() => (options with { Threads = 0 }).Validate());
 Reject<ArgumentOutOfRangeException>(() => (options with { MaximumConcurrentRequests = 0 }).Validate());
 Reject<ArgumentException>(() => (options with { ModelPath = " " }).Validate());
-Reject<ArgumentException>(() => new TinyAsrOptions().Validate());
+var defaults = new TinyAsrOptions().Validate();
+Check(defaults.ModelRoots!.Single() == Path.GetFullPath("models") && !defaults.DownloadMissingModels,
+    "Default model root and offline behavior");
+var cache = new TinyAsrOptions { DownloadMissingModels = true }.Validate();
+Check(cache.ModelRoots!.Single() == Path.GetFullPath("models") && cache.DownloadMissingModels,
+    "Download into the default model root");
+Reject<ArgumentException>(() => (options with { DownloadMissingModels = true }).Validate());
 Reject<ArgumentException>(() => (options with { ModelRoot = "models" }).Validate());
 Reject<ArgumentException>(() => new TinyAsrOptions { ModelRoots = [] }.Validate());
 Reject<ArgumentException>(() => new TinyAsrOptions { ModelRoot = "models", ModelRoots = ["other"] }.Validate());
@@ -54,6 +60,10 @@ try
     foreach (var name in new[] { "model.tzf", "silero_vad.onnx" })
         File.Copy(Path.Combine("models/en-es-it-pt", name), Path.Combine(active, name));
     File.WriteAllText(Path.Combine(alternate, "current"), id);
+    var detector = Directory.CreateDirectory(Path.Combine(root, "lid", ".versions", id));
+    File.WriteAllText(Path.Combine(root, "lid", "current"), id);
+    File.WriteAllBytes(Path.Combine(detector.FullName, "tinylid.bin"), []);
+    Check(ModelCatalog.List(root).Single().ModelPath == fallback, "Detector cache is not a recognizer");
     Check(ModelCatalog.ResolvePath(root, "EN") == fallback, "English in alternate versioned pack");
     Check(ModelCatalog.ResolvePath(root, "it") == fallback, "Italian in alternate pack");
 

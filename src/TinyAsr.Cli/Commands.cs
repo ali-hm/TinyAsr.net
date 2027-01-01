@@ -33,7 +33,7 @@ internal static class Commands
                     Console.WriteLine("--version");
                     Console.WriteLine("Use --offline to prevent downloads or --download-missing to fetch missing assets.");
                     Console.WriteLine(autoDownload
-                        ? "Missing models download on first use. Run models --json to see the cache."
+                        ? "Missing models download on first use. The default root is ./models."
                         : "Downloads are disabled by default. The default model root is models.");
                     Console.WriteLine("models install [--root DIR] [--language CODE] [--json]");
                     Console.WriteLine("models install-lid [--root DIR] [--json]");
@@ -77,7 +77,7 @@ internal static class Commands
                 if (installDetector)
                 {
                     using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
-                    var path = await new ModelInstaller(client) { UseRepositoryFallback = true }.InstallDetectorAsync(root, cancellation.Token);
+                    var path = await new ModelInstaller(client).InstallDetectorAsync(root, cancellation.Token);
                     if (json) Print(new { path, revision = ModelCatalog.Revision });
                     else Console.WriteLine($"Ready {path}");
                     return 0;
@@ -88,7 +88,7 @@ internal static class Commands
                     if (!json)
                         foreach (var item in description) Console.WriteLine(item);
                     using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
-                    var paths = await new ModelInstaller(client) { UseRepositoryFallback = true }.InstallAsync(root, [language], cancellation.Token);
+                    var paths = await new ModelInstaller(client).InstallAsync(root, [language], cancellation.Token);
                     if (json) Print(new { language, revision = ModelCatalog.Revision, description, paths });
                     else
                         foreach (var path in paths) Console.WriteLine($"Ready {path}");
@@ -197,17 +197,7 @@ internal static class Commands
         bool requested = values.ContainsKey("--download-missing");
         if (requested && (offline || values.ContainsKey("--model")))
             throw new ArgumentException("Use --download-missing without --offline or --model.");
-        if (!values.TryGetValue("--root", out var root))
-        {
-            root = "models";
-            if (autoDownload)
-            {
-                var appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
-                    Environment.SpecialFolderOption.DoNotVerify);
-                if (string.IsNullOrEmpty(appData)) throw new IOException("No user cache directory. Specify --root DIR.");
-                root = Path.Combine(appData, "TinyAsr.NET", "models");
-            }
-        }
+        var root = Path.GetFullPath(values.GetValueOrDefault("--root", TinyAsrOptions.DefaultModelRoot));
         return (root, !offline && (autoDownload || requested));
     }
 

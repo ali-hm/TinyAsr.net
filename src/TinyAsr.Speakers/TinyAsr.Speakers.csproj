@@ -5,7 +5,7 @@
     <PackageProjectUrl>https://github.com/ali-hm/TinyAsr.net</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>tinyasr;diarization;separation;speech-to-text</PackageTags>
-    <Description>Optional offline speaker analysis for TinyAsr.NET.</Description>
+    <Description>Offline speaker diarization, separation and meeting transcripts with external models for TinyAsr.NET.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
   </PropertyGroup>
   <ItemGroup>

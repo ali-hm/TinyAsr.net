@@ -5,7 +5,7 @@
     <PackageTags>tinyasr;asr;offline;persian;speech-to-text</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Offline CPU speech recognition for .NET using TinyASR and separately installed model packs.</Description>
+    <Description>Offline CPU speech recognition for .NET using TinyASR with external models or a verified download cache.</Description>
     <Authors>Ali Hamidi</Authors>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TinyAsrEmbedWindows Condition="'$(TinyAsrEmbedWindows)' == ''">false</TinyAsrEmbedWindows>

@@ -1,19 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>$(AliasId)</PackageId>
+    <PackageId>AliHm.TinyAsr.Lid</PackageId>
     <Version>$(TinyAsrReleaseVersion)</Version>
     <Authors>Ali Hamidi</Authors>
     <PackageProjectUrl>https://github.com/ali-hm/TinyAsr.net</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <Description>Compatibility package for $(DependencyId). New projects can reference the full model name directly.</Description>
-    <Description Condition="'$(AliasId)' == 'AliHm.TinyAsr.Lid'">Offline TinyLID language detection with external model directories. Includes the TinyASR SDK as a dependency.</Description>
+    <Description>Offline TinyLID language detection with external model directories. Includes the TinyASR SDK as a dependency.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <EnableDefaultItems>false</EnableDefaultItems>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="$(ReadmeSource)" Pack="true" PackagePath="README.md" />
+    <None Include="Lid.md" Pack="true" PackagePath="README.md" />
     <None Include="_._" Pack="true" PackagePath="lib/$(TargetFramework)/" />
-    <PackageReference Include="$(DependencyId)" Version="[$(TinyAsrReleaseVersion)]" />
+    <PackageReference Include="AliHm.TinyAsr" Version="[$(TinyAsrReleaseVersion)]" />
   </ItemGroup>
 </Project>

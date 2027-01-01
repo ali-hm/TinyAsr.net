@@ -19,14 +19,11 @@ foreach ($mode in 'framework','self-contained','single-file') {
     if ($LASTEXITCODE -ne 0) { throw "Publish failed for $Rid $mode." }
     $name = if ($Rid -eq 'win-x64') { 'Consumer.exe' } else { 'Consumer' }
     if ($single -and (Get-ChildItem $destination -File).Count -ne 1) { throw 'Unexpected application sidecar.' }
-    foreach ($asset in 'model.tzf','silero_vad.onnx') {
-        $path = "models/fa/$asset"
-        if ((Get-FileHash "$destination/$path").Hash -ne (Get-FileHash "$root/$path").Hash) {
-            throw "Published asset mismatch for $path."
-        }
+    if (Get-ChildItem $destination -Recurse -File -Include '*.tzf','*.onnx','*.bin','*.gz') {
+        throw "Unexpected model file in $mode output."
     }
     if ($Rid -eq [Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier) {
-        & "$destination/$name" "$destination/models/fa" "$root/tests/native/fixtures/persian-digits.wav"
+        & "$destination/$name" "$root/models/fa" "$root/tests/native/fixtures/persian-digits.wav"
         if ($LASTEXITCODE -ne 0) { throw "Recognition failed for $Rid $mode." }
         Write-Host "PASS $Rid $mode"
     } else {

@@ -59,7 +59,11 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
         this.handle = handle;
     }
 
-    /// <summary>Open an installed detector. No downloads or fallback language selection occur.</summary>
+    /// <summary>Use ./models in the current working directory.</summary>
+    public static Task<TinyAsrLanguageDetector> CreateAsync(bool downloadMissingModels = false,
+        CancellationToken cancellationToken = default) =>
+        CreateAsync(TinyAsrOptions.DefaultModelRoot, downloadMissingModels, cancellationToken: cancellationToken);
+
     public static Task<TinyAsrLanguageDetector> CreateAsync(string modelRoot, float threshold = 0.60f,
         CancellationToken cancellationToken = default)
     {

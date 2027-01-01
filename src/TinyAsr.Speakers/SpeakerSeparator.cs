@@ -34,6 +34,11 @@ public sealed class SpeakerSeparator : IAsyncDisposable
     internal static Task<SpeakerModel> OpenModelAsync(string[] roots, int threads, bool download, CancellationToken token) =>
         SpeakerModel.OpenAsync(roots, "separation", threads, "mixture", "sources", [-1, -1], [-1, -1, -1], download, token);
 
+    /// <summary>Use ./models in the current working directory.</summary>
+    public static Task<SpeakerSeparator> CreateAsync(bool downloadMissingModels = false,
+        CancellationToken cancellationToken = default) =>
+        CreateAsync(TinyAsrOptions.DefaultModelRoot, downloadMissingModels, cancellationToken: cancellationToken);
+
     public static Task<SpeakerSeparator> CreateAsync(string modelRoot, int threads = 4,
         CancellationToken cancellationToken = default)
     {

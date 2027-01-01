@@ -1,12 +1,13 @@
 # AliHm.TinyAsr.Lid
 
 Model-free access to TinyLID language detection through AliHm.TinyAsr.
-The SDK supplies the native engine and detector APIs. Use external directories
-or add the optional model package.
+The SDK supplies the native engine and detector APIs. Use `./models` in the current working directory or choose external directories.
 
 ```powershell
 dotnet add package AliHm.TinyAsr.Lid
 ```
+
+Windows x64 requires the [Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe), version **14.51.36231 or newer**.
 
 ## Detect language and transcribe
 
@@ -32,15 +33,12 @@ For one decision over a file, call `TranscribeFileAsync(path)`. For samples,
 use `DetectAsync(samples, sampleRate)`. Check the status when the language
 is uncertain, speech is absent or the pack is unavailable.
 
-## Other installation options
+## Download to a cache
 
-Install `AliHm.TinyAsr.Models.Lid` to copy detector files beside the app.
-Add language packages such as `AliHm.TinyAsr.Models.Fa` and
-`AliHm.TinyAsr.Models.EnRuUk` for transcription. Use
-`Path.Combine(AppContext.BaseDirectory, "models")` as the root.
-
+The default root is `./models`. Run `TinyAsrLanguageDetector.CreateAsync()`
+to use the local cache. For a different location, pass a directory or a list.
 For opt-in downloads, use
-`TinyAsrLanguageDetector.CreateAsync(roots, downloadMissingModels: true)`.
+`TinyAsrLanguageDetector.CreateAsync(downloadMissingModels: true)`.
 Missing assets go into the first search root, which must be writable. Transcription can
 fetch supported recognizers. Detection alone only needs TinyLID and VAD.
 See the [model inventory](https://github.com/ali-hm/TinyAsr.net/blob/main/models/README.md).

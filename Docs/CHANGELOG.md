@@ -6,6 +6,11 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Changed
 
+- Prepared 0.3.0 with three model-free packages. Retired model packages and
+  aliases from the build. The SDK and CLI default to `./models` in the working
+  directory. Explicit folders override it.
+- Documented the Microsoft Visual C++ v14 x64 runtime requirement and installer.
+
 - Released [0.2.0](../specs/014-model-pack-names/verification.md) with full
   model names `EnRuUk`, `FrDe` and `EnEsItPt`. The previous `En`, `De` and
   `It` IDs now install these packages as dependencies.

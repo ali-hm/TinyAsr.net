@@ -9,7 +9,8 @@ if ($release.signing.publicKeySha256 -ne (Get-FileHash "$root/packaging/TinyAsr.
 }
 if ($release.version -ne $version) { throw 'Release version mismatch.' }
 $checksums = $release.packages
-$ids = $checksums.Keys
+$ids = @('AliHm.TinyAsr', 'AliHm.TinyAsr.Speakers', 'AliHm.TinyAsr.Lid')
+if (Compare-Object $ids @($checksums.Keys)) { throw 'Unexpected package IDs in release record.' }
 if (!$env:NUGET_API_KEY) {
     $env:NUGET_API_KEY = [Environment]::GetEnvironmentVariable('NUGET_API_KEY', 'User')
 }

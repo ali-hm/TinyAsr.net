@@ -51,3 +51,11 @@ builds keep their offline defaults. Users of the distributed CLI can pass
 `--offline` to require existing models. No migration of installed models is required.
 The [release specification](../../specs/015-cli-release/spec.md) covers the cache,
 download policy, integrity checks and published archives.
+
+## 2027-01-01 — External model distribution
+
+The owner selected a shared working-directory default of `./models` for the SDK
+and CLI. The 0.3.0 build removes model packages and their aliases. Consumers
+can configure external directories or opt in to verified downloads. The
+repository retains the mirror. Constitution v2.2.0 records the distribution
+rule. See [migration instructions](../DEPLOYMENT.md) and the [specification](../../specs/016-external-model-distribution/spec.md).

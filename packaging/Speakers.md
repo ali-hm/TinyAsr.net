@@ -2,11 +2,13 @@
 
 Offline speaker diarization, overlapping voice separation and timed meeting
 transcripts for .NET 10. The package references AliHm.TinyAsr and CPU ONNX
-Runtime. Speaker weights are external.
+Runtime. Speaker weights are external. The default directory is `./models` under the current working directory.
 
 ```powershell
 dotnet add package AliHm.TinyAsr.Speakers
 ```
+
+Windows x64 requires the [Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe), version **14.51.36231 or newer**.
 
 ## Supply models
 
@@ -56,8 +58,9 @@ foreach (var track in pair.Tracks)
 Use a new output directory. Track indices can change speakers across
 pauses. Omit the language for audio only.
 
-For opt-in downloads use `SpeakerDiarizer.CreateAsync(roots, downloadMissingModels: true)`
+Call `SpeakerDiarizer.CreateAsync()` or `SpeakerSeparator.CreateAsync()`
+for the default directory. For opt-in downloads use `SpeakerDiarizer.CreateAsync(roots, downloadMissingModels: true)`
 or the equivalent separator call. Missing files go into the first root.
-For packaged recognition assets add the desired `AliHm.TinyAsr.Models.*`
-packages and include the application `models` directory in `roots`.
+Reuse the same cache as the SDK or CLI. Run the CLI's `models --json`
+command to find its directory. The SDK verifies each file before use.
 See the [meeting guide](https://github.com/ali-hm/TinyAsr.net/blob/main/Docs/MEETINGS.md).

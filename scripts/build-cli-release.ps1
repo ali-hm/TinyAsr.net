@@ -46,7 +46,8 @@ $checksums = foreach ($rid in 'win-x64', 'linux-x64') {
     $runtime = "microsoft.netcore.app.runtime.$rid/$runtimeVersion"
     $onnx = $assets.libraries.PSObject.Properties.Name | Where-Object { $_ -like 'Microsoft.ML.OnnxRuntime/*' }
     Copy-Item "$root/LICENSE", "$root/NOTICE", "$root/runtimes/$rid/native/TinyASR-LICENSE.txt" -Destination $out
-    Copy-Item "$root/specs/015-cli-release/quickstart.md" "$out/README.md"
+    $readme = Get-Content "$root/packaging/CLI.md" -Raw
+    [IO.File]::WriteAllText("$out/README.md", $readme.Replace('{{VERSION}}', $version))
     Copy-Item "$root/packaging/SharpZipLib-LICENSE.txt" "$out/SharpZipLib-LICENSE.txt"
     Copy-Item "$root/models/Silero-VAD-LICENSE.txt", "$root/models/speakers/SEGMENTATION-LICENSE.txt" -Destination $out
     Copy-Item "$root/models/README.md" "$out/MODELS.md"

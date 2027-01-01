@@ -95,7 +95,7 @@ uses a NuGet.org API key outside the checkout.
 
 The shared release version is `TinyAsrReleaseVersion` in Directory.Build.props.
 The [deployment guide](../DEPLOYMENT.md) explains the version bump, release
-record and the old package IDs. The [0.2.0 evidence](../../specs/014-model-pack-names/verification.md)
+record and migration from the old package IDs. The [0.2.0 evidence](../../specs/014-model-pack-names/verification.md)
 covers the English fallback and dependency-only compatibility packages.
 
 
@@ -104,6 +104,7 @@ Use explicit download settings to populate the first directory. The repository
 mirrors the pinned assets for fallback. The SDK and companion packages ship
 without model weights. Release signing uses the private key under .signing.
 
-The [CLI release](../../specs/015-cli-release/quickstart.md) uses the per-user
-application data folder for downloads. Use `--offline` to require existing assets.
+The [0.2.0 CLI release](../../specs/015-cli-release/quickstart.md) uses a per-user
+cache. The [0.3.0 build](../../specs/016-external-model-distribution/spec.md) defaults
+to ./models in the working directory for the SDK and CLI. Use `--offline` to require existing assets.
 Build Windows x64 and Linux x64 archives with scripts/build-cli-release.ps1.

@@ -136,7 +136,7 @@ public static class ModelCatalog
         }
     }
 
-    public static IReadOnlyList<TinyAsrModelInfo> List(string root)
+    public static IReadOnlyList<TinyAsrModelInfo> List(string root = TinyAsrOptions.DefaultModelRoot)
     {
         var result = new List<TinyAsrModelInfo>();
         if (!Directory.Exists(root))
@@ -149,6 +149,8 @@ public static class ModelCatalog
             try
             {
                 var active = ActiveDirectory(dir);
+                if (active != dir && File.Exists(Path.Combine(active, "tinylid.bin")))
+                    continue;
                 if (active != dir)
                     result.Add(Inspect(Path.Combine(active, "model.tzf")));
                 else

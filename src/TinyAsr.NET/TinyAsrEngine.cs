@@ -34,7 +34,10 @@ public sealed class TinyAsrEngine : IAsyncDisposable
         capacity = new SemaphoreSlim(options.MaximumConcurrentRequests, options.MaximumConcurrentRequests);
     }
 
-    /// <summary>Load the local recognizer and required VAD companion. No network access is performed.</summary>
+    /// <summary>Load the default Persian model from ./models without network access.</summary>
+    public static Task<TinyAsrEngine> CreateAsync() => CreateAsync(new TinyAsrOptions());
+
+    /// <summary>Load the recognizer and VAD, downloading missing files only when explicitly enabled.</summary>
     public static Task<TinyAsrEngine> CreateAsync(TinyAsrOptions options, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(options);

@@ -5,6 +5,11 @@ Persian is the default. The project includes five model packs, a standalone
 CLI, a console example and a streaming sample. Verified targets are Windows x64
 and Linux x64. See the [deployment matrix](specs/007-cross-platform-packaging/verification.md).
 
+## Requirements
+
+Windows x64 requires the [Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe), version **14.51.36231 or newer**.
+Linux x64 requires glibc 2.34 or later and libgcc_s.so.1.
+
 ## Download the CLI
 
 [Windows x64 ZIP](https://github.com/ali-hm/TinyAsr.net/releases/download/v0.2.0/TinyAsr.Cli-0.2.0-win-x64.zip) ·
@@ -15,6 +20,10 @@ Extract the archive and keep its files together. The release includes the
 .NET runtime, native libraries and speaker tools. It downloads missing models
 on demand and verifies them before use. Audio stays local. Use `--offline`
 to require cached files and `--root DIR` for a custom cache.
+
+The published 0.2.0 CLI uses a per-user cache. The 0.3.0 source and
+release builds default to `./models` in the current working directory.
+To use the same local folder with 0.2.0, pass `--root ./models`.
 
 ```powershell
 ./TinyAsr.Cli.exe transcribe --input speech.wav --language fa
@@ -36,37 +45,21 @@ On Linux use `./TinyAsr.Cli` in place of `./TinyAsr.Cli.exe`. The
 ## NuGet
 
 ```powershell
-dotnet add package AliHm.TinyAsr --version 0.2.0
-dotnet add package AliHm.TinyAsr.Models.Fa --version 0.2.0
+dotnet add package AliHm.TinyAsr
 ```
 
-The SDK includes native CPU libraries for Windows and Linux x64. Pick the
-model packages you need. Each copies its assets and Silero VAD to the
-application's `models` directory. The SDK and both companions work with
-external folders and ship without model weights.
+- [AliHm.TinyAsr](https://www.nuget.org/packages/AliHm.TinyAsr) provides recognition, streaming, TinyLID, model management and native CPU libraries.
+- [AliHm.TinyAsr.Lid](https://www.nuget.org/packages/AliHm.TinyAsr.Lid) references the SDK for language detection.
+- [AliHm.TinyAsr.Speakers](https://www.nuget.org/packages/AliHm.TinyAsr.Speakers) adds diarization, separation and meeting transcripts.
 
-| Package | Model directory | Coverage |
-| --- | --- | --- |
-| AliHm.TinyAsr.Models.Fa | models/fa | Persian |
-| AliHm.TinyAsr.Models.EnRuUk | models/en-ru-uk | English, Russian, Ukrainian |
-| AliHm.TinyAsr.Models.Ar | models/ar | Arabic |
-| AliHm.TinyAsr.Models.FrDe | models/fr-de | French, German |
-| AliHm.TinyAsr.Models.EnEsItPt | models/en-es-it-pt | English, Spanish, Italian, Portuguese |
-| AliHm.TinyAsr.Models.Lid | models/lid | Language detection |
-
-- [AliHm.TinyAsr](https://www.nuget.org/packages/AliHm.TinyAsr/0.2.0) provides recognition, streaming, TinyLID and model management.
-- [AliHm.TinyAsr.Lid](https://www.nuget.org/packages/AliHm.TinyAsr.Lid/0.2.0) brings in the SDK for language detection. Add `Models.Lid` for the detector files.
-- [AliHm.TinyAsr.Speakers](https://www.nuget.org/packages/AliHm.TinyAsr.Speakers/0.2.0) adds diarization, separation and meeting transcripts. Supply the [speaker weights](models/speakers/README.md) separately or enable downloads.
-
-For compatibility, `Models.En`, `Models.De` and `Models.It` depend on
-`Models.EnRuUk`, `Models.FrDe` and `Models.EnEsItPt` respectively.
-English uses the first valid English pack, preferring EnRuUk within a folder.
-See the [deployment guide](Docs/DEPLOYMENT.md) for publishing and signing.
+These three packages use external models. For an existing application, remove
+`AliHm.TinyAsr.Models.*` references and point the SDK at the model directory
+or enable downloads. See the [deployment guide](Docs/DEPLOYMENT.md) and
+[language inventory](models/README.md).
 
 ## First transcription
 
-From the checkout root, use the .NET 10 SDK. Windows needs the x64 Visual C++
-runtime. Linux needs glibc 2.34 or later and libgcc_s.so.1. The repository
+From the checkout root, use the .NET 10 SDK. The repository
 includes the native libraries, Persian model and required Silero VAD.
 
 ```powershell
@@ -111,7 +104,7 @@ using TinyAsr.NET;
 
 await using var engine = await TinyAsrEngine.CreateAsync(new TinyAsrOptions
 {
-    ModelRoot = Path.Combine(AppContext.BaseDirectory, "models"),
+    DownloadMissingModels = true,
     Language = "fa",
     Threads = 4,
     MaximumConcurrentRequests = 2
@@ -120,7 +113,11 @@ var result = await engine.TranscribeFileAsync("speech.wav");
 Console.WriteLine(result.Text);
 ```
 
-For a known file, replace `ModelRoot` with `ModelPath = "models/fa/model.tzf"`.
+With the 0.3.0 build, the first call fills `./models` with the Persian model
+and VAD. For 0.2.0, also set `ModelRoot = "models"`.
+Omit
+`DownloadMissingModels` for offline use. For an explicit file, set
+`ModelPath = "models/fa/model.tzf"` instead of enabling downloads.
 The engine loads one model and reuses it across requests. Keep one engine per
 language or use the detector to route mixed-language recordings. For normalized
 PCM, call `await engine.TranscribeAsync(samples, 16000)`. For live audio, feed
@@ -128,10 +125,10 @@ mono 16 kHz chunks to a stream created with `await engine.StartStreamingAsync()`
 
 ### External folders and downloads
 
-Use the SDK alone when models live outside the application. Searches follow
+Set `ModelRoot` for a custom directory or `ModelRoots` for several. Searches follow
 the order supplied. Downloads are off by default. Set `DownloadMissingModels`
-to fetch missing files into the first search root. That directory must be writable. The SDK verifies pinned hashes and can use this project's
-GitHub mirror when the upstream source is unavailable.
+to fetch missing files into the first search root. That directory must be writable. The SDK verifies pinned hashes and can use
+this project's GitHub mirror when the upstream source is unavailable.
 
 ```csharp
 using TinyAsr.NET;

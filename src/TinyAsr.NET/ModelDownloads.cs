@@ -27,20 +27,23 @@ internal static class ModelDownloads
 
         async Task DownloadAsync(Asset asset)
         {
-            using var response = await client.GetAsync(asset.Url, HttpCompletionOption.ResponseHeadersRead, token)
+            // ResponseHeadersRead ends HttpClient's timeout at the headers. Bound the body transfer too.
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
+            deadline.CancelAfter(client.Timeout);
+            using var response = await client.GetAsync(asset.Url, HttpCompletionOption.ResponseHeadersRead, deadline.Token)
                 .ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             if (response.Content.Headers.ContentLength > asset.MaximumBytes)
                 throw new InvalidDataException("Model exceeds the permitted size.");
-            await using var input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+            await using var input = await response.Content.ReadAsStreamAsync(deadline.Token).ConfigureAwait(false);
             await using var output = new FileStream(asset.Destination, FileMode.Create, FileAccess.ReadWrite,
                 FileShare.None, 81920, FileOptions.Asynchronous);
             var buffer = new byte[81920];
             int count;
-            while ((count = await input.ReadAsync(buffer, token).ConfigureAwait(false)) > 0)
+            while ((count = await input.ReadAsync(buffer, deadline.Token).ConfigureAwait(false)) > 0)
             {
                 if (output.Length + count > asset.MaximumBytes) throw new InvalidDataException("Model exceeds the permitted size.");
-                await output.WriteAsync(buffer.AsMemory(0, count), token).ConfigureAwait(false);
+                await output.WriteAsync(buffer.AsMemory(0, count), deadline.Token).ConfigureAwait(false);
             }
             output.Position = 0;
             var digest = await SHA256.HashDataAsync(output, token).ConfigureAwait(false);
@@ -49,7 +52,7 @@ internal static class ModelDownloads
         }
     }
 
-    internal static ModelInstaller Installer() => new(Client) { UseRepositoryFallback = true };
+    internal static ModelInstaller Installer() => new(Client);
 
     internal static async Task<string?> ResolveAsync(IReadOnlyList<string> roots, string language, bool download, CancellationToken token)
     {

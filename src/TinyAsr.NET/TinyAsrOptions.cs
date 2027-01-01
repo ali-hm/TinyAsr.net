@@ -3,9 +3,12 @@ namespace TinyAsr.NET;
 /// <summary>Configuration for a reusable, offline TinyASR engine.</summary>
 public sealed record TinyAsrOptions
 {
+    /// <summary>Model directory relative to the current working directory.</summary>
+    public const string DefaultModelRoot = "models";
+
     /// <summary>Explicit model file. Alternatively supply ModelRoot or ModelRoots.</summary>
     public string ModelPath { get; init; } = "";
-    /// <summary>A model directory or the parent of installed pack directories.</summary>
+    /// <summary>A model directory or the parent of installed pack directories. Defaults to ./models when no path is specified.</summary>
     public string? ModelRoot { get; init; }
     /// <summary>Search directories in order, stopping at the first verified match.</summary>
     public IReadOnlyList<string>? ModelRoots { get; init; }
@@ -25,6 +28,8 @@ public sealed record TinyAsrOptions
             if (roots != null) throw new ArgumentException("Specify either ModelRoot or ModelRoots.");
             roots = [ModelRoot];
         }
+        if (roots == null && ModelPath == "")
+            roots = [DefaultModelRoot];
         if (roots == null)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(ModelPath);

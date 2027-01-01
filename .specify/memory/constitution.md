@@ -53,7 +53,9 @@ assets when a user requests an operation that needs them. Document this behavior
 listing and help offline and provide an offline switch. Engine creation and transcription
 MUST work offline with local assets.
 Commit the owner-approved, verified model packs with their licenses and provenance.
-Keep model binaries outside the default NuGet package.
+Keep model binaries outside all NuGet packages and assemblies. Default to the models
+directory under the current working directory for the SDK and CLI. Allow explicit
+roots and verify downloads from pinned sources or the repository mirror.
 
 Explicit Persian setup MUST install a complete, compatible asset set. Pin source revisions
 and verify each asset against a trusted digest before activation. Failed or interrupted
@@ -157,4 +159,4 @@ Use semantic versioning. Increment MAJOR for incompatible removals or redefiniti
 MINOR for new principles, sections or material expansions, and PATCH for clarifications
 that preserve obligations.
 
-**Version**: 2.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
+**Version**: 2.2.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01

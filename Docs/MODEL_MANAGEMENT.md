@@ -20,7 +20,8 @@ to select `en-ru-uk` for a new English download.
 
 ## External directories and downloads
 
-Set `ModelRoot` or `ModelRoots` to search directories in order. A root can
+The SDK and CLI default to `./models` under the working directory.
+Use CLI `--root DIR` or set SDK `ModelRoot` or `ModelRoots` to search directories in order. A root can
 contain pack subdirectories or the model and VAD directly. TinyLID accepts
 a detector directory or a root containing `lid`. Speaker tools accept
 individual model directories or a root containing `speakers`.

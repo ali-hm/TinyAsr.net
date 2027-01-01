@@ -5,7 +5,8 @@ native assets. Install a compatible model and its Silero VAD file separately.
 The recognizer uses the CPU and reads local files. End users need neither the
 Rust compiler nor Python.
 
-Windows requires the x64 Visual C++ runtime including VCRUNTIME140.dll.
+Windows x64 requires the [Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe), version **14.51.36231 or newer**.
+The native DLL imports `VCRUNTIME140.dll` and was linked with MSVC 14.51.
 Linux requires glibc 2.34 or newer and libgcc_s.so.1. macOS builds require
 verification on their target hardware before inclusion in a release.
 
@@ -17,45 +18,34 @@ An invalid cache entry stops startup. Remove that entry before retrying.
 
 ## Installation and publishing
 
-Build all twelve packages from the repository root. In a consumer project,
-install the SDK and one or more language packages. For a local test, use
-the feed in the example. For NuGet.org, omit the `--source` option.
+The 0.3.0 build produces three packages. Use the local feed for this build.
+For the published 0.2.0 libraries, omit the `--source` option and use
+`--version 0.2.0`.
 
 ```powershell
 pwsh -NoProfile -File scripts/package.ps1
-dotnet add package AliHm.TinyAsr --version 0.2.0 --source D:/projects/TinyAsr.net/obj/packages
-dotnet add package AliHm.TinyAsr.Models.Fa --version 0.2.0 --source D:/projects/TinyAsr.net/obj/packages
+dotnet add package AliHm.TinyAsr --version 0.3.0 --source D:/projects/TinyAsr.net/obj/packages
 ```
 
-| Package | Model directory | Coverage |
-| --- | --- | --- |
-| AliHm.TinyAsr.Models.Fa | models/fa | Persian |
-| AliHm.TinyAsr.Models.EnRuUk | models/en-ru-uk | English, Russian, Ukrainian |
-| AliHm.TinyAsr.Models.Ar | models/ar | Arabic |
-| AliHm.TinyAsr.Models.FrDe | models/fr-de | French, German |
-| AliHm.TinyAsr.Models.EnEsItPt | models/en-es-it-pt | English, Spanish, Italian, Portuguese |
-| AliHm.TinyAsr.Models.Lid | models/lid | Language detection |
+`AliHm.TinyAsr.Lid` references the SDK for detection. `AliHm.TinyAsr.Speakers`
+adds speaker analysis and CPU ONNX Runtime. Both use external weights.
 
-The old `Models.En`, `Models.De` and `Models.It` IDs remain available.
-At 0.2.0 they depend on `Models.EnRuUk`, `Models.FrDe` and `Models.EnEsItPt`
-respectively. The full package supplies the model files even if both IDs
-are referenced. Upgrade the SDK to 0.2.0 for English fallback.
+### Migrate from model packages
 
-A model package copies its model and Silero VAD into the application
-output and publish directories. Resolve the file with
-`ModelCatalog.ResolvePath(Path.Combine(AppContext.BaseDirectory, "models"), "fa")`.
-The [model inventory](../models/README.md) lists additional language codes.
-`AliHm.TinyAsr.Lid` references the SDK for model-free detection. Add
-`AliHm.TinyAsr.Models.Lid` for local detector files. `AliHm.TinyAsr.Speakers` adds speaker analysis, depends on the SDK and CPU
-ONNX Runtime, and uses the separately installed [speaker assets](../models/speakers/README.md).
+Remove `AliHm.TinyAsr.Models.*` references, including aliases. Copy any
+existing model folders to a persistent location before cleaning your build
+output. Use `ModelRoot` for that folder or `ModelRoots` to search several.
+The default is `./models` in the working directory. With
+`DownloadMissingModels = true`, the SDK fetches missing files into the first
+directory. TinyLID and speaker factories accept `downloadMissingModels: true`.
+See [model management](MODEL_MANAGEMENT.md) for directory layouts and sources.
 
 ## Release versions
 
 For a new release, increment `TinyAsrReleaseVersion` in
 [Directory.Build.props](../Directory.Build.props) once. Use a patch for
 compatible fixes, a minor version for compatible features and a major
-version for breaking changes. The same value drives the SDK, companion,
-model packs and aliases. The .NET SDK derives managed assembly and file
+version for breaking changes. The same value drives the SDK, companions and CLI. The .NET SDK derives managed assembly and file
 versions with a fourth component of zero. Log the version and changes in
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -86,7 +76,7 @@ with the public key. Release builds require the private key and
 ## Application deployment
 
 For a framework-dependent app, install the .NET 10 runtime. Self-contained
-apps include the runtime. Single-file publication keeps model files alongside the application. Native libraries require extraction
+apps include the runtime. Keep models in the configured external directory. Single-file native libraries require extraction
 and a writable per-user extraction directory. Use `DOTNET_BUNDLE_EXTRACT_BASE_DIR`
 to select a private directory. These examples use win-x64. Substitute linux-x64
 for Linux.
@@ -133,8 +123,9 @@ See the [verification matrix](../specs/007-cross-platform-packaging/verification
 
 Use the [GitHub release](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.2.0)
 for self-contained Windows and Linux x64 archives. See the [quickstart](../specs/015-cli-release/quickstart.md).
-The release stores verified assets in the user's local application data
-under `TinyAsr.NET/models`. Run `models --json` for the actual directory.
+The published 0.2.0 CLI uses local application data under `TinyAsr.NET/models`.
+The 0.3.0 build uses `./models` in the working directory. Run `models --json`
+for the actual directory.
 Use `--root DIR` to override it and `--offline` to disable downloads.
 The CLI fetches only the assets required by the command. The first run
 requires network access unless the needed files are already available.

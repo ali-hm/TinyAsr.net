@@ -2,23 +2,21 @@
 
 Offline speech recognition with the native TinyASR CPU engine on .NET 10.
 The SDK provides the C# API, TinyLID support, the Windows x64 DLL and Linux
-x64 shared library. Windows needs the x64 Visual C++ runtime. Linux requires
+x64 shared library. Windows x64 requires the [Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe), version **14.51.36231 or newer**. Linux requires
 glibc 2.34 or newer and libgcc_s.so.1.
 
 ## Transcribe a WAV
 
 ```powershell
 dotnet add package AliHm.TinyAsr
-dotnet add package AliHm.TinyAsr.Models.Fa
 ```
 
 ```csharp
 using TinyAsr.NET;
 
-var root = Path.Combine(AppContext.BaseDirectory, "models");
 await using var engine = await TinyAsrEngine.CreateAsync(new TinyAsrOptions
 {
-    ModelRoot = root, Language = "fa", Threads = 4
+    Language = "fa", Threads = 4, DownloadMissingModels = true
 });
 var result = await engine.TranscribeFileAsync("speech.wav");
 Console.WriteLine(result.Text);
@@ -26,11 +24,12 @@ foreach (var word in result.Segments)
     Console.WriteLine($"{word.Start}–{word.End} {word.Text}");
 ```
 
-Reuse the engine across files. The model packages copy the model and Silero
-VAD to the output directory. Choose `Models.Fa` for Persian, `Models.Ar` for
-Arabic, `Models.EnRuUk` for English, Russian and Ukrainian, `Models.FrDe`
-for French and German, or `Models.EnEsItPt` for English, Spanish, Italian
-and Portuguese. Prefix each with `AliHm.TinyAsr.`.
+Reuse the engine across files. The SDK ships the native runtime and a
+verified catalog. The first run downloads the requested recognizer and
+Silero VAD into `./models` under the current working directory. For offline use, omit `DownloadMissingModels`
+and use the populated cache or set `ModelRoot` to an external directory.
+See the [model inventory](https://github.com/ali-hm/TinyAsr.net/blob/main/models/README.md)
+for supported languages.
 
 ## External models
 
@@ -72,6 +71,5 @@ Console.WriteLine((await stream.StopStreamingAsync()).Text);
 ```
 
 See the [streaming sample](https://github.com/ali-hm/TinyAsr.net/tree/main/samples/StreamingDemo).
-Add `AliHm.TinyAsr.Lid` for language detection with external models and
-`AliHm.TinyAsr.Models.Lid` for the detector assets. For timed meeting
+Use [AliHm.TinyAsr.Lid](https://www.nuget.org/packages/AliHm.TinyAsr.Lid) for language detection with external models. For timed meeting
 transcripts, see [AliHm.TinyAsr.Speakers](https://www.nuget.org/packages/AliHm.TinyAsr.Speakers).

@@ -6,6 +6,5 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AliHm.TinyAsr" Version="$(TinyAsrReleaseVersion)" />
-    <PackageReference Include="AliHm.TinyAsr.Models.Fa" Version="$(TinyAsrReleaseVersion)" Condition="'$(ExternalModels)' != 'true'" />
   </ItemGroup>
 </Project>
