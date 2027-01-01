@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added optional [offline speaker diarization](SPEAKERS.md) with anonymous
+  labels, overlapping intervals and optional TinyASR transcription per turn.
+
 - Added [fixed and adaptive TinyLID windows](LANGUAGE_DETECTION.md) for SDK and CLI
   detection and segmented transcription. The default remains eight seconds.
 

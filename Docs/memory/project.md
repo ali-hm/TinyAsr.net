@@ -70,3 +70,10 @@ classification, mixed turns, availability and disposal checks.
 Use `--lid-windows` with the integration runner to check 30-second meeting
 detection, adaptive growth, both limits and cancellation. The [window comparison](../../specs/009-tinylid-language-detection/window-comparison.md)
 records the measured coverage and tradeoffs.
+
+
+The [speaker guide](../SPEAKERS.md) documents the optional TinyAsr.Speakers
+assembly. Install pinned models with `pwsh -NoProfile -File scripts/download-speakers.ps1`
+and run `--speakers` in the integration test executable. The [model audit](../SPEAKER_MODEL_AUDIT.md)
+records the tensor contracts and the [evaluation](../../specs/010-speaker-diarization/verification.md)
+records the full AMI meeting and interview results.

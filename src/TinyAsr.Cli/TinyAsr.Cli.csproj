@@ -7,5 +7,6 @@
     <ProjectReference Include="../TinyAsr.NET/TinyAsr.NET.csproj">
       <AdditionalProperties Condition="'$(RuntimeIdentifier)' != ''">TinyAsrRid=$(RuntimeIdentifier)</AdditionalProperties>
     </ProjectReference>
+    <ProjectReference Include="../TinyAsr.Speakers/TinyAsr.Speakers.csproj" />
   </ItemGroup>
 </Project>

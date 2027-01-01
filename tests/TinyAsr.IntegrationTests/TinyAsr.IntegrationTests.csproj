@@ -5,5 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/TinyAsr.NET/TinyAsr.NET.csproj" />
+    <ProjectReference Include="../../src/TinyAsr.Speakers/TinyAsr.Speakers.csproj" />
   </ItemGroup>
 </Project>

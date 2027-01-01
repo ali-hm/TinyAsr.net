@@ -238,7 +238,7 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
             language, confidence, duration, path);
     }
 
-    private static IEnumerable<ReadOnlyMemory<float>> FileWindows(string path, CancellationToken token)
+    internal static IEnumerable<ReadOnlyMemory<float>> FileWindows(string path, CancellationToken token)
     {
         using var reader = new AudioFileReader(path);
         foreach (var block in Windows(reader.ReadBlocks(token), reader.SampleRate, token))

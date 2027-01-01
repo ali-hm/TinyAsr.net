@@ -14,3 +14,9 @@ distributed under MIT. See models/Silero-VAD-LICENSE.txt and models/README.md.
 
 Speech fixtures retain their source terms. See tests/fixtures/speech/README.md
 and each language folder for attribution, licenses and modifications.
+
+
+Optional speaker analysis uses Pyannote segmentation 3.0 (MIT, CNRS)
+and WeSpeaker VoxCeleb ResNet34 LM (CC BY 4.0). See models/speakers/README.md
+for attribution and the conversion sources. The companion assembly uses
+Microsoft ONNX Runtime under the MIT license.

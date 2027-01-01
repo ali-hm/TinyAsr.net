@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Optional offline speaker analysis for TinyAsr.NET.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TinyAsr.NET/TinyAsr.NET.csproj">
+      <AdditionalProperties Condition="'$(RuntimeIdentifier)' != ''">TinyAsrRid=$(RuntimeIdentifier)</AdditionalProperties>
+    </ProjectReference>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <EmbeddedResource Include="../../models/speakers/manifest.json" LogicalName="TinyAsr.Speakers.manifest.json" />
+    <InternalsVisibleTo Include="TinyAsr.IntegrationTests" />
+    <InternalsVisibleTo Include="TinyAsr.Tests" />
+  </ItemGroup>
+</Project>

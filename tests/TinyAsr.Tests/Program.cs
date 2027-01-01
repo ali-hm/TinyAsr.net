@@ -1,4 +1,5 @@
 using TinyAsr.NET;
+using TinyAsr.NET.Speakers;
 
 static void Check(bool success, string name)
 {
@@ -19,6 +20,17 @@ Reject<ArgumentOutOfRangeException>(() => (options with { Threads = 0 }).Validat
 Reject<ArgumentOutOfRangeException>(() => (options with { MaximumConcurrentRequests = 0 }).Validate());
 Reject<ArgumentException>(() => (options with { ModelPath = " " }).Validate());
 Console.WriteLine("PASS options and paths");
+
+using (var audio = new SpeakerAudio("tests/fixtures/speech/fa/wikimedia-advocacy-interview.wav", default))
+using (var source = new AudioFileReader("tests/fixtures/speech/fa/wikimedia-advocacy-interview.wav"))
+{
+    var block = new float[39960];
+    int total = 0;
+    int count;
+    while ((count = audio.Read(block)) > 0) total += count;
+    Check(total == (int)Math.Round(source.Duration.TotalSeconds * 16000), "Complete speaker input");
+}
+Console.WriteLine("PASS speaker audio block boundaries");
 
 var fixedWindow = new TinyAsrWindowOptions();
 Check(fixedWindow.WindowSeconds == 8 && !fixedWindow.Adaptive, "Default window");

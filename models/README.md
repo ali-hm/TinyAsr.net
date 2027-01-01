@@ -52,3 +52,9 @@ comes from the same pinned revision as the recognizers and is covered by the
 The [manifest](manifest.json) records compressed and expanded hashes. The VAD
 is the same MIT-licensed file as in the other packs. Use
 `models install-lid` to acquire the pair. See [language detection](../Docs/LANGUAGE_DETECTION.md).
+
+
+## Speaker analysis
+
+See [speaker assets](speakers/README.md) for the separately verified
+segmentation and embedding models, license terms and acquisition steps.
