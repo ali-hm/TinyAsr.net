@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added [offline two-source separation](SEPARATION.md) with synchronized WAV
+  tracks, interval selection and optional TinyASR transcription per track.
+
 - Added optional [offline speaker diarization](SPEAKERS.md) with anonymous
   labels, overlapping intervals and optional TinyASR transcription per turn.
 

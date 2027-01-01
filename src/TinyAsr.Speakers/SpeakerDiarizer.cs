@@ -6,14 +6,9 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
     private readonly SpeakerModel segmentation;
     private readonly SpeakerModel embedding;
     private readonly string root;
-    private readonly SemaphoreSlim capacity = new(1, 1);
-    private readonly CancellationTokenSource shutdown = new();
-    private readonly Lock gate = new();
-    private readonly TaskCompletionSource drained = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly SpeakerSession requests = new();
     private readonly Dictionary<string, TinyAsrEngine> engines = new(StringComparer.OrdinalIgnoreCase);
     private TinyAsrLanguageDetector? detector;
-    private int admitted;
-    private Task? disposal;
 
     private SpeakerDiarizer(string root, int threads)
     {
@@ -47,38 +42,19 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         if (speakerCount is < 1 or > 16) throw new ArgumentOutOfRangeException(nameof(speakerCount));
         if (language != null) ArgumentException.ThrowIfNullOrWhiteSpace(language);
-        lock (gate)
+        return await requests.RunAsync(async token =>
         {
-            ObjectDisposedException.ThrowIf(disposal != null, this);
-            admitted++;
-        }
-        try
-        {
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, shutdown.Token);
-            var token = linked.Token;
-            await capacity.WaitAsync(token).ConfigureAwait(false);
             try
             {
-                return await Task.Run<IReadOnlyList<SpeakerTurn>>(async () =>
-                {
-                    var analysis = new SpeakerSegmentation(segmentation, embedding).Analyze(path, token);
-                    var turns = SpeakerTimeline.Build(analysis, speakerCount, token);
-                    return language == null ? turns : await RecognizeAsync(path, turns, language, token).ConfigureAwait(false);
-                }, token).ConfigureAwait(false);
+                var analysis = new SpeakerSegmentation(segmentation, embedding).Analyze(path, token);
+                var turns = SpeakerTimeline.Build(analysis, speakerCount, token);
+                return language == null ? turns : await RecognizeAsync(path, turns, language, token).ConfigureAwait(false);
             }
-            finally { capacity.Release(); }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            throw new TinyAsrException(TinyAsrError.InvalidAudio, ex.Message, ex);
-        }
-        finally
-        {
-            lock (gate)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                if (--admitted == 0 && disposal != null) drained.TrySetResult();
+                throw new TinyAsrException(TinyAsrError.InvalidAudio, ex.Message, ex);
             }
-        }
+        }, cancellationToken).ConfigureAwait(false);
     }
 
     private async Task<IReadOnlyList<SpeakerTurn>> RecognizeAsync(string path, IReadOnlyList<SpeakerTurn> turns,
@@ -151,28 +127,11 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
         static TimeSpan Min(TimeSpan a, TimeSpan b) => a < b ? a : b;
     }
 
-    public ValueTask DisposeAsync()
+    public ValueTask DisposeAsync() => requests.DisposeAsync(async () =>
     {
-        lock (gate)
-        {
-            if (disposal == null)
-            {
-                if (admitted == 0) drained.TrySetResult();
-                disposal = DisposeCoreAsync();
-            }
-            return new ValueTask(disposal);
-        }
-    }
-
-    private async Task DisposeCoreAsync()
-    {
-        await shutdown.CancelAsync().ConfigureAwait(false);
-        await drained.Task.ConfigureAwait(false);
         foreach (var engine in engines.Values) await engine.DisposeAsync().ConfigureAwait(false);
         if (detector != null) await detector.DisposeAsync().ConfigureAwait(false);
         embedding.Dispose();
         segmentation.Dispose();
-        capacity.Dispose();
-        shutdown.Dispose();
-    }
+    });
 }

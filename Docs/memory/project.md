@@ -77,3 +77,9 @@ assembly. Install pinned models with `pwsh -NoProfile -File scripts/download-spe
 and run `--speakers` in the integration test executable. The [model audit](../SPEAKER_MODEL_AUDIT.md)
 records the tensor contracts and the [evaluation](../../specs/010-speaker-diarization/verification.md)
 records the full AMI meeting and interview results.
+
+For [two-source separation](../SEPARATION.md), install the optional model with
+`pwsh -NoProfile -File scripts/download-speakers.ps1 -Separation` and run
+`--separation` in the integration test executable. The [evaluation](../../specs/011-speaker-separation/verification.md)
+records the three controlled mixtures and the real excerpts. The model outputs
+require shared level correction before writing PCM16.

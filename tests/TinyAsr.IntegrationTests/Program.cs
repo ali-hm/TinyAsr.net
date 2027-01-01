@@ -11,7 +11,12 @@ if (args.FirstOrDefault() == "--benchmark")
     return;
 }
 var required = new List<string> { Path.Combine(AppContext.BaseDirectory, NativeLibraryResolver.LibraryName) };
-if (args.Contains("--speakers"))
+if (args.Contains("--separation"))
+{
+    required.AddRange(["models/speakers/separation.onnx", "models/lid/tinylid.bin", "models/lid/silero_vad.onnx",
+        "models/fa/model.tzf", "models/fa/silero_vad.onnx", "models/en-ru-uk/model.tzf", "models/en-ru-uk/silero_vad.onnx"]);
+}
+else if (args.Contains("--speakers"))
 {
     required.AddRange(["models/speakers/segmentation.onnx", "models/speakers/embedding.onnx",
         "models/lid/tinylid.bin", "models/lid/silero_vad.onnx", "models/fa/model.tzf", "models/en-ru-uk/model.tzf"]);
@@ -33,12 +38,17 @@ else
 var missing = required.Where(path => !File.Exists(path)).ToArray();
 if (missing.Length != 0)
 {
-    var suite = args.Contains("--speakers") ? "speaker diarization" : args.Contains("--lid") || args.Contains("--lid-windows") ? "TinyLID" : args.Contains("--stream") ? "streaming and VAD" :
+    var suite = args.Contains("--separation") ? "speaker separation" : args.Contains("--speakers") ? "speaker diarization" : args.Contains("--lid") || args.Contains("--lid-windows") ? "TinyLID" : args.Contains("--stream") ? "streaming and VAD" :
         args.Contains("--quality") ? "corpus accuracy" :
         args.Contains("--meetings") ? "meetings" :
         "Persian recognition, reuse, cancellation, disposal, concurrency and pack switching";
     Console.Error.WriteLine($"SKIP {suite}. Missing {string.Join(", ", missing)}. Required validation outstanding.");
     Environment.ExitCode = 2;
+    return;
+}
+if (args.Contains("--separation"))
+{
+    await SeparationTests.RunAsync(WriteWav);
     return;
 }
 if (args.Contains("--speakers"))

@@ -29,3 +29,19 @@ samples for speaker profiles, using a bounded representative set for clustering.
 Each session owns its model. Tensors and run options are scoped to a call.
 Copy output before disposing native results. No native speech engine was
 introduced. The existing [TinyASR audit](UPSTREAM_API_AUDIT.md) governs text.
+
+## Two-source separation
+
+The [ONNX export](https://huggingface.co/welcomyou/convtasnet-libri2mix-16k-onnx/tree/da50e0fa7789356790994bc898290134fef5d42d)
+contains 20,154,131 bytes. The SDK checks the SHA-256 against its embedded
+manifest before loading. The [asset notes](../models/speakers/README.md)
+document the original model and its license notices.
+
+ONNX Runtime reported float32 `mixture` with dynamic shape [batch, samples]
+and float32 `sources` with dynamic shape [batch, sources, samples]. The
+SDK supplies [1, 64000] at 16 kHz and checks every output for [1, 2, 64000].
+A four-second AMI probe with a peak of 0.0417 produced estimates with peaks
+above 20,000. Direct PCM16 conversion clipped both tracks. A shared gain
+matches combined output energy to the mixture and limits peaks to 0.999
+before alignment and crossfade. The [evaluation](../specs/011-speaker-separation/verification.md)
+reports the effect of this correction on controlled mixtures.

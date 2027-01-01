@@ -17,3 +17,20 @@ The [installation guide](../../Docs/SPEAKERS.md) explains how to obtain them.
 Both graphs are used exclusively for speaker analysis. The applications use
 TinyASR for text and TinyLID for optional language detection. Assets are
 separate from the default SDK package.
+
+
+## Two-source separation
+
+The optional `separation.onnx` is the [Conv-TasNet ONNX export by welcomyou](https://huggingface.co/welcomyou/convtasnet-libri2mix-16k-onnx/tree/da50e0fa7789356790994bc898290134fef5d42d)
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The file is renamed only. The [original model by Joris Cosentino](https://huggingface.co/JorisCos/ConvTasNet_Libri2Mix_sepclean_16k)
+was trained with Asteroid on Libri2Mix sepclean. Its metadata lists CC BY-SA
+4.0 and its license notice specifies [CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/).
+The original notice credits Vassil Panayotov's [LibriSpeech corpus](https://www.openslr.org/12/)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model
+retains these upstream attribution and license notices.
+
+Use `pwsh -NoProfile -File scripts/download-speakers.ps1 -Separation` for
+explicit acquisition. A local copy can be supplied with `-SeparationFile`.
+The [manifest](manifest.json) pins its SHA-256, revision and byte size.
+See [separation](../../Docs/SEPARATION.md) for usage and limitations.

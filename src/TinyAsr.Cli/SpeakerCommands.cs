@@ -13,6 +13,7 @@ internal static class SpeakerCommands
         Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancel.Cancel(); };
         try
         {
+            bool separate = args[0] == "separate";
             var values = new Dictionary<string, string>(StringComparer.Ordinal);
             for (int i = 1; i < args.Length; i++)
             {
@@ -22,7 +23,9 @@ internal static class SpeakerCommands
                     if (!values.TryAdd(key, "")) throw new ArgumentException("Duplicate --json.");
                     continue;
                 }
-                if (key is not ("--root" or "--input" or "--speakers" or "--language") ||
+                bool supported = key is "--root" or "--input" or "--speakers" or "--language" ||
+                    (separate && key is "--output" or "--start" or "--end");
+                if (!supported ||
                     i + 1 == args.Length || args[i + 1].StartsWith("--") || !values.TryAdd(key, args[++i]))
                     throw new ArgumentException($"Invalid or repeated option {key}.");
             }
@@ -35,18 +38,30 @@ internal static class SpeakerCommands
                 count = n;
             }
             var language = values.GetValueOrDefault("--language");
+            if (separate)
+            {
+                if (!values.TryGetValue("--output", out var output))
+                    throw new ArgumentException("Provide --output NEW_DIRECTORY.");
+                if (count is not (null or 2)) throw new ArgumentException("Separation supports exactly two sources.");
+                var options = new SeparationOptions(ReadTime(values, "--start") ?? TimeSpan.Zero,
+                    ReadTime(values, "--end"), language);
+                await using var separator = await SpeakerSeparator.CreateAsync(values.GetValueOrDefault("--root", "models"),
+                    cancellationToken: cancel.Token);
+                var result = await separator.SeparateFileAsync(path, output, options, cancel.Token);
+                if (values.ContainsKey("--json")) PrintJson(result);
+                else
+                {
+                    Console.WriteLine($"{result.Start}–{result.End} {result.Frames} frames, {result.AmbiguousJoins} ambiguous joins");
+                    if (result.Silent) Console.WriteLine("Silent input.");
+                    foreach (var track in result.Tracks)
+                        Console.WriteLine($"{track.Path} {track.Decision?.Status} {track.Transcript?.Text}");
+                }
+                return 0;
+            }
             await using var diarizer = await SpeakerDiarizer.CreateAsync(values.GetValueOrDefault("--root", "models"),
                 cancellationToken: cancel.Token);
             var turns = await diarizer.DiarizeFileAsync(path, count, language, cancel.Token);
-            if (values.ContainsKey("--json"))
-            {
-                var settings = new JsonSerializerOptions(JsonSerializerDefaults.Web)
-                {
-                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-                    Converters = { new JsonStringEnumConverter() }
-                };
-                Console.WriteLine(JsonSerializer.Serialize(turns, settings));
-            }
+            if (values.ContainsKey("--json")) PrintJson(turns);
             else
                 foreach (var turn in turns)
                     Console.WriteLine($"{turn.Start}–{turn.End} {turn.Speaker} {turn.Decision?.Language ?? turn.Transcript?.Language} {turn.Decision?.Status} {turn.Transcript?.Text}");
@@ -62,5 +77,24 @@ internal static class SpeakerCommands
             Console.Error.WriteLine(ex.Message);
             return 1;
         }
+    }
+
+    private static TimeSpan? ReadTime(Dictionary<string, string> values, string option)
+    {
+        if (!values.TryGetValue(option, out var value)) return null;
+        if (!double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+            out double seconds) || !double.IsFinite(seconds) || seconds < 0 || seconds >= TimeSpan.MaxValue.TotalSeconds)
+            throw new ArgumentException($"Provide nonnegative seconds for {option}.");
+        return TimeSpan.FromSeconds(seconds);
+    }
+
+    private static void PrintJson<T>(T value)
+    {
+        var settings = new JsonSerializerOptions(JsonSerializerDefaults.Web)
+        {
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            Converters = { new JsonStringEnumConverter() }
+        };
+        Console.WriteLine(JsonSerializer.Serialize(value, settings));
     }
 }

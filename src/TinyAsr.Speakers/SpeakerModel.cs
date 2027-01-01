@@ -22,7 +22,7 @@ internal sealed class SpeakerModel : IDisposable
         var expected = document.RootElement.GetProperty(name).GetProperty("sha256").GetString();
         var path = Path.Combine(root, "speakers", name + ".onnx");
         if (!File.Exists(path))
-            throw new TinyAsrException(TinyAsrError.ModelNotFound, $"Missing {path}. Run scripts/download-speakers.ps1.");
+            throw new TinyAsrException(TinyAsrError.ModelNotFound, $"Missing {path}. Run scripts/download-speakers.ps1 for diarization or use -Separation for separation.");
         var bytes = File.ReadAllBytes(path);
         if (!string.Equals(Convert.ToHexString(SHA256.HashData(bytes)), expected, StringComparison.OrdinalIgnoreCase))
             throw new TinyAsrException(TinyAsrError.InvalidModel, $"Speaker model failed integrity check: {path}");
@@ -57,7 +57,10 @@ internal sealed class SpeakerModel : IDisposable
         {
             using var result = session.Run(options, new Dictionary<string, OrtValue> { [input] = tensor }, [output]);
             token.ThrowIfCancellationRequested();
-            return result.Single().GetTensorDataAsSpan<float>().ToArray();
+            var value = result.Single();
+            if (input == "mixture" && !value.GetTensorTypeAndShape().Shape.SequenceEqual(new long[] { 1, 2, samples.Length }))
+                throw new TinyAsrException(TinyAsrError.TranscriptionFailed, "Expected two synchronized sources.");
+            return value.GetTensorDataAsSpan<float>().ToArray();
         }
         catch (OnnxRuntimeException ex)
         {

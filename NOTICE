@@ -20,3 +20,8 @@ Optional speaker analysis uses Pyannote segmentation 3.0 (MIT, CNRS)
 and WeSpeaker VoxCeleb ResNet34 LM (CC BY 4.0). See models/speakers/README.md
 for attribution and the conversion sources. The companion assembly uses
 Microsoft ONNX Runtime under the MIT license.
+
+Optional two-source separation uses welcomyou's Conv-TasNet ONNX export
+of the model by Joris Cosentino, trained on Libri2Mix sepclean. See
+models/speakers/README.md for the CC BY-SA notices and attribution to
+Vassil Panayotov's LibriSpeech corpus (CC BY 4.0).

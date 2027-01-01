@@ -1,14 +1,16 @@
 #Requires -Version 7.0
-param([string]$Root = (Join-Path $PSScriptRoot '../models'))
+param([string]$Root = (Join-Path $PSScriptRoot '../models'), [switch]$Separation, [string]$SeparationFile)
 
 $ErrorActionPreference = 'Stop'
+if ($SeparationFile -and !$Separation) { throw 'Use -Separation with -SeparationFile.' }
 $root = [IO.Path]::GetFullPath($Root)
 $manifest = Get-Content "$PSScriptRoot/../models/speakers/manifest.json" -Raw | ConvertFrom-Json
 $folder = Join-Path $root 'speakers'
 $null = [IO.Directory]::CreateDirectory($folder)
 $stage = [IO.Directory]::CreateTempSubdirectory('TinyAsr-Speakers-')
 try {
-    foreach ($name in 'segmentation', 'embedding') {
+    $names = if ($Separation) { 'separation' } else { 'segmentation', 'embedding' }
+    foreach ($name in $names) {
         $asset = $manifest.$name
         $target = Join-Path $folder "$name.onnx"
         if ((Test-Path -LiteralPath $target) -and (Get-FileHash $target).Hash -eq $asset.sha256) {
@@ -16,7 +18,11 @@ try {
             continue
         }
         $archive = Join-Path $stage.FullName "$name.download"
-        Invoke-WebRequest $asset.url -OutFile $archive -TimeoutSec 300
+        if ($SeparationFile) {
+            [IO.File]::Copy([IO.Path]::GetFullPath($SeparationFile), $archive)
+        } else {
+            Invoke-WebRequest $asset.url -OutFile $archive -TimeoutSec 300
+        }
         $candidate = $archive
         if ($asset.member) {
             if ((Get-FileHash $archive).Hash -ne $asset.archiveSha256) { throw "Archive mismatch for $name" }

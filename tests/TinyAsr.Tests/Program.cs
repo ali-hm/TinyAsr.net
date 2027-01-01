@@ -32,6 +32,13 @@ using (var source = new AudioFileReader("tests/fixtures/speech/fa/wikimedia-advo
 }
 Console.WriteLine("PASS speaker audio block boundaries");
 
+float[] firstPair = [0, 1, 0, 1, 1, 0, 1, 0];
+float[] swappedPair = [-1, 0, -1, 0, 0, 1, 0, 1];
+Check(!SeparationAlignment.Align(firstPair, swappedPair, 2), "Confident track match");
+Check(swappedPair.SequenceEqual(firstPair), "Track permutation and polarity");
+Check(SeparationAlignment.Align(new float[8], new float[8], 2), "Ambiguous silence");
+Console.WriteLine("PASS separation alignment and ambiguity");
+
 var fixedWindow = new TinyAsrWindowOptions();
 Check(fixedWindow.WindowSeconds == 8 && !fixedWindow.Adaptive, "Default window");
 new TinyAsrWindowOptions(30).Validate();

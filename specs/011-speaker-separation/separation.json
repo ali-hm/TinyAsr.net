@@ -1,0 +1,182 @@
+{
+  "uneven": {
+    "quality": {
+      "BeforeA": -6.804955030013621,
+      "BeforeB": 6.826997859189378,
+      "AfterA": 6.407037967060438,
+      "AfterB": 13.890989062958178,
+      "ImprovementDb": 10.137992100421428,
+      "Swapped": true
+    },
+    "output": {
+      "Start": "00:00:00",
+      "End": "00:00:06.7800000",
+      "Frames": 108480,
+      "AmbiguousJoins": 0,
+      "Silent": false,
+      "Tracks": [
+        {
+          "Name": "track-1.wav",
+          "Status": null,
+          "Language": null,
+          "Confidence": null,
+          "Text": null,
+          "Words": null
+        },
+        {
+          "Name": "track-2.wav",
+          "Status": null,
+          "Language": null,
+          "Confidence": null,
+          "Text": null,
+          "Words": null
+        }
+      ]
+    }
+  },
+  "balanced": {
+    "quality": {
+      "BeforeA": 0.008320757891040888,
+      "BeforeB": 0.008327636549952153,
+      "AfterA": 11.460583273633826,
+      "AfterB": 11.47384505785347,
+      "ImprovementDb": 11.45888996852315,
+      "Swapped": true
+    },
+    "output": {
+      "Start": "00:00:00",
+      "End": "00:00:06.7800000",
+      "Frames": 108480,
+      "AmbiguousJoins": 0,
+      "Silent": false,
+      "Tracks": [
+        {
+          "Name": "track-1.wav",
+          "Status": null,
+          "Language": null,
+          "Confidence": null,
+          "Text": null,
+          "Words": null
+        },
+        {
+          "Name": "track-2.wav",
+          "Status": null,
+          "Language": null,
+          "Confidence": null,
+          "Text": null,
+          "Words": null
+        }
+      ]
+    }
+  },
+  "persian": {
+    "quality": {
+      "BeforeA": -0.05509078799677469,
+      "BeforeB": -0.055105380702480014,
+      "AfterA": 6.411997491962903,
+      "AfterB": 7.098515121798514,
+      "ImprovementDb": 6.810354391230336,
+      "Swapped": true
+    },
+    "output": {
+      "Start": "00:00:00",
+      "End": "00:00:06.7800000",
+      "Frames": 108480,
+      "AmbiguousJoins": 0,
+      "Silent": false,
+      "Tracks": [
+        {
+          "Name": "track-1.wav",
+          "Status": null,
+          "Language": null,
+          "Confidence": null,
+          "Text": null,
+          "Words": null
+        },
+        {
+          "Name": "track-2.wav",
+          "Status": null,
+          "Language": null,
+          "Confidence": null,
+          "Text": null,
+          "Words": null
+        }
+      ]
+    }
+  },
+  "meeting": {
+    "Start": "00:09:12",
+    "End": "00:09:20",
+    "Frames": 128000,
+    "AmbiguousJoins": 0,
+    "Silent": false,
+    "Tracks": [
+      {
+        "Name": "track-1.wav",
+        "Status": null,
+        "Language": null,
+        "Confidence": null,
+        "Text": "Oh yeah, regions and stuff here. Yeah, okay...",
+        "Words": 8
+      },
+      {
+        "Name": "track-2.wav",
+        "Status": null,
+        "Language": null,
+        "Confidence": null,
+        "Text": "Players if there are zones frequencies or something. As well as...",
+        "Words": 11
+      }
+    ]
+  },
+  "interview": {
+    "Start": "00:00:10",
+    "End": "00:00:18",
+    "Frames": 128000,
+    "AmbiguousJoins": 0,
+    "Silent": false,
+    "Tracks": [
+      {
+        "Name": "track-1.wav",
+        "Status": "Uncertain",
+        "Language": null,
+        "Confidence": 0.36778927,
+        "Text": null,
+        "Words": null
+      },
+      {
+        "Name": "track-2.wav",
+        "Status": "Identified",
+        "Language": "fa",
+        "Confidence": 0.7235716,
+        "Text": "ممنونم، متشکرم که من رو دعوت کردی به مصاحبه.",
+        "Words": 9
+      }
+    ]
+  },
+  "longRun": {
+    "Start": "00:08:30",
+    "End": "00:09:30.6300000",
+    "Frames": 970080,
+    "AmbiguousJoins": 0,
+    "Silent": false,
+    "Tracks": [
+      {
+        "Name": "track-1.wav",
+        "Status": null,
+        "Language": null,
+        "Confidence": null,
+        "Text": null,
+        "Words": null
+      },
+      {
+        "Name": "track-2.wav",
+        "Status": null,
+        "Language": null,
+        "Confidence": null,
+        "Text": null,
+        "Words": null
+      }
+    ]
+  }
+}

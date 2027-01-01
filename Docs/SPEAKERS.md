@@ -70,3 +70,7 @@ Overlapping turns can share a time range. Their transcripts use the original
 mixture. The [evaluation](../specs/010-speaker-diarization/verification.md)
 records confusion, missed speech and false alarms. For short or mixed turns
 the language decision may be uncertain. Use an explicit language when known.
+
+For separate WAV estimates of two overlapping voices, use the [separation guide](SEPARATION.md).
+The two track indices are local to the selected interval. They have no automatic
+mapping to the diarization labels.
