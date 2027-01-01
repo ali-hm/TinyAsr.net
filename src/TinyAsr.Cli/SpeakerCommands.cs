@@ -6,7 +6,7 @@ using TinyAsr.NET.Speakers;
 
 internal static class SpeakerCommands
 {
-    internal static async Task<int> RunAsync(string[] args)
+    internal static async Task<int> RunAsync(string[] args, bool autoDownload)
     {
         Console.OutputEncoding = Encoding.UTF8;
         using var cancel = new CancellationTokenSource();
@@ -19,9 +19,9 @@ internal static class SpeakerCommands
             for (int i = 1; i < args.Length; i++)
             {
                 var key = args[i];
-                if (key == "--json")
+                if (key is "--json" or "--offline" or "--download-missing")
                 {
-                    if (!values.TryAdd(key, "")) throw new ArgumentException("Duplicate --json.");
+                    if (!values.TryAdd(key, "")) throw new ArgumentException($"Duplicate {key}.");
                     continue;
                 }
                 bool supported = key is "--root" or "--input" or "--speakers" or "--language" ||
@@ -32,6 +32,8 @@ internal static class SpeakerCommands
                     throw new ArgumentException($"Invalid or repeated option {key}.");
             }
             if (!values.TryGetValue("--input", out var path)) throw new ArgumentException("Provide --input WAV.");
+            if (!File.Exists(path)) throw new FileNotFoundException($"Input WAV not found: {path}");
+            var (root, download) = Commands.ModelSettings(values, autoDownload);
             int? count = null;
             if (values.TryGetValue("--speakers", out var text))
             {
@@ -47,7 +49,7 @@ internal static class SpeakerCommands
                 if (count is not (null or 2)) throw new ArgumentException("Separation supports exactly two sources.");
                 var options = new SeparationOptions(ReadTime(values, "--start") ?? TimeSpan.Zero,
                     ReadTime(values, "--end"), language);
-                await using var separator = await SpeakerSeparator.CreateAsync(values.GetValueOrDefault("--root", "models"),
+                await using var separator = await SpeakerSeparator.CreateAsync(root, download,
                     cancellationToken: cancel.Token);
                 var result = await separator.SeparateFileAsync(path, output, options, cancel.Token);
                 if (values.ContainsKey("--json")) PrintJson(result);
@@ -60,7 +62,7 @@ internal static class SpeakerCommands
                 }
                 return 0;
             }
-            await using var diarizer = await SpeakerDiarizer.CreateAsync(values.GetValueOrDefault("--root", "models"),
+            await using var diarizer = await SpeakerDiarizer.CreateAsync(root, download,
                 cancellationToken: cancel.Token);
             if (meeting)
             {
@@ -91,7 +93,8 @@ internal static class SpeakerCommands
             Console.Error.WriteLine(ex.Message);
             return 2;
         }
-        catch (Exception ex) when (ex is TinyAsrException or IOException or UnauthorizedAccessException or OperationCanceledException)
+        catch (Exception ex) when (ex is TinyAsrException or IOException or UnauthorizedAccessException or OperationCanceledException or
+            InvalidDataException or HttpRequestException)
         {
             Console.Error.WriteLine(ex.Message);
             return 1;

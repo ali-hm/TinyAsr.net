@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <DefineConstants Condition="'$(TinyAsrCliAutoDownload)' == 'true'">$(DefineConstants);TINYASR_CLI_AUTO_DOWNLOAD</DefineConstants>
     <AssemblyName>TinyAsr.Cli</AssemblyName>
   </PropertyGroup>
   <ItemGroup>

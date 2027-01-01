@@ -13,7 +13,7 @@ internal static class Commands
         Converters = { new JsonStringEnumConverter() }
     };
 
-    internal static async Task<int> RunAsync(string[] args, bool allowInstall)
+    internal static async Task<int> RunAsync(string[] args, bool allowInstall, bool autoDownload = false)
     {
         Console.OutputEncoding = Encoding.UTF8;
         using var cancellation = new CancellationTokenSource();
@@ -30,6 +30,11 @@ internal static class Commands
                 Console.WriteLine("models [--root DIR] [--json]");
                 if (allowInstall)
                 {
+                    Console.WriteLine("--version");
+                    Console.WriteLine("Use --offline to prevent downloads or --download-missing to fetch missing assets.");
+                    Console.WriteLine(autoDownload
+                        ? "Missing models download on first use. Run models --json to see the cache."
+                        : "Downloads are disabled by default. The default model root is models.");
                     Console.WriteLine("models install [--root DIR] [--language CODE] [--json]");
                     Console.WriteLine("models install-lid [--root DIR] [--json]");
                     Console.WriteLine("detect --input WAV [--root DIR] [--json]");
@@ -49,7 +54,7 @@ internal static class Commands
             for (int i = install || installDetector ? 2 : 1; i < args.Length; i++)
             {
                 string key = args[i];
-                if (key == "--json" || (key == "--segmented" && allowInstall && command == "transcribe") ||
+                if (key == "--json" || (allowInstall && command != "models" && key is "--offline" or "--download-missing") || (key == "--segmented" && allowInstall && command == "transcribe") ||
                     (key == "--adaptive" && allowInstall && command is "detect" or "transcribe"))
                 {
                     if (!values.TryAdd(key, "")) throw new ArgumentException($"Duplicate {key}.");
@@ -64,7 +69,7 @@ internal static class Commands
                 if (!values.TryAdd(key, args[++i])) throw new ArgumentException($"Duplicate {key}.");
             }
 
-            var root = values.GetValueOrDefault("--root", "models");
+            var (root, download) = ModelSettings(values, autoDownload);
             var language = values.GetValueOrDefault("--language", "fa");
             bool json = values.ContainsKey("--json");
             if (command == "models")
@@ -72,7 +77,7 @@ internal static class Commands
                 if (installDetector)
                 {
                     using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
-                    var path = await new ModelInstaller(client).InstallDetectorAsync(root, cancellation.Token);
+                    var path = await new ModelInstaller(client) { UseRepositoryFallback = true }.InstallDetectorAsync(root, cancellation.Token);
                     if (json) Print(new { path, revision = ModelCatalog.Revision });
                     else Console.WriteLine($"Ready {path}");
                     return 0;
@@ -83,7 +88,7 @@ internal static class Commands
                     if (!json)
                         foreach (var item in description) Console.WriteLine(item);
                     using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
-                    var paths = await new ModelInstaller(client).InstallAsync(root, [language], cancellation.Token);
+                    var paths = await new ModelInstaller(client) { UseRepositoryFallback = true }.InstallAsync(root, [language], cancellation.Token);
                     if (json) Print(new { language, revision = ModelCatalog.Revision, description, paths });
                     else
                         foreach (var path in paths) Console.WriteLine($"Ready {path}");
@@ -100,6 +105,7 @@ internal static class Commands
             }
 
             if (!values.TryGetValue("--input", out var input)) throw new ArgumentException("Provide --input WAV.");
+            if (!File.Exists(input)) throw new FileNotFoundException($"Input WAV not found: {input}");
             bool adaptive = values.ContainsKey("--adaptive");
             bool windowed = adaptive || values.ContainsKey("--window-seconds") || values.ContainsKey("--max-window-seconds");
             bool segmented = values.ContainsKey("--segmented") || windowed;
@@ -110,7 +116,7 @@ internal static class Commands
                 var windows = new TinyAsrWindowOptions(
                     ReadSeconds(values, "--window-seconds") ?? 8, adaptive, ReadSeconds(values, "--max-window-seconds"));
                 windows.Validate();
-                await using var detector = await TinyAsrLanguageDetector.CreateAsync(root, cancellationToken: cancellation.Token);
+                await using var detector = await TinyAsrLanguageDetector.CreateAsync(root, download, cancellationToken: cancellation.Token);
                 if (command == "detect" && !windowed)
                 {
                     var decision = await detector.DetectFileAsync(input, cancellation.Token);
@@ -132,10 +138,12 @@ internal static class Commands
             if (segmented) throw new ArgumentException("Use --language auto with segmented or window options.");
             if (!int.TryParse(values.GetValueOrDefault("--threads", "4"), out var threads) || threads is < 1 or > 256)
                 throw new ArgumentException("Threads must be an integer from 1 to 256.");
-            var model = values.GetValueOrDefault("--model") ?? ModelCatalog.ResolvePath(root, language);
-            var options = new TinyAsrOptions { ModelPath = model, Language = language, Threads = threads };
+            var options = values.TryGetValue("--model", out var explicitModel)
+                ? new TinyAsrOptions { ModelPath = explicitModel, Language = language, Threads = threads }
+                : new TinyAsrOptions { ModelRoot = root, Language = language, Threads = threads, DownloadMissingModels = download };
             var clock = Stopwatch.StartNew();
             await using var engine = await TinyAsrEngine.CreateAsync(options, cancellation.Token);
+            var model = engine.Options.ModelPath;
             var initMs = clock.Elapsed.TotalMilliseconds;
             var first = await engine.TranscribeFileAsync(input, cancellation.Token);
             if (command == "transcribe")
@@ -181,6 +189,26 @@ internal static class Commands
                 Console.Error.WriteLine("Check the recognizer and its Silero VAD. Use models install for explicit setup.");
             return 1;
         }
+    }
+
+    internal static (string Root, bool Download) ModelSettings(Dictionary<string, string> values, bool autoDownload)
+    {
+        bool offline = values.ContainsKey("--offline");
+        bool requested = values.ContainsKey("--download-missing");
+        if (requested && (offline || values.ContainsKey("--model")))
+            throw new ArgumentException("Use --download-missing without --offline or --model.");
+        if (!values.TryGetValue("--root", out var root))
+        {
+            root = "models";
+            if (autoDownload)
+            {
+                var appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
+                    Environment.SpecialFolderOption.DoNotVerify);
+                if (string.IsNullOrEmpty(appData)) throw new IOException("No user cache directory. Specify --root DIR.");
+                root = Path.Combine(appData, "TinyAsr.NET", "models");
+            }
+        }
+        return (root, !offline && (autoDownload || requested));
     }
 
     private static int? ReadSeconds(Dictionary<string, string> values, string option)

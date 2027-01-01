@@ -9,8 +9,8 @@ Ali Hamidi as copyright holder and records third-party attribution.
 TinyAsr.NET provides a cross-platform C# SDK and a separate CLI for offline, CPU-only
 speech recognition using official TinyASR models. Persian comes first. Developers can
 reuse one loaded model for recordings of any supported length, with predictable audio
-memory use and measurable transcription accuracy. Explicit setup prepares the complete
-local asset set. Recognition runs offline.
+memory use and measurable transcription accuracy. The distributed CLI fetches missing
+models on demand. The SDK and source builds use offline defaults.
 
 ## Current structure
 
@@ -21,7 +21,7 @@ local asset set. Recognition runs offline.
 ## Development
 
 The [constitution](../../.specify/memory/constitution.md) governs the
-[nine feature specs](../../specs/). The [upstream audit](../UPSTREAM_API_AUDIT.md)
+[feature specs](../../specs/). The [upstream audit](../UPSTREAM_API_AUDIT.md)
 records the native API and the [Persian model setup](../../models/README.md).
 The initial target is .NET 10 on Windows 11 x64. The
 [native smoke test](../../specs/002-windows-native-inference/verification.md)
@@ -103,3 +103,7 @@ The SDK, TinyLID and speaker APIs search ordered external model directories.
 Use explicit download settings to populate the first directory. The repository
 mirrors the pinned assets for fallback. The SDK and companion packages ship
 without model weights. Release signing uses the private key under .signing.
+
+The [CLI release](../../specs/015-cli-release/quickstart.md) uses the per-user
+application data folder for downloads. Use `--offline` to require existing assets.
+Build Windows x64 and Linux x64 archives with scripts/build-cli-release.ps1.

@@ -5,6 +5,34 @@ Persian is the default. The project includes five model packs, a standalone
 CLI, a console example and a streaming sample. Verified targets are Windows x64
 and Linux x64. See the [deployment matrix](specs/007-cross-platform-packaging/verification.md).
 
+## Download the CLI
+
+[Windows x64 ZIP](https://github.com/ali-hm/TinyAsr.net/releases/download/v0.2.0/TinyAsr.Cli-0.2.0-win-x64.zip) ·
+[Linux x64 tar.gz](https://github.com/ali-hm/TinyAsr.net/releases/download/v0.2.0/TinyAsr.Cli-0.2.0-linux-x64.tar.gz) ·
+[Release notes and checksums](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.2.0)
+
+Extract the archive and keep its files together. The release includes the
+.NET runtime, native libraries and speaker tools. It downloads missing models
+on demand and verifies them before use. Audio stays local. Use `--offline`
+to require cached files and `--root DIR` for a custom cache.
+
+```powershell
+./TinyAsr.Cli.exe transcribe --input speech.wav --language fa
+./TinyAsr.Cli.exe transcribe --input speech.wav --language fa --offline
+./TinyAsr.Cli.exe models --json
+```
+
+On Linux use `./TinyAsr.Cli` in place of `./TinyAsr.Cli.exe`. The
+[quickstart](specs/015-cli-release/quickstart.md) covers prerequisites and extraction.
+
+```bash
+./TinyAsr.Cli detect --input conversation.wav --window-seconds 30 --json
+./TinyAsr.Cli transcribe --input conversation.wav --language auto --adaptive --max-window-seconds 40
+./TinyAsr.Cli diarize --input meeting.wav --speakers 2
+./TinyAsr.Cli meeting --input meeting.wav --speakers 2 --names Sara,Amin --json
+./TinyAsr.Cli separate --input meeting.wav --output tracks --start 10 --end 18 --language auto
+```
+
 ## NuGet
 
 ```powershell
@@ -50,7 +78,7 @@ Expected text
 
 > یک، دو، سه، چهار، پنج، شش، هفت، هشت، نه، صفر،
 
-## CLI
+## CLI from source
 
 Use `--json` for one UTF-8 JSON document on stdout. Errors go to stderr.
 Exit status 0 indicates success, 1 an operational failure and 2 invalid usage.
@@ -65,7 +93,8 @@ dotnet run --project src/TinyAsr.Cli -c Release --no-build -- benchmark --model 
 dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --language en --input tests/fixtures/speech/en/ami-es2002a.wav
 ```
 
-Only `models install` and `models install-lid` request downloads. Listing inspects local packs. The
+Source builds stay offline by default. Use `--download-missing` or an explicit
+`models install` or `models install-lid` command. Listing inspects local packs. The
 benchmark reports initialization, first use, three repeats and mean real-time
 factor. An RTF of 0.06 means 1.2 seconds to process 20 seconds of audio.
 The [full benchmark](specs/006-integration-cpu-benchmarks/verification.md) uses

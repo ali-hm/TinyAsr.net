@@ -42,3 +42,12 @@ The project owner approved committing the Persian, English, German, Arabic and
 Italian packs and their VAD files to provide a ready-to-test checkout. Preserve
 source revisions, asset hashes and license notices. This replaces the earlier
 local-only rule. Default NuGet packages still require separate model deployment.
+
+## 2027-01-01 — CLI model acquisition
+
+The owner requested automatic downloads for the GitHub CLI release. Constitution
+v2.1.0 permits this at the CLI boundary to simplify first use. The SDK and source
+builds keep their offline defaults. Users of the distributed CLI can pass
+`--offline` to require existing models. No migration of installed models is required.
+The [release specification](../../specs/015-cli-release/spec.md) covers the cache,
+download policy, integrity checks and published archives.

@@ -17,6 +17,8 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Published [CLI archives](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.2.0) for Windows and Linux x64. First use fetches missing models into a per-user cache. Use `--offline` to prevent downloads, `--root` to select a directory and `--version` to display the build version.
+
 - Added external model folders for recognition, TinyLID and speaker tools.
   Optional downloads use pinned upstream assets and a verified GitHub fallback.
 - Added the model-free `AliHm.TinyAsr.Lid` package and strong names for the

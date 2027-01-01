@@ -129,7 +129,22 @@ A different build digest requires review before packaging or embedding.
 See the [verification matrix](../specs/007-cross-platform-packaging/verification.md).
 
 
-## Standalone CLI
+## CLI release
+
+Use the [GitHub release](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.2.0)
+for self-contained Windows and Linux x64 archives. See the [quickstart](../specs/015-cli-release/quickstart.md).
+The release stores verified assets in the user's local application data
+under `TinyAsr.NET/models`. Run `models --json` for the actual directory.
+Use `--root DIR` to override it and `--offline` to disable downloads.
+The CLI fetches only the assets required by the command. The first run
+requires network access unless the needed files are already available.
+
+Build the archives with `pwsh -NoProfile -File scripts/build-cli-release.ps1`
+on Windows with the signing key and SDK tools. The script publishes both
+targets, verifies signatures and native hashes and writes the archives and
+SHA256SUMS under `obj/cli-release/<version>`.
+
+## Standalone CLI from source
 
 Build the CLI independently from the repository root. These commands create
 self-contained executables. The model directory remains separate. Use the

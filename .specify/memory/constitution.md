@@ -48,7 +48,10 @@ between chunks and verify cleanup after interruption.
 Persian (`fa`) MUST be the first language validated with a real model. Support other
 languages through verified TinyASR packs. Validate model files, metadata and language
 compatibility before inference. Document verified download URLs and licenses. Downloads
-MUST be explicit. Engine creation and transcription MUST work offline with local assets.
+MUST be explicit in the SDK and source builds. The distributed CLI MAY acquire missing
+assets when a user requests an operation that needs them. Document this behavior, keep
+listing and help offline and provide an offline switch. Engine creation and transcription
+MUST work offline with local assets.
 Commit the owner-approved, verified model packs with their licenses and provenance.
 Keep model binaries outside the default NuGet package.
 
@@ -154,4 +157,4 @@ Use semantic versioning. Increment MAJOR for incompatible removals or redefiniti
 MINOR for new principles, sections or material expansions, and PATCH for clarifications
 that preserve obligations.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 2.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
