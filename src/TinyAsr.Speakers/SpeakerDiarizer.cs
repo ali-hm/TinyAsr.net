@@ -64,17 +64,28 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
 
     /// <summary>Set language to auto for TinyLID, a specific code for TinyASR, or null for a timeline only.</summary>
     public async Task<IReadOnlyList<SpeakerTurn>> DiarizeFileAsync(string path, int? speakerCount = null,
-        string? language = null, CancellationToken cancellationToken = default)
+        string? language = "auto", CancellationToken cancellationToken = default)
     {
         Validate(path, speakerCount);
         if (language != null) ArgumentException.ThrowIfNullOrWhiteSpace(language);
+        if (string.Equals(language, "auto", StringComparison.OrdinalIgnoreCase)) language = "auto";
         return await requests.RunAsync(async token =>
         {
             var (turns, _) = Analyze(path, speakerCount, token);
-            if (language == null) return turns;
+            if (language == null || turns.Count == 0) return turns;
             var result = await RecognizeAsync(path, turns, language, null, null, token).ConfigureAwait(false);
             return result.Turns;
         }, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Transcribe a recording with automatic speaker counting, language selection and overlap handling.</summary>
+    public static async Task<IReadOnlyList<MeetingTurn>> TranscribeMeetingFileAsync(string path,
+        bool downloadMissingModels = false, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        await using var diarizer = await CreateAsync(downloadMissingModels, cancellationToken).ConfigureAwait(false);
+        return await diarizer.TranscribeMeetingAsync(path, new() { UseRecordingLanguage = true }, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <summary>Combine speaker turns, local overlap separation, language detection and timed text.</summary>
@@ -89,12 +100,15 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
             throw new ArgumentException("Provide nonempty, single-line speaker names.", nameof(options));
         return requests.RunAsync<IReadOnlyList<MeetingTurn>>(async token =>
         {
-            separator ??= await SpeakerSeparator.OpenModelAsync(roots, threads, downloadMissingModels, token).ConfigureAwait(false);
             var (turns, profiles) = Analyze(path, options.SpeakerCount, token);
             if (names != null && names.Keys.Any(key => !turns.Any(t => t.Speaker == key)))
                 throw new ArgumentException("A supplied speaker label does not occur in the recording.", nameof(options));
+            if (turns.Count == 0) return [];
+            separator ??= await SpeakerSeparator.OpenModelAsync(roots, threads, downloadMissingModels, token).ConfigureAwait(false);
             var overlap = new MeetingOverlap(separator, new SpeakerSegmentation(segmentation, embedding), profiles);
-            var result = await RecognizeAsync(path, turns, options.Language ?? "auto", overlap, names, token)
+            var language = options.Language ?? "auto";
+            if (language.Equals("auto", StringComparison.OrdinalIgnoreCase)) language = "auto";
+            var result = await RecognizeAsync(path, turns, language, overlap, names, token, options.UseRecordingLanguage)
                 .ConfigureAwait(false);
             return result.Meeting;
         }, cancellationToken);
@@ -122,13 +136,14 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
 
     private async Task<(IReadOnlyList<SpeakerTurn> Turns, IReadOnlyList<MeetingTurn> Meeting)> RecognizeAsync(
         string path, IReadOnlyList<SpeakerTurn> turns, string language, MeetingOverlap? overlap,
-        IReadOnlyDictionary<string, string>? names, CancellationToken token)
+        IReadOnlyDictionary<string, string>? names, CancellationToken token, bool useRecordingLanguage = false)
     {
         const int rate = SpeakerAudio.Rate;
         const int limit = 30 * rate;
         int context = overlap == null ? 0 : MeetingOverlap.Context;
         if (language == "auto" || overlap != null) detector ??= await TinyAsrLanguageDetector.CreateAsync(roots, cancellationToken: token, downloadMissingModels: downloadMissingModels)
             .ConfigureAwait(false);
+        LanguageDecision? recording = null;
         var pieces = new List<SpeakerTurn>();
         foreach (var turn in turns)
         {
@@ -179,8 +194,16 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
             }
             var detection = detector != null && (language == "auto" || overlap != null)
                 ? await detector.DetectAsync(samples, rate, token).ConfigureAwait(false) : null;
+            var selected = detection;
+            if (useRecordingLanguage && language == "auto" && detection?.Status == LanguageStatus.Uncertain)
+            {
+                recording ??= await detector!.DetectFileAsync(path, token).ConfigureAwait(false);
+                if (recording.Status == LanguageStatus.Identified ||
+                    (recording.Status == LanguageStatus.Unavailable && downloadMissingModels && ModelCatalog.Supports(recording.Language!)))
+                    selected = recording;
+            }
             var decision = language == "auto"
-                ? await detector!.EnsureRecognizerAsync(detection!, token).ConfigureAwait(false)
+                ? await detector!.EnsureRecognizerAsync(selected!, token).ConfigureAwait(false)
                 : new LanguageDecision(explicitPath == null ? LanguageStatus.Unavailable : LanguageStatus.Identified,
                     language, 1, turn.End - turn.Start, explicitPath);
             TinyAsrResult? transcript = null;
@@ -204,7 +227,10 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
             else
                 meeting.Add(new(turn.Speaker, names?.GetValueOrDefault(turn.Speaker) ?? turn.Speaker,
                     turn.Start, turn.End, decision.Language, language != "auto", detection!.Status, detection.Language,
-                    detection.Confidence, source, transcript?.Text, transcript?.Segments ?? []));
+                    detection.Confidence, source, transcript?.Text, transcript?.Segments ?? [])
+                {
+                    UsedRecordingLanguage = selected != detection && decision.Status == LanguageStatus.Identified
+                });
         }
         return (result.AsReadOnly(), meeting.AsReadOnly());
 

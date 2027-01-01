@@ -15,8 +15,8 @@ In PowerShell, run
 Get-FileHash TinyAsr.Cli-{{VERSION}}-win-x64.zip
 Expand-Archive TinyAsr.Cli-{{VERSION}}-win-x64.zip tinyasr
 Set-Location tinyasr
-./TinyAsr.Cli.exe transcribe --input speech.wav --language fa
-./TinyAsr.Cli.exe transcribe --input speech.wav --language fa --offline
+./TinyAsr.Cli.exe transcribe speech.wav
+./TinyAsr.Cli.exe transcribe speech.wav --offline
 ```
 
 ## Linux x64
@@ -29,8 +29,11 @@ sha256sum TinyAsr.Cli-{{VERSION}}-linux-x64.tar.gz
 mkdir tinyasr
 tar -xzf TinyAsr.Cli-{{VERSION}}-linux-x64.tar.gz -C tinyasr
 cd tinyasr
-./TinyAsr.Cli transcribe --input speech.wav --language fa
-./TinyAsr.Cli transcribe --input speech.wav --language fa --offline
+./TinyAsr.Cli transcribe speech.wav
+./TinyAsr.Cli transcribe speech.wav --offline
 ```
 
+Use `transcribe speech.wav` for automatic language selection and
+`auto meeting.wav` for speaker labels, timestamps and text. Add `--json`
+for structured output. Use `--language fa` for a known language.
 Use `models --json` to see the cache root. Pass `--root DIR` to change it.

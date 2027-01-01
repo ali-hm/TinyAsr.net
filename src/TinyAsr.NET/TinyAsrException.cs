@@ -8,7 +8,9 @@ public enum TinyAsrError
     InvalidAudio,
     UnsupportedLanguage,
     NativeInitializationFailed,
-    TranscriptionFailed
+    TranscriptionFailed,
+    LanguageUncertain,
+    NoSpeech
 }
 
 public sealed class TinyAsrException(TinyAsrError error, string message, Exception? inner = null)

@@ -73,6 +73,7 @@ internal static class LanguageTests
         try
         {
             await VerifyErrorsAsync(temp.FullName);
+            await VerifyAutomaticEngineAsync();
             await using var detector = await TinyAsrLanguageDetector.CreateAsync("models");
             var decisions = new List<object>();
             var errors = new Dictionary<string, int>();
@@ -170,6 +171,35 @@ internal static class LanguageTests
             prior = interval.End;
         }
         Check(prior == duration, "Incomplete recording");
+    }
+
+    private static async Task VerifyAutomaticEngineAsync()
+    {
+        int initial = ModelHandle.Loads;
+        await using var engine = await TinyAsrEngine.CreateAsync(new() { Language = "auto", MaximumConcurrentRequests = 2 });
+        Check(ModelHandle.Loads == initial, "Eager model loading");
+        var files = await Task.WhenAll(engine.TranscribeFileAsync(Persian), engine.TranscribeFileAsync(English));
+        Check(files[0].Language == "fa" && files[0].Text.Contains("آرمان"), "Automatic Persian");
+        Check(files[1].Language == "en" && files[1].Text.Contains("Americans"), "Automatic English");
+        var pcm = await engine.TranscribeAsync(Samples(English), 16000);
+        Check(pcm.Text == files[1].Text && ModelHandle.Loads == initial + 2, "Cached recognizers and PCM");
+        await ExpectError(engine.TranscribeAsync(new float[16000], 16000), TinyAsrError.NoSpeech);
+        await ExpectError(engine.TranscribeFileAsync(Root + "/fa/neyshekar_010274.wav"), TinyAsrError.LanguageUncertain);
+        await Reject<InvalidOperationException>(engine.StartStreamingAsync());
+        using var cancel = new CancellationTokenSource();
+        cancel.Cancel();
+        await Reject<OperationCanceledException>(engine.TranscribeFileAsync(English, cancel.Token));
+        await engine.DisposeAsync();
+        await Reject<ObjectDisposedException>(engine.TranscribeFileAsync(English));
+        Check(DetectorHandle.Live == 0 && ModelHandle.Loads == ModelHandle.Releases, "Automatic engine cleanup");
+        Console.WriteLine("PASS automatic files, samples, model reuse, uncertainty, cancellation and cleanup");
+
+        static async Task ExpectError(Task task, TinyAsrError expected)
+        {
+            try { await task; }
+            catch (TinyAsrException ex) when (ex.Error == expected) { return; }
+            throw new Exception($"Expected {expected}");
+        }
     }
 
     private static async Task VerifyErrorsAsync(string root)

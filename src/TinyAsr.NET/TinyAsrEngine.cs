@@ -5,10 +5,11 @@ using TinyAsr.NET.Native;
 
 namespace TinyAsr.NET;
 
-/// <summary>One loaded model shared by independent transcription requests.</summary>
+/// <summary>Reusable transcription with a fixed model or automatic language selection.</summary>
 public sealed class TinyAsrEngine : IAsyncDisposable
 {
-    private readonly ModelHandle model;
+    private readonly ModelHandle? model;
+    private readonly TinyAsrLanguageDetector? detector;
     private readonly SemaphoreSlim capacity;
     private readonly Lock gate = new();
     private readonly HashSet<TinyAsrStream> streams = [];
@@ -34,7 +35,15 @@ public sealed class TinyAsrEngine : IAsyncDisposable
         capacity = new SemaphoreSlim(options.MaximumConcurrentRequests, options.MaximumConcurrentRequests);
     }
 
-    /// <summary>Load the default Persian model from ./models without network access.</summary>
+    private TinyAsrEngine(TinyAsrOptions options, TinyAsrLanguageDetector detector)
+    {
+        Options = options;
+        this.detector = detector;
+        Languages = Array.AsReadOnly(ModelCatalog.Manifest.Packs.SelectMany(p => p.Languages).Distinct().ToArray());
+        capacity = new SemaphoreSlim(options.MaximumConcurrentRequests, options.MaximumConcurrentRequests);
+    }
+
+    /// <summary>Detect the language of each recording using ./models without network access.</summary>
     public static Task<TinyAsrEngine> CreateAsync() => CreateAsync(new TinyAsrOptions());
 
     /// <summary>Load the recognizer and VAD, downloading missing files only when explicitly enabled.</summary>
@@ -45,6 +54,12 @@ public sealed class TinyAsrEngine : IAsyncDisposable
         return Task.Run(async () =>
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (settings.Language == "auto")
+            {
+                NativeLibraryResolver.EnsureLoaded(settings.NativeLibraryPath);
+                var detector = await TinyAsrLanguageDetector.OpenAsync(settings, cancellationToken).ConfigureAwait(false);
+                return new TinyAsrEngine(settings, detector);
+            }
             var validated = await settings.ResolveModelAsync(cancellationToken).ConfigureAwait(false);
             cancellationToken.ThrowIfCancellationRequested();
             var model = ModelHandle.Load(validated.ModelPath, validated.VadModelPath!, validated.NativeLibraryPath);
@@ -71,6 +86,7 @@ public sealed class TinyAsrEngine : IAsyncDisposable
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(audioFilePath);
         var path = Path.GetFullPath(audioFilePath);
+        if (detector != null) return TranscribeAutomaticallyAsync(path, cancellationToken);
         return RunAsync(token =>
         {
             try
@@ -90,12 +106,19 @@ public sealed class TinyAsrEngine : IAsyncDisposable
         }, cancellationToken);
     }
 
+    private async Task<TinyAsrResult> TranscribeAutomaticallyAsync(string path, CancellationToken token)
+    {
+        var interval = (await detector!.TranscribeFileAsync(path, cancellationToken: token).ConfigureAwait(false)).Single();
+        return interval.Transcript ?? throw TinyAsrLanguageDetector.RecognitionError(interval.Decision);
+    }
+
     /// <summary>Recognize mono samples in [-1, 1]. Keep the input unchanged until the task completes.</summary>
     public Task<TinyAsrResult> TranscribeAsync(ReadOnlyMemory<float> samples, int sampleRate,
         CancellationToken cancellationToken = default)
     {
         if (samples.IsEmpty || sampleRate is < 8000 or > 192000)
             throw new TinyAsrException(TinyAsrError.InvalidAudio, "Expected nonempty mono audio at 8–192 kHz.");
+        if (detector != null) return detector.TranscribeAsync(samples, sampleRate, cancellationToken);
         var duration = TimeSpan.FromSeconds((double)samples.Length / sampleRate);
         return RunAsync(token => Recognize(sampleRate, duration, converter => converter.Push(samples), token),
             cancellationToken);
@@ -110,11 +133,13 @@ public sealed class TinyAsrEngine : IAsyncDisposable
             {
                 ObjectDisposedException.ThrowIf(disposal != null, this);
                 cancellationToken.ThrowIfCancellationRequested();
+                if (detector != null)
+                    throw new InvalidOperationException("Live streaming requires an explicit language before audio starts.");
                 if (!capacity.Wait(0))
                     throw new InvalidOperationException("No free session slot. Finish a request or increase the engine limit.");
                 try
                 {
-                    var stream = new TinyAsrStream(this, SessionHandle.Create(model, Options.Language));
+                    var stream = new TinyAsrStream(this, SessionHandle.Create(model!, Options.Language));
                     streams.Add(stream);
                     Interlocked.Increment(ref active);
                     return stream;
@@ -175,7 +200,7 @@ public sealed class TinyAsrEngine : IAsyncDisposable
     private TinyAsrResult Recognize(int rate, TimeSpan duration, Action<AudioConverter> read, CancellationToken token)
     {
         var clock = Stopwatch.StartNew();
-        using var file = FileHandle.Create(model, Options.Language);
+        using var file = FileHandle.Create(model!, Options.Language);
         var words = new List<TinyAsrSegment>();
         var converter = new AudioConverter(rate, Push);
         read(converter);
@@ -243,7 +268,8 @@ public sealed class TinyAsrEngine : IAsyncDisposable
         foreach (var session in sessions)
             await session.DisposeAsync().ConfigureAwait(false);
         await drained.Task.ConfigureAwait(false);
-        model.Dispose();
+        if (detector != null) await detector.DisposeAsync().ConfigureAwait(false);
+        model?.Dispose();
         capacity.Dispose();
         shutdown.Dispose();
     }

@@ -10,6 +10,21 @@ dotnet add package AliHm.TinyAsr.Speakers
 
 Windows x64 requires the [Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe), version **14.51.36231 or newer**.
 
+## Transcribe a meeting
+
+```csharp
+using TinyAsr.NET.Speakers;
+
+var turns = await SpeakerDiarizer.TranscribeMeetingFileAsync("meeting.wav", downloadMissingModels: true);
+foreach (var turn in turns)
+    Console.WriteLine($"{turn.Start}–{turn.End} {turn.Name} [{turn.Language}] {turn.Text}");
+```
+
+The one-call workflow estimates speaker count, assigns local labels and
+uses TinyLID per turn. For uncertain speech it can use a confident language
+from the recording. Check `UsedRecordingLanguage` for those turns.
+Omit `downloadMissingModels` for offline use.
+
 ## Supply models
 
 Use the [speaker assets](https://github.com/ali-hm/TinyAsr.net/blob/main/models/speakers/README.md).
@@ -23,14 +38,13 @@ using TinyAsr.NET.Speakers;
 
 string[] roots = [@"D:\Speech\speakers", @"D:\Speech\lid", @"D:\Speech\languages"];
 await using var diarizer = await SpeakerDiarizer.CreateAsync(roots);
-var turns = await diarizer.DiarizeFileAsync("meeting.wav", speakerCount: 2);
+var turns = await diarizer.DiarizeFileAsync("meeting.wav");
 foreach (var turn in turns)
     Console.WriteLine($"{turn.Start}–{turn.End} {turn.Speaker}");
 ```
 
-For per-turn text use `DiarizeFileAsync("meeting.wav", 2, "auto")` or
-supply an explicit language code. Omit the speaker count for automatic
-clustering.
+Diarization detects language and transcribes per turn by default. Pass
+`language: null` for a timeline alone or a specific language to override detection.
 
 ## Meeting transcript
 
@@ -56,7 +70,7 @@ foreach (var track in pair.Tracks)
 ```
 
 Use a new output directory. Track indices can change speakers across
-pauses. Omit the language for audio only.
+pauses. Use `new SeparationOptions(Language: null)` for audio only.
 
 Call `SpeakerDiarizer.CreateAsync()` or `SpeakerSeparator.CreateAsync()`
 for the default directory. For opt-in downloads use `SpeakerDiarizer.CreateAsync(roots, downloadMissingModels: true)`

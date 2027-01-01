@@ -16,17 +16,17 @@ using TinyAsr.NET;
 
 await using var engine = await TinyAsrEngine.CreateAsync(new TinyAsrOptions
 {
-    Language = "fa", Threads = 4, DownloadMissingModels = true
+    DownloadMissingModels = true
 });
 var result = await engine.TranscribeFileAsync("speech.wav");
-Console.WriteLine(result.Text);
+Console.WriteLine($"{result.Language} {result.Text}");
 foreach (var word in result.Segments)
     Console.WriteLine($"{word.Start}–{word.End} {word.Text}");
 ```
 
-Reuse the engine across files. The SDK ships the native runtime and a
-verified catalog. The first run downloads the requested recognizer and
-Silero VAD into `./models` under the current working directory. For offline use, omit `DownloadMissingModels`
+The engine detects the language of each recording and reuses the selected
+recognizer. TinyLID, Silero VAD and the corresponding pack are fetched into
+`./models` as needed. Set `Language = "fa"` to force Persian. For offline use, omit `DownloadMissingModels`
 and use the populated cache or set `ModelRoot` to an external directory.
 See the [model inventory](https://github.com/ali-hm/TinyAsr.net/blob/main/models/README.md)
 for supported languages.
@@ -58,10 +58,11 @@ file is verified before use.
 ## Audio buffers and streaming
 
 For normalized PCM samples call `await engine.TranscribeAsync(samples, 16000)`.
-For live mono 16 kHz chunks, use one stream per recording.
+For live mono 16 kHz chunks, create an engine with an explicit language and use one stream per recording.
 
 ```csharp
-await using var stream = await engine.StartStreamingAsync();
+await using var live = await TinyAsrEngine.CreateAsync(new() { Language = "fa" });
+await using var stream = await live.StartStreamingAsync();
 foreach (var chunk in chunks)
 {
     foreach (var update in await stream.ProcessAudioAsync(chunk))

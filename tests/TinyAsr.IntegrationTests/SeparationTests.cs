@@ -47,12 +47,12 @@ internal static class SeparationTests
             Verify(meeting, 128000);
             Check(meeting.Tracks.All(t => t.Transcript?.Segments.Count > 0), "Missing meeting words");
             var interview = await separator.SeparateFileAsync(Interview, Path.Combine(temp.FullName, "interview"),
-                new(TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(18), "auto"));
+                new(TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(18)));
             Verify(interview, 128000);
             Check(interview.Tracks.Any(t => t.Decision?.Language == "fa" && t.Transcript?.Segments.Count > 0),
                 "Missing Persian interview words");
             var longRun = await separator.SeparateFileAsync(Meeting, Path.Combine(temp.FullName, "long"),
-                new(TimeSpan.FromSeconds(510), TimeSpan.FromSeconds(570.63)));
+                new(TimeSpan.FromSeconds(510), TimeSpan.FromSeconds(570.63), Language: null));
             Verify(longRun, 970080);
             Console.WriteLine($"PASS meeting and interview intervals, long run {longRun.Frames} frames");
             var report = new { uneven, balanced, persian, meeting = Summary(meeting),
@@ -106,7 +106,7 @@ internal static class SeparationTests
             BinaryPrimitives.WriteInt16LittleEndian(signal.AsSpan(i * 2), (short)Math.Round((a[i] + b[i]) * 32768));
         var mix = Path.Combine(directory, name + ".wav");
         writeWav(mix, signal, 16000, 1, 1);
-        var pair = await separator.SeparateFileAsync(mix, Path.Combine(directory, name));
+        var pair = await separator.SeparateFileAsync(mix, Path.Combine(directory, name), new(Language: null));
         Verify(pair, a.Length);
         var quality = SeparationScore.Measure(a, b, Read(mix), Read(pair.Tracks[0].Path), Read(pair.Tracks[1].Path));
         Console.WriteLine($"{name} {JsonSerializer.Serialize(quality)}");

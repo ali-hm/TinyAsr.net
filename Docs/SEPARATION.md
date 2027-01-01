@@ -20,14 +20,15 @@ dotnet build TinyAsr.NET.sln -c Release
 If the download is interrupted, supply the downloaded file with
 `-SeparationFile path/to/convtasnet_16k.onnx`. The installer and the SDK
 both verify the digest. The separation model can run independently of the
-diarization assets. No download occurs on engine creation or inference.
+diarization assets. Use `--download-missing` for on-demand installation in a source build.
 
 ## CLI
 
-Use a new directory for the output. The start and end are seconds from the
+By default the CLI creates `<input-stem>-tracks` in the working directory.
+Use `--output` to choose another new directory. The start and end are seconds from the
 beginning of the recording. Omit them to process the entire WAV. Provide
-`--language en` for English transcription, `--language auto` to select
-a language per track, or omit the option for audio alone. The examples use
+`--language en` for English transcription. The default selects a language
+per track. Use `--no-transcript` for audio alone. The examples use
 real input with two simultaneous voices in the meeting and a possible overlap
 in the interview.
 
@@ -54,6 +55,9 @@ var result = await separator.SeparateFileAsync(
 foreach (var track in result.Tracks)
     Console.WriteLine($"{track.Path} {track.Transcript?.Text}");
 ```
+
+For a whole recording use `await separator.SeparateFileAsync("meeting.wav")`.
+For audio alone pass `options: new SeparationOptions(Language: null)`.
 
 ## Limitations
 

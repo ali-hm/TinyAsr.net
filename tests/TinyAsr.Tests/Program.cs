@@ -20,11 +20,13 @@ Reject<ArgumentOutOfRangeException>(() => (options with { Threads = 0 }).Validat
 Reject<ArgumentOutOfRangeException>(() => (options with { MaximumConcurrentRequests = 0 }).Validate());
 Reject<ArgumentException>(() => (options with { ModelPath = " " }).Validate());
 var defaults = new TinyAsrOptions().Validate();
-Check(defaults.ModelRoots!.Single() == Path.GetFullPath("models") && !defaults.DownloadMissingModels,
+Check(defaults.ModelRoots!.Single() == Path.GetFullPath("models") && !defaults.DownloadMissingModels && defaults.Language == "auto",
     "Default model root and offline behavior");
 var cache = new TinyAsrOptions { DownloadMissingModels = true }.Validate();
 Check(cache.ModelRoots!.Single() == Path.GetFullPath("models") && cache.DownloadMissingModels,
     "Download into the default model root");
+Check(options.Validate().Language == "fa", "Explicit model language");
+Reject<ArgumentException>(() => (options with { Language = "auto" }).Validate());
 Reject<ArgumentException>(() => (options with { DownloadMissingModels = true }).Validate());
 Reject<ArgumentException>(() => (options with { ModelRoot = "models" }).Validate());
 Reject<ArgumentException>(() => new TinyAsrOptions { ModelRoots = [] }.Validate());

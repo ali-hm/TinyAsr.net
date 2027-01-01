@@ -29,7 +29,8 @@ foreach (var turn in turns)
     Console.WriteLine($"{turn.Start}–{turn.End} {turn.Decision.Language} {turn.Transcript?.Text}");
 ```
 
-For one decision over a file, call `TranscribeFileAsync(path)`. For samples,
+For one decision over a file, call `TranscribeFileAsync(path)`. The SDK's
+`TinyAsrEngine.CreateAsync()` also selects the language for recorded audio. For samples,
 use `DetectAsync(samples, sampleRate)`. Check the status when the language
 is uncertain, speech is absent or the pack is unavailable.
 

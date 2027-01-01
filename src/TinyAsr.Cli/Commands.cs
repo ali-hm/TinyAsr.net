@@ -26,7 +26,7 @@ internal static class Commands
         {
             if (args.Length == 0 || args[0] == "--help")
             {
-                Console.WriteLine("transcribe|benchmark --input WAV [--model PATH] [--language CODE] [--threads N] [--root DIR] [--json]");
+                Console.WriteLine("transcribe|benchmark WAV [--model PATH] [--language auto|CODE] [--threads N] [--root DIR] [--json]");
                 Console.WriteLine("models [--root DIR] [--json]");
                 if (allowInstall)
                 {
@@ -37,9 +37,9 @@ internal static class Commands
                         : "Downloads are disabled by default. The default model root is models.");
                     Console.WriteLine("models install [--root DIR] [--language CODE] [--json]");
                     Console.WriteLine("models install-lid [--root DIR] [--json]");
-                    Console.WriteLine("detect --input WAV [--root DIR] [--json]");
+                    Console.WriteLine("detect WAV [--root DIR] [--json]");
                     Console.WriteLine("Window options for detect and auto transcription: --window-seconds 1..60 or --adaptive [--max-window-seconds 40|60]");
-                    Console.WriteLine("transcribe --language auto --input WAV [--segmented] [--root DIR] [--json]");
+                    Console.WriteLine("Language defaults to auto. Use --segmented for mixed languages. WAV can also be supplied with --input.");
                 }
                 return args.Length == 0 ? 2 : 0;
             }
@@ -54,6 +54,7 @@ internal static class Commands
             for (int i = install || installDetector ? 2 : 1; i < args.Length; i++)
             {
                 string key = args[i];
+                if (allowInstall && command != "models" && TryInput(values, key)) continue;
                 if (key == "--json" || (allowInstall && command != "models" && key is "--offline" or "--download-missing") || (key == "--segmented" && allowInstall && command == "transcribe") ||
                     (key == "--adaptive" && allowInstall && command is "detect" or "transcribe"))
                 {
@@ -70,7 +71,9 @@ internal static class Commands
             }
 
             var (root, download) = ModelSettings(values, autoDownload);
-            var language = values.GetValueOrDefault("--language", "fa");
+            var defaultLanguage = allowInstall && command != "models" && !values.ContainsKey("--model") ? "auto" : "fa";
+            var language = values.GetValueOrDefault("--language", defaultLanguage);
+            if (language.Equals("auto", StringComparison.OrdinalIgnoreCase)) language = "auto";
             bool json = values.ContainsKey("--json");
             if (command == "models")
             {
@@ -109,14 +112,20 @@ internal static class Commands
             bool adaptive = values.ContainsKey("--adaptive");
             bool windowed = adaptive || values.ContainsKey("--window-seconds") || values.ContainsKey("--max-window-seconds");
             bool segmented = values.ContainsKey("--segmented") || windowed;
-            if (command == "detect" || language == "auto")
+            if (!int.TryParse(values.GetValueOrDefault("--threads", "4"), out var threads) || threads is < 1 or > 256)
+                throw new ArgumentException("Threads must be an integer from 1 to 256.");
+            if (language == "auto" && values.ContainsKey("--model"))
+                throw new ArgumentException("Choose a model directory for automatic language selection.");
+            if (command == "detect" || (language == "auto" && command == "transcribe"))
             {
-                if (!allowInstall || command == "benchmark" || values.ContainsKey("--model") || values.ContainsKey("--threads"))
-                    throw new ArgumentException("Automatic language mode uses the local catalog. Specify --root and --input.");
+                if (!allowInstall) throw new ArgumentException("Automatic language selection requires the CLI.");
                 var windows = new TinyAsrWindowOptions(
                     ReadSeconds(values, "--window-seconds") ?? 8, adaptive, ReadSeconds(values, "--max-window-seconds"));
                 windows.Validate();
-                await using var detector = await TinyAsrLanguageDetector.CreateAsync(root, download, cancellationToken: cancellation.Token);
+                await using var detector = await TinyAsrLanguageDetector.CreateForTranscriptionAsync(new()
+                {
+                    ModelRoot = root, DownloadMissingModels = download, Threads = threads
+                }, cancellation.Token);
                 if (command == "detect" && !windowed)
                 {
                     var decision = await detector.DetectFileAsync(input, cancellation.Token);
@@ -130,20 +139,19 @@ internal static class Commands
                         ? await detector.TranscribeFileAsync(input, windows, cancellation.Token)
                         : await detector.TranscribeFileAsync(input, cancellationToken: cancellation.Token);
                 if (json) Print(intervals);
+                else if (command == "transcribe" && !segmented && intervals[0].Transcript is { } result)
+                    Console.WriteLine(result.Text);
                 else
                     foreach (var interval in intervals)
                         Console.WriteLine($"{interval.Start}–{interval.End} {Describe(interval.Decision)} {interval.Transcript?.Text}");
                 return command == "detect" || intervals.Any(i => i.Transcript != null) ? 0 : 1;
             }
             if (segmented) throw new ArgumentException("Use --language auto with segmented or window options.");
-            if (!int.TryParse(values.GetValueOrDefault("--threads", "4"), out var threads) || threads is < 1 or > 256)
-                throw new ArgumentException("Threads must be an integer from 1 to 256.");
             var options = values.TryGetValue("--model", out var explicitModel)
                 ? new TinyAsrOptions { ModelPath = explicitModel, Language = language, Threads = threads }
                 : new TinyAsrOptions { ModelRoot = root, Language = language, Threads = threads, DownloadMissingModels = download };
             var clock = Stopwatch.StartNew();
             await using var engine = await TinyAsrEngine.CreateAsync(options, cancellation.Token);
-            var model = engine.Options.ModelPath;
             var initMs = clock.Elapsed.TotalMilliseconds;
             var first = await engine.TranscribeFileAsync(input, cancellation.Token);
             if (command == "transcribe")
@@ -160,6 +168,8 @@ internal static class Commands
                 if (result.Text != first.Text) throw new InvalidDataException("Repeated recognition produced different text.");
                 repeated[i] = result.ProcessingDuration.TotalMilliseconds;
             }
+            var model = language == "auto" ? ModelCatalog.ResolvePath(root, first.Language) : engine.Options.ModelPath;
+            language = first.Language;
             var firstMs = first.ProcessingDuration.TotalMilliseconds;
             var audioSeconds = first.AudioDuration.TotalSeconds;
             var rtf = repeated.Average() / 1000 / audioSeconds;
@@ -189,6 +199,14 @@ internal static class Commands
                 Console.Error.WriteLine("Check the recognizer and its Silero VAD. Use models install for explicit setup.");
             return 1;
         }
+    }
+
+    internal static bool TryInput(Dictionary<string, string> values, string value)
+    {
+        if (value.StartsWith("--", StringComparison.Ordinal)) return false;
+        if (string.IsNullOrWhiteSpace(value) || !values.TryAdd("--input", value))
+            throw new ArgumentException("Provide one input WAV.");
+        return true;
     }
 
     internal static (string Root, bool Download) ModelSettings(Dictionary<string, string> values, bool autoDownload)

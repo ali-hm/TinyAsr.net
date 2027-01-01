@@ -1,6 +1,6 @@
 # Offline language detection
 
-TinyLID is opt-in. The original TinyASR libraries already export the detector.
+TinyLID selects a language for recorded audio by default. The native TinyASR library exports the detector.
 The [model manifest](../models/manifest.json) pins its model and Silero VAD.
 In the checkout, both are in `models/lid`. Install the detector separately
 for a clean deployment. Detection needs the detector pair. Recognition also
@@ -46,6 +46,22 @@ transcription uses eight seconds. Combining a fixed duration other than eight
 with adaptive mode is a usage error.
 
 ## C# usage
+
+For a single-language file or PCM buffer use the engine directly.
+
+```csharp
+using TinyAsr.NET;
+
+await using var engine = await TinyAsrEngine.CreateAsync();
+var result = await engine.TranscribeFileAsync("speech.wav");
+Console.WriteLine($"{result.Language} {result.Text}");
+```
+
+For downloads, use `TinyAsrEngine.CreateAsync(new() { DownloadMissingModels = true })`.
+The engine caches recognizers by language. With no confident decision,
+`TinyAsrException.Error` reports `LanguageUncertain`, `NoSpeech`,
+`ModelNotFound` or `UnsupportedLanguage`. For per-interval evidence
+use the detector directly.
 
 ```csharp
 using TinyAsr.NET;

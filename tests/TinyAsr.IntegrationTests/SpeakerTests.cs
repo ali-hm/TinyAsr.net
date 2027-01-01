@@ -27,13 +27,14 @@ internal static class SpeakerTests
             await Reject<ArgumentOutOfRangeException>(diarizer.DiarizeFileAsync(Persian, 0));
             var first = await diarizer.DiarizeFileAsync(Persian, 1, "fa");
             Check(first.Any(t => t.Transcript?.Text.Contains("آرمان") == true), "Persian recognition");
-            var second = await diarizer.DiarizeFileAsync(Persian, 1);
+            var second = await diarizer.DiarizeFileAsync(Persian, 1, language: null);
+            Check(second.All(t => t.Transcript == null && t.Decision == null), "Labels only");
             Check(first.Select(t => (t.Start, t.End, t.Speaker)).SequenceEqual(second.Select(t => (t.Start, t.End, t.Speaker))),
                 "Inconsistent labels");
             Check(SpeakerModel.Live == 2, "Unexpected model count");
             Console.WriteLine("PASS verified assets, invalid audio, silence, Persian recognition and reuse");
 
-            var meeting = await diarizer.DiarizeFileAsync(Meeting, 4);
+            var meeting = await diarizer.DiarizeFileAsync(Meeting, 4, language: null);
             Verify(meeting, TimeSpan.FromSeconds(1272.64));
             var full = SpeakerScore.Measure(meeting, 0, 1272.64);
             var annotated = SpeakerScore.Measure(meeting, 50.42, 1109.45);
@@ -41,7 +42,7 @@ internal static class SpeakerTests
             Console.WriteLine($"AMI {meeting.Count} intervals. {JsonSerializer.Serialize(full)}");
             Console.WriteLine($"Annotated span {JsonSerializer.Serialize(annotated)}");
 
-            var interview = await diarizer.DiarizeFileAsync(Interview, 2, "auto");
+            var interview = await diarizer.DiarizeFileAsync(Interview, 2);
             Verify(interview, TimeSpan.FromSeconds(291.92775));
             var languages = interview.GroupBy(t => t.Decision?.Language ?? t.Decision!.Status.ToString())
                 .ToDictionary(g => g.Key, g => g.Count());

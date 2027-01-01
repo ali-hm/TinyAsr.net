@@ -6,7 +6,7 @@ var root = Path.GetFullPath(args[5]);
 if (root == Path.GetFullPath("models"))
 {
     await using var defaults = await TinyAsrEngine.CreateAsync();
-    if (defaults.Options.ModelPath != ModelCatalog.ResolvePath(root, "fa"))
+    if (defaults.Options.ModelRoots?.Single() != root || (await defaults.TranscribeFileAsync(args[1])).Language != "en")
         throw new InvalidDataException("Incorrect default model root.");
     await using var defaultDetector = await TinyAsrLanguageDetector.CreateAsync();
     await using var defaultDiarizer = await SpeakerDiarizer.CreateAsync();

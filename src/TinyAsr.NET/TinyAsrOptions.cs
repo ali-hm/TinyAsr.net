@@ -14,7 +14,13 @@ public sealed record TinyAsrOptions
     public IReadOnlyList<string>? ModelRoots { get; init; }
     /// <summary>Allow explicit online acquisition of missing models into the first search directory.</summary>
     public bool DownloadMissingModels { get; init; }
-    public string Language { get; init; } = "fa";
+    private readonly string? language;
+    /// <summary>Use auto for recorded audio, or set a specific language. A standalone model path defaults to fa.</summary>
+    public string Language
+    {
+        get => language ?? (ModelPath == "" ? "auto" : "fa");
+        init => language = value ?? throw new ArgumentNullException(nameof(Language));
+    }
     public string? VadModelPath { get; init; }
     public string? NativeLibraryPath { get; init; }
     public int Threads { get; init; } = 1;
@@ -42,6 +48,8 @@ public sealed record TinyAsrOptions
             roots = ModelCatalog.ValidateRoots(roots);
         }
         ArgumentException.ThrowIfNullOrWhiteSpace(Language);
+        if (roots == null && Language.Equals("auto", StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Automatic language selection requires model directories, not an explicit model file.");
         if (Language.Contains(',') || Language.Contains('\0'))
             throw new ArgumentException("Select exactly one language code.", nameof(Language));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(Threads);
@@ -56,6 +64,7 @@ public sealed record TinyAsrOptions
         var vad = roots == null ? VadModelPath ?? Path.Combine(Path.GetDirectoryName(model)!, "silero_vad.onnx") : null;
         return this with
         {
+            Language = Language.Equals("auto", StringComparison.OrdinalIgnoreCase) ? "auto" : Language,
             ModelPath = model,
             ModelRoot = null,
             ModelRoots = roots,

@@ -1,0 +1,33 @@
+{
+  "version": "0.3.0",
+  "nativeRevision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+  "nativeAssets": {
+    "runtimes/win-x64/native/tinyasr.dll": "2220C809B65BC77C6A46D25714061D85A2AB72A528B4C20593723C5FD91F0B50",
+    "runtimes/linux-x64/native/libtinyasr.so": "E274EBE877C01A2AC1A50473B329183B393CE915125E075C11056147F4DC1CDB"
+  },
+  "modelRevision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+  "signing": {
+    "createdUtc": "2027-01-01",
+    "reviewByUtc": "2037-01-01",
+    "publicKeySha256": "84087FD76842EDCA7ABA34D19074CF6420DBA52D6E66C60C773A58BDBC709D67"
+  },
+  "managed": {
+    "TinyAsr.NET": {
+      "sha256": "EBB5893030E7DC9E7FC138B5BF5D92EBC470B5B6745E0D0EAC18C44CCC547E33",
+      "fileVersion": "0.3.0.0",
+      "assemblyVersion": "0.3.0.0",
+      "publicKeyToken": "1DBAA38993725BBD"
+    },
+    "TinyAsr.Speakers": {
+      "sha256": "FFCAC5104C95065D7140333E4D2C08D2DE9E413E63E84E846BCBBA52F9723252",
+      "fileVersion": "0.3.0.0",
+      "assemblyVersion": "0.3.0.0",
+      "publicKeyToken": "1DBAA38993725BBD"
+    }
+  },
+  "packages": {
+    "AliHm.TinyAsr": "58E6DD4696671054A91B5CE15745AC6358CE5ABDCCD311CC11463486C4EAD698",
+    "AliHm.TinyAsr.Speakers": "2F4E8B28E405BADCC8B3D23A0302CE8D5C588294B082C1984C6966C54A78F43F",
+    "AliHm.TinyAsr.Lid": "E55E353761BF5C731DE8561BEE593A694B9C54CAF244288FE4A6977955010881"
+  }
+}

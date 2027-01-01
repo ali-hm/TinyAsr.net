@@ -1,7 +1,7 @@
 namespace TinyAsr.NET.Speakers;
 
 public sealed record SeparationOptions(TimeSpan Start = default, TimeSpan? End = null,
-    string? Language = null, int Speakers = 2);
+    string? Language = "auto", int Speakers = 2);
 
 public sealed record SeparatedTrack(string Path, LanguageDecision? Decision, TinyAsrResult? Transcript);
 
@@ -63,11 +63,12 @@ public sealed class SpeakerSeparator : IAsyncDisposable
         }, cancellationToken);
     }
 
-    /// <summary>Publish two synchronized WAV files together in a new directory.</summary>
-    public Task<SeparationResult> SeparateFileAsync(string path, string outputDirectory,
+    /// <summary>Publish two WAVs in a new directory. By default use the input stem plus -tracks in the working directory.</summary>
+    public Task<SeparationResult> SeparateFileAsync(string path, string? outputDirectory = null,
         SeparationOptions? options = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        outputDirectory ??= Path.GetFileNameWithoutExtension(path) + "-tracks";
         ArgumentException.ThrowIfNullOrWhiteSpace(outputDirectory);
         options ??= new();
         if (options.Speakers != 2) throw new ArgumentOutOfRangeException(nameof(options), "Only two sources are supported.");
@@ -209,7 +210,7 @@ public sealed class SpeakerSeparator : IAsyncDisposable
     {
         LanguageDecision? decision = null;
         TinyAsrResult? transcript;
-        if (language == "auto")
+        if (language.Equals("auto", StringComparison.OrdinalIgnoreCase))
         {
             detector ??= await TinyAsrLanguageDetector.CreateAsync(roots, cancellationToken: token, downloadMissingModels: downloadMissingModels).ConfigureAwait(false);
             var interval = (await detector.TranscribeFileAsync(path, cancellationToken: token).ConfigureAwait(false)).Single();

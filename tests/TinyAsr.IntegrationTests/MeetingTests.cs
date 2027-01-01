@@ -11,6 +11,10 @@ internal static class MeetingTests
 
     internal static async Task RunAsync()
     {
+        var automatic = await SpeakerDiarizer.TranscribeMeetingFileAsync("tests/fixtures/speech/en/jfk.wav");
+        Check(automatic.Any(t => t.Language == "en" && !string.IsNullOrEmpty(t.Text)) &&
+            automatic.All(t => t.Speaker == t.Name && !t.LanguageSupplied), "Automatic meeting");
+        Check(SpeakerModel.Live == 0, "One-call speaker cleanup");
         await using var diarizer = await SpeakerDiarizer.CreateAsync("models");
         var first = await diarizer.TranscribeMeetingAsync(Persian, new(1, Language: "fa"));
         Check(first.All(t => t.Name == t.Speaker && t.LanguageSupplied) &&

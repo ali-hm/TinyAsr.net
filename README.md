@@ -1,7 +1,7 @@
 # TinyAsr.NET
 
 Offline speech recognition for .NET 10 using the official TinyASR CPU library.
-Persian is the default. The project includes five model packs, a standalone
+The SDK and CLI detect spoken languages automatically. The project includes a standalone
 CLI, a console example and a streaming sample. Verified targets are Windows x64
 and Linux x64. See the [deployment matrix](specs/007-cross-platform-packaging/verification.md).
 
@@ -12,27 +12,28 @@ Linux x64 requires glibc 2.34 or later and libgcc_s.so.1.
 
 ## Download the CLI
 
-[Windows x64 ZIP](https://github.com/ali-hm/TinyAsr.net/releases/download/v0.2.0/TinyAsr.Cli-0.2.0-win-x64.zip) ·
-[Linux x64 tar.gz](https://github.com/ali-hm/TinyAsr.net/releases/download/v0.2.0/TinyAsr.Cli-0.2.0-linux-x64.tar.gz) ·
-[Release notes and checksums](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.2.0)
+[Windows x64 ZIP](https://github.com/ali-hm/TinyAsr.net/releases/download/v0.3.0/TinyAsr.Cli-0.3.0-win-x64.zip) ·
+[Linux x64 tar.gz](https://github.com/ali-hm/TinyAsr.net/releases/download/v0.3.0/TinyAsr.Cli-0.3.0-linux-x64.tar.gz) ·
+[Release notes and checksums](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.3.0)
 
 Extract the archive and keep its files together. The release includes the
 .NET runtime, native libraries and speaker tools. It downloads missing models
 on demand and verifies them before use. Audio stays local. Use `--offline`
 to require cached files and `--root DIR` for a custom cache.
 
-The published 0.2.0 CLI uses a per-user cache. The 0.3.0 source and
-release builds default to `./models` in the current working directory.
-To use the same local folder with 0.2.0, pass `--root ./models`.
+The default model directory is `./models` in the current working directory.
+For a meeting, use `auto` to get speaker labels, timestamps, languages and
+text. Add `--json` for word times and detection evidence.
 
 ```powershell
-./TinyAsr.Cli.exe transcribe --input speech.wav --language fa
-./TinyAsr.Cli.exe transcribe --input speech.wav --language fa --offline
+./TinyAsr.Cli.exe auto meeting.wav
+./TinyAsr.Cli.exe transcribe speech.wav
+./TinyAsr.Cli.exe transcribe speech.wav --offline
 ./TinyAsr.Cli.exe models --json
 ```
 
 On Linux use `./TinyAsr.Cli` in place of `./TinyAsr.Cli.exe`. The
-[quickstart](specs/015-cli-release/quickstart.md) covers prerequisites and extraction.
+[quickstart](specs/017-automatic-transcription/quickstart.md) covers prerequisites and extraction.
 
 ```bash
 ./TinyAsr.Cli detect --input conversation.wav --window-seconds 30 --json
@@ -45,7 +46,7 @@ On Linux use `./TinyAsr.Cli` in place of `./TinyAsr.Cli.exe`. The
 ## NuGet
 
 ```powershell
-dotnet add package AliHm.TinyAsr
+dotnet add package AliHm.TinyAsr --version 0.3.0
 ```
 
 - [AliHm.TinyAsr](https://www.nuget.org/packages/AliHm.TinyAsr) provides recognition, streaming, TinyLID, model management and native CPU libraries.
@@ -76,12 +77,12 @@ Expected text
 Use `--json` for one UTF-8 JSON document on stdout. Errors go to stderr.
 Exit status 0 indicates success, 1 an operational failure and 2 invalid usage.
 The CLI accepts `--threads` from 1 to 256 and defaults to four. Without an
-explicit model, it resolves the requested language from `--root` or `models`.
+explicit language, it uses TinyLID to select a pack from `--root` or `models`.
 
 ```powershell
 dotnet run --project src/TinyAsr.Cli -c Release --no-build -- models
 dotnet run --project src/TinyAsr.Cli -c Release --no-build -- models install --root obj/cli-setup --language fa --json
-dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --root obj/cli-setup --input tests/native/fixtures/persian-digits.wav --json
+dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --root obj/cli-setup --language fa --input tests/native/fixtures/persian-digits.wav --json
 dotnet run --project src/TinyAsr.Cli -c Release --no-build -- benchmark --model models/fa/model.tzf --input tests/native/fixtures/persian-digits.wav
 dotnet run --project src/TinyAsr.Cli -c Release --no-build -- transcribe --language en --input tests/fixtures/speech/en/ami-es2002a.wav
 ```
@@ -104,24 +105,18 @@ using TinyAsr.NET;
 
 await using var engine = await TinyAsrEngine.CreateAsync(new TinyAsrOptions
 {
-    DownloadMissingModels = true,
-    Language = "fa",
-    Threads = 4,
-    MaximumConcurrentRequests = 2
+    DownloadMissingModels = true
 });
 var result = await engine.TranscribeFileAsync("speech.wav");
-Console.WriteLine(result.Text);
+Console.WriteLine($"{result.Language} {result.Text}");
 ```
 
-With the 0.3.0 build, the first call fills `./models` with the Persian model
-and VAD. For 0.2.0, also set `ModelRoot = "models"`.
-Omit
-`DownloadMissingModels` for offline use. For an explicit file, set
-`ModelPath = "models/fa/model.tzf"` instead of enabling downloads.
-The engine loads one model and reuses it across requests. Keep one engine per
-language or use the detector to route mixed-language recordings. For normalized
-PCM, call `await engine.TranscribeAsync(samples, 16000)`. For live audio, feed
-mono 16 kHz chunks to a stream created with `await engine.StartStreamingAsync()`.
+The engine selects a language for each recording and reuses loaded models.
+Omit `DownloadMissingModels` for offline use. Set `Language = "fa"` for
+a known language or use `ModelPath = "models/fa/model.tzf"` for a specific
+file. Call `await engine.TranscribeAsync(samples, 16000)` for mono PCM.
+For live streaming, select a language before starting the session.
+See the [language guide](Docs/LANGUAGE_DETECTION.md) for mixed-language files.
 
 ### External folders and downloads
 
@@ -151,7 +146,20 @@ foreach (var interval in intervals)
 
 ### Meeting transcripts and overlapping voices
 
-Add `AliHm.TinyAsr.Speakers` and use the same search roots. Speaker labels
+Add `AliHm.TinyAsr.Speakers` for a one-call meeting transcript.
+
+```csharp
+using TinyAsr.NET.Speakers;
+
+var turns = await SpeakerDiarizer.TranscribeMeetingFileAsync("meeting.wav", downloadMissingModels: true);
+foreach (var turn in turns)
+    Console.WriteLine($"{turn.Start}–{turn.End} {turn.Name} [{turn.Language}] {turn.Text}");
+```
+
+This estimates speaker count and handles overlap. See the [speaker workflow table](Docs/SPEAKERS.md)
+for the available paths and the [meeting guide](Docs/MEETINGS.md) for how
+recording-level language evidence helps uncertain turns. For repeated use,
+create a diarizer with the same search roots. Speaker labels
 refer to one recording. Assign names after checking the voices against the audio.
 
 ```csharp
@@ -171,8 +179,8 @@ foreach (var track in pair.Tracks)
     Console.WriteLine($"{track.Path} {track.Transcript?.Text}");
 ```
 
-For labels alone call `diarizer.DiarizeFileAsync("meeting.wav", speakerCount: 2)`.
-For audio-only separation omit the language. See the [package examples](packaging/Speakers.md)
+For labels alone call `diarizer.DiarizeFileAsync("meeting.wav", language: null)`.
+For audio-only separation pass `new SeparationOptions(Language: null)`. See the [package examples](packaging/Speakers.md)
 and [detector guide](packaging/Lid.md).
 
 ## Samples

@@ -108,3 +108,8 @@ The [0.2.0 CLI release](../../specs/015-cli-release/quickstart.md) uses a per-us
 cache. The [0.3.0 build](../../specs/016-external-model-distribution/spec.md) defaults
 to ./models in the working directory for the SDK and CLI. Use `--offline` to require existing assets.
 Build Windows x64 and Linux x64 archives with scripts/build-cli-release.ps1.
+
+The [automatic transcription workflow](../../specs/017-automatic-transcription/spec.md)
+uses TinyLID for recorded audio. Run `auto meeting.wav` for speaker labels,
+word times and text. The [speaker guide](../SPEAKERS.md) maps commands to
+SDK methods and model paths.

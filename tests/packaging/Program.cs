@@ -5,6 +5,7 @@ try
     var options = new TinyAsrOptions
     {
         ModelRoot = args[0],
+        Language = "fa",
         NativeLibraryPath = args.Length > 2 ? args[2] : null,
         Threads = 4
     };

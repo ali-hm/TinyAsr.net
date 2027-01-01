@@ -13,13 +13,14 @@ internal static class SpeakerCommands
         Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancel.Cancel(); };
         try
         {
-            bool meeting = args[0] == "meeting";
+            bool meeting = args[0] is "meeting" or "auto";
             bool separate = args[0] == "separate";
             var values = new Dictionary<string, string>(StringComparer.Ordinal);
             for (int i = 1; i < args.Length; i++)
             {
                 var key = args[i];
-                if (key is "--json" or "--offline" or "--download-missing")
+                if (Commands.TryInput(values, key)) continue;
+                if (key is "--json" or "--offline" or "--download-missing" || (!meeting && key == "--no-transcript"))
                 {
                     if (!values.TryAdd(key, "")) throw new ArgumentException($"Duplicate {key}.");
                     continue;
@@ -41,11 +42,13 @@ internal static class SpeakerCommands
                     throw new ArgumentException("Provide a speaker count from 1 to 16.");
                 count = n;
             }
-            var language = values.GetValueOrDefault("--language");
+            bool noTranscript = values.ContainsKey("--no-transcript");
+            if (noTranscript && values.ContainsKey("--language"))
+                throw new ArgumentException("Choose either --no-transcript or --language.");
+            var language = noTranscript ? null : values.GetValueOrDefault("--language", "auto");
             if (separate)
             {
-                if (!values.TryGetValue("--output", out var output))
-                    throw new ArgumentException("Provide --output NEW_DIRECTORY.");
+                var output = values.GetValueOrDefault("--output");
                 if (count is not (null or 2)) throw new ArgumentException("Separation supports exactly two sources.");
                 var options = new SeparationOptions(ReadTime(values, "--start") ?? TimeSpan.Zero,
                     ReadTime(values, "--end"), language);
@@ -58,7 +61,7 @@ internal static class SpeakerCommands
                     Console.WriteLine($"{result.Start}–{result.End} {result.Frames} frames, {result.AmbiguousJoins} ambiguous joins");
                     if (result.Silent) Console.WriteLine("Silent input.");
                     foreach (var track in result.Tracks)
-                        Console.WriteLine($"{track.Path} {track.Decision?.Status} {track.Transcript?.Text}");
+                        Console.WriteLine($"{track.Path} {track.Decision?.Language ?? track.Transcript?.Language} {track.Decision?.Status} {track.Transcript?.Text}");
                 }
                 return 0;
             }
@@ -69,12 +72,17 @@ internal static class SpeakerCommands
                 var names = values.GetValueOrDefault("--names")?.Split(',', StringSplitOptions.TrimEntries)
                     .Select((name, i) => (Key: $"S{i + 1}", Name: name))
                     .ToDictionary(x => x.Key, x => x.Name);
-                var transcript = await diarizer.TranscribeMeetingAsync(path, new(count, names, language), cancel.Token);
+                var options = new MeetingOptions(count, names, language)
+                {
+                    UseRecordingLanguage = args[0] == "auto"
+                };
+                var transcript = await diarizer.TranscribeMeetingAsync(path, options, cancel.Token);
                 if (values.ContainsKey("--json")) PrintJson(transcript);
                 else
                     foreach (var turn in transcript)
                     {
                         var code = turn.Language ?? turn.Detection.ToString();
+                        if (turn.UsedRecordingLanguage) code += " (recording)";
                         var source = turn.Audio == MeetingAudio.Original ? "" : $" {turn.Audio}";
                         var content = string.IsNullOrEmpty(turn.Text) ? "[no text]" : turn.Text;
                         Console.WriteLine($"{turn.Start:hh\\:mm\\:ss\\.fff}–{turn.End:hh\\:mm\\:ss\\.fff} {turn.Name} [{code}{source}] {content}");

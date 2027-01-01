@@ -6,7 +6,13 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Changed
 
-- Prepared 0.3.0 with three model-free packages. Retired model packages and
+- Automatic language selection now covers recorded files and PCM buffers.
+  The CLI accepts a positional WAV path. Speaker diarization and separation
+  transcribe by default. Use `--no-transcript` for labels or audio alone.
+- Added `auto meeting.wav` and `SpeakerDiarizer.TranscribeMeetingFileAsync`
+  for timed speaker transcripts. Recording-level language choices are marked.
+
+- Released 0.3.0 with three model-free packages. Retired model packages and
   aliases from the build. The SDK and CLI default to `./models` in the working
   directory. Explicit folders override it.
 - Documented the Microsoft Visual C++ v14 x64 runtime requirement and installer.

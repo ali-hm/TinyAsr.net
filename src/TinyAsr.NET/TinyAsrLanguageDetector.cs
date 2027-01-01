@@ -44,18 +44,24 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
     private readonly ConcurrentDictionary<string, string> verifiedPaths = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, TinyAsrEngine> engines = new(StringComparer.OrdinalIgnoreCase);
     private readonly SemaphoreSlim creation = new(1, 1);
-    private readonly SemaphoreSlim capacity = new(2, 2);
+    private readonly SemaphoreSlim capacity;
+    private readonly int threads;
+    private readonly int maxRequests;
     private readonly CancellationTokenSource shutdown = new();
     private readonly Lock gate = new();
     private readonly TaskCompletionSource drained = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private int admitted;
     private Task? disposal;
 
-    private TinyAsrLanguageDetector(string[] roots, float threshold, DetectorHandle handle, bool downloadMissingModels)
+    private TinyAsrLanguageDetector(string[] roots, float threshold, DetectorHandle handle, bool downloadMissingModels,
+        int threads, int maxRequests)
     {
         this.roots = roots;
         this.downloadMissingModels = downloadMissingModels;
         this.threshold = threshold;
+        this.threads = threads;
+        this.maxRequests = maxRequests;
+        capacity = new(maxRequests, maxRequests);
         this.handle = handle;
     }
 
@@ -81,6 +87,27 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
         if (!float.IsFinite(threshold) || threshold is < 0 or > 1)
             throw new ArgumentOutOfRangeException(nameof(threshold));
         var roots = ModelCatalog.ValidateRoots(modelRoots);
+        return OpenAsync(roots, threshold, downloadMissingModels, 4, 2, cancellationToken);
+    }
+
+    /// <summary>Configure automatic transcription, including the thread count used by cached recognizers.</summary>
+    public static Task<TinyAsrLanguageDetector> CreateForTranscriptionAsync(TinyAsrOptions options,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        var settings = options.Validate();
+        if (settings.Language != "auto") throw new ArgumentException("Expected automatic language selection.");
+        NativeLibraryResolver.EnsureLoaded(settings.NativeLibraryPath);
+        return OpenAsync(settings, cancellationToken);
+    }
+
+    internal static Task<TinyAsrLanguageDetector> OpenAsync(TinyAsrOptions options, CancellationToken token) =>
+        OpenAsync(options.ModelRoots!.ToArray(), 0.60f, options.DownloadMissingModels,
+            options.Threads, options.MaximumConcurrentRequests, token);
+
+    private static Task<TinyAsrLanguageDetector> OpenAsync(string[] roots, float threshold, bool downloadMissingModels,
+        int threads, int maxRequests, CancellationToken cancellationToken)
+    {
         return Task.Run(async () =>
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -97,7 +124,7 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
                 detector.Dispose();
                 cancellationToken.ThrowIfCancellationRequested();
             }
-            return new TinyAsrLanguageDetector(roots, threshold, detector, downloadMissingModels);
+            return new TinyAsrLanguageDetector(roots, threshold, detector, downloadMissingModels, threads, maxRequests);
         }, cancellationToken);
     }
 
@@ -133,6 +160,25 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
 
     public Task<LanguageDecision> DetectFileAsync(string path, CancellationToken cancellationToken = default) =>
         RunAsync(token => Task.FromResult(Identify(FileWindows(path, token), token)), cancellationToken);
+
+    internal Task<TinyAsrResult> TranscribeAsync(ReadOnlyMemory<float> samples, int sampleRate, CancellationToken token) =>
+        RunAsync(async ct =>
+        {
+            var decision = Identify(Windows([samples], sampleRate, ct), ct);
+            decision = await EnsureRecognizerAsync(decision, ct).ConfigureAwait(false);
+            var engine = await ResolveEngineAsync(decision, ct).ConfigureAwait(false);
+            if (engine == null) throw RecognitionError(decision);
+            return await engine.TranscribeAsync(samples, sampleRate, ct).ConfigureAwait(false);
+        }, token);
+
+    internal static TinyAsrException RecognitionError(LanguageDecision decision) => decision.Status switch
+    {
+        LanguageStatus.NoSpeech => new(TinyAsrError.NoSpeech, "No speech was detected."),
+        LanguageStatus.Uncertain => new(TinyAsrError.LanguageUncertain, "Language uncertain. Specify a known language."),
+        LanguageStatus.Unavailable when !ModelCatalog.Supports(decision.Language!) =>
+            new(TinyAsrError.UnsupportedLanguage, $"No supported model for '{decision.Language}'."),
+        _ => new(TinyAsrError.ModelNotFound, $"No verified model and VAD for '{decision.Language}'.")
+    };
 
     /// <summary>Use one decision for the file or the default eight-second segmented mode.</summary>
     public Task<IReadOnlyList<LanguageInterval>> TranscribeFileAsync(string path, bool segmented = false,
@@ -250,7 +296,7 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
             if (engines.TryGetValue(language, out var existing)) return existing;
             var engine = await TinyAsrEngine.CreateAsync(new()
             {
-                Language = language, ModelPath = decision.ModelPath!, MaximumConcurrentRequests = 2, Threads = 4
+                Language = language, ModelPath = decision.ModelPath!, MaximumConcurrentRequests = maxRequests, Threads = threads
             }, token).ConfigureAwait(false);
             engines.Add(language, engine);
             return engine;

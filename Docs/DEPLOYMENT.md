@@ -18,9 +18,9 @@ An invalid cache entry stops startup. Remove that entry before retrying.
 
 ## Installation and publishing
 
-The 0.3.0 build produces three packages. Use the local feed for this build.
-For the published 0.2.0 libraries, omit the `--source` option and use
-`--version 0.2.0`.
+The 0.3.0 release provides three packages. To install from NuGet.org use
+`dotnet add package AliHm.TinyAsr --version 0.3.0`. For a local build use
+the feed below.
 
 ```powershell
 pwsh -NoProfile -File scripts/package.ps1
@@ -121,10 +121,9 @@ See the [verification matrix](../specs/007-cross-platform-packaging/verification
 
 ## CLI release
 
-Use the [GitHub release](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.2.0)
-for self-contained Windows and Linux x64 archives. See the [quickstart](../specs/015-cli-release/quickstart.md).
-The published 0.2.0 CLI uses local application data under `TinyAsr.NET/models`.
-The 0.3.0 build uses `./models` in the working directory. Run `models --json`
+Use the [GitHub release](https://github.com/ali-hm/TinyAsr.net/releases/tag/v0.3.0)
+for self-contained Windows and Linux x64 archives. See the [quickstart](../specs/017-automatic-transcription/quickstart.md).
+The 0.3.0 CLI uses `./models` in the working directory. Run `models --json`
 for the actual directory.
 Use `--root DIR` to override it and `--offline` to disable downloads.
 The CLI fetches only the assets required by the command. The first run
