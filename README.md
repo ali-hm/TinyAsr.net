@@ -73,6 +73,7 @@ dotnet run --project samples/ConsoleDemo -c Release --no-build -- models/fa/mode
 dotnet run --project samples/StreamingDemo -c Release --no-build -- models/fa/model.tzf tests/fixtures/speech/fa/neyshekar_054756.wav
 ```
 
+- [Meeting transcript with named speakers, languages and times](Docs/MEETINGS.md)
 - [Two-source audio separation and optional transcription](Docs/SEPARATION.md)
 - [Speaker diarization and speaker-specific transcripts](Docs/SPEAKERS.md)
 - [Automatic language detection and mixed-language recordings](Docs/LANGUAGE_DETECTION.md)

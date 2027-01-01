@@ -13,6 +13,7 @@ internal static class SpeakerCommands
         Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancel.Cancel(); };
         try
         {
+            bool meeting = args[0] == "meeting";
             bool separate = args[0] == "separate";
             var values = new Dictionary<string, string>(StringComparer.Ordinal);
             for (int i = 1; i < args.Length; i++)
@@ -24,6 +25,7 @@ internal static class SpeakerCommands
                     continue;
                 }
                 bool supported = key is "--root" or "--input" or "--speakers" or "--language" ||
+                    (meeting && key == "--names") ||
                     (separate && key is "--output" or "--start" or "--end");
                 if (!supported ||
                     i + 1 == args.Length || args[i + 1].StartsWith("--") || !values.TryAdd(key, args[++i]))
@@ -60,6 +62,23 @@ internal static class SpeakerCommands
             }
             await using var diarizer = await SpeakerDiarizer.CreateAsync(values.GetValueOrDefault("--root", "models"),
                 cancellationToken: cancel.Token);
+            if (meeting)
+            {
+                var names = values.GetValueOrDefault("--names")?.Split(',', StringSplitOptions.TrimEntries)
+                    .Select((name, i) => (Key: $"S{i + 1}", Name: name))
+                    .ToDictionary(x => x.Key, x => x.Name);
+                var transcript = await diarizer.TranscribeMeetingAsync(path, new(count, names, language), cancel.Token);
+                if (values.ContainsKey("--json")) PrintJson(transcript);
+                else
+                    foreach (var turn in transcript)
+                    {
+                        var code = turn.Language ?? turn.Detection.ToString();
+                        var source = turn.Audio == MeetingAudio.Original ? "" : $" {turn.Audio}";
+                        var content = string.IsNullOrEmpty(turn.Text) ? "[no text]" : turn.Text;
+                        Console.WriteLine($"{turn.Start:hh\\:mm\\:ss\\.fff}–{turn.End:hh\\:mm\\:ss\\.fff} {turn.Name} [{code}{source}] {content}");
+                    }
+                return 0;
+            }
             var turns = await diarizer.DiarizeFileAsync(path, count, language, cancel.Token);
             if (values.ContainsKey("--json")) PrintJson(turns);
             else

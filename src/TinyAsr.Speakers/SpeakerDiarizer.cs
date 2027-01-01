@@ -6,6 +6,8 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
     private readonly SpeakerModel segmentation;
     private readonly SpeakerModel embedding;
     private readonly string root;
+    private readonly int threads;
+    private SpeakerModel? separator;
     private readonly SpeakerSession requests = new();
     private readonly Dictionary<string, TinyAsrEngine> engines = new(StringComparer.OrdinalIgnoreCase);
     private TinyAsrLanguageDetector? detector;
@@ -13,6 +15,7 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
     private SpeakerDiarizer(string root, int threads)
     {
         this.root = root;
+        this.threads = threads;
         segmentation = new SpeakerModel(root, "segmentation", threads, "x", "y", [-1, 1, -1], [-1, -1, 7]);
         try
         {
@@ -39,30 +42,68 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
     public async Task<IReadOnlyList<SpeakerTurn>> DiarizeFileAsync(string path, int? speakerCount = null,
         string? language = null, CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        if (speakerCount is < 1 or > 16) throw new ArgumentOutOfRangeException(nameof(speakerCount));
+        Validate(path, speakerCount);
         if (language != null) ArgumentException.ThrowIfNullOrWhiteSpace(language);
         return await requests.RunAsync(async token =>
         {
-            try
-            {
-                var analysis = new SpeakerSegmentation(segmentation, embedding).Analyze(path, token);
-                var turns = SpeakerTimeline.Build(analysis, speakerCount, token);
-                return language == null ? turns : await RecognizeAsync(path, turns, language, token).ConfigureAwait(false);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                throw new TinyAsrException(TinyAsrError.InvalidAudio, ex.Message, ex);
-            }
+            var (turns, _) = Analyze(path, speakerCount, token);
+            if (language == null) return turns;
+            var result = await RecognizeAsync(path, turns, language, null, null, token).ConfigureAwait(false);
+            return result.Turns;
         }, cancellationToken).ConfigureAwait(false);
     }
 
-    private async Task<IReadOnlyList<SpeakerTurn>> RecognizeAsync(string path, IReadOnlyList<SpeakerTurn> turns,
-        string language, CancellationToken token)
+    /// <summary>Combine speaker turns, local overlap separation, language detection and timed text.</summary>
+    public Task<IReadOnlyList<MeetingTurn>> TranscribeMeetingAsync(string path, MeetingOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        options ??= new();
+        Validate(path, options.SpeakerCount);
+        if (options.Language != null) ArgumentException.ThrowIfNullOrWhiteSpace(options.Language);
+        var names = options.Names?.ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal);
+        if (names != null && names.Any(x => string.IsNullOrWhiteSpace(x.Value) || x.Value.Any(char.IsControl)))
+            throw new ArgumentException("Provide nonempty, single-line speaker names.", nameof(options));
+        return requests.RunAsync<IReadOnlyList<MeetingTurn>>(async token =>
+        {
+            separator ??= SpeakerSeparator.OpenModel(root, threads);
+            var (turns, profiles) = Analyze(path, options.SpeakerCount, token);
+            if (names != null && names.Keys.Any(key => !turns.Any(t => t.Speaker == key)))
+                throw new ArgumentException("A supplied speaker label does not occur in the recording.", nameof(options));
+            var overlap = new MeetingOverlap(separator, new SpeakerSegmentation(segmentation, embedding), profiles);
+            var result = await RecognizeAsync(path, turns, options.Language ?? "auto", overlap, names, token)
+                .ConfigureAwait(false);
+            return result.Meeting;
+        }, cancellationToken);
+    }
+
+    private static void Validate(string path, int? speakerCount)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        if (speakerCount is < 1 or > 16) throw new ArgumentOutOfRangeException(nameof(speakerCount));
+    }
+
+    private (IReadOnlyList<SpeakerTurn>, float[][]) Analyze(string path, int? count, CancellationToken token)
+    {
+        try
+        {
+            var analysis = new SpeakerSegmentation(segmentation, embedding).Analyze(path, token);
+            var turns = SpeakerTimeline.Build(analysis, count, token, out var profiles);
+            return (turns, profiles);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new TinyAsrException(TinyAsrError.InvalidAudio, ex.Message, ex);
+        }
+    }
+
+    private async Task<(IReadOnlyList<SpeakerTurn> Turns, IReadOnlyList<MeetingTurn> Meeting)> RecognizeAsync(
+        string path, IReadOnlyList<SpeakerTurn> turns, string language, MeetingOverlap? overlap,
+        IReadOnlyDictionary<string, string>? names, CancellationToken token)
     {
         const int rate = SpeakerAudio.Rate;
         const int limit = 30 * rate;
-        if (language == "auto") detector ??= await TinyAsrLanguageDetector.CreateAsync(root, cancellationToken: token)
+        int context = overlap == null ? 0 : MeetingOverlap.Context;
+        if (language == "auto" || overlap != null) detector ??= await TinyAsrLanguageDetector.CreateAsync(root, cancellationToken: token)
             .ConfigureAwait(false);
         var pieces = new List<SpeakerTurn>();
         foreach (var turn in turns)
@@ -71,16 +112,20 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
                 pieces.Add(turn with { Start = start, End = Min(turn.End, start + TimeSpan.FromSeconds(30)) });
         }
         var result = new List<SpeakerTurn>();
+        var meeting = new List<MeetingTurn>();
         var explicitPath = language == "auto" ? null : ModelCatalog.VerifiedPack(root, language);
         using var audio = new SpeakerAudio(path, token);
-        var buffer = new float[limit];
+        var buffer = new float[limit + 2 * context];
         long position = 0;
         int available = 0;
-        foreach (var turn in pieces.OrderBy(x => x.Start))
+        var ordered = pieces.OrderBy(x => x.Start).ThenBy(x => x.Speaker).ToArray();
+        var active = new List<SpeakerTurn>();
+        int next = 0;
+        foreach (var turn in ordered)
         {
             token.ThrowIfCancellationRequested();
-            long start = (long)Math.Round(turn.Start.TotalSeconds * rate);
-            int length = (int)Math.Round((turn.End - turn.Start).TotalSeconds * rate);
+            long start = Math.Max(0, MeetingOverlap.Frame(turn.Start) - context);
+            int length = (int)(MeetingOverlap.Frame(turn.End) - start);
             while (position < start)
             {
                 int skip = (int)Math.Min(start - position, limit);
@@ -97,11 +142,21 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
                 }
                 position += skip;
             }
-            if (available < length) available += audio.Read(buffer.AsSpan(available, length - available));
+            int required = length + context;
+            if (available < required) available += audio.Read(buffer.AsSpan(available, required - available));
             if (available < length) throw new InvalidDataException("Short audio.");
-            var samples = buffer.AsMemory(0, length);
+            ReadOnlyMemory<float> samples = buffer.AsMemory(0, length);
+            var source = MeetingAudio.Original;
+            if (overlap != null)
+            {
+                active.RemoveAll(x => x.End <= turn.Start);
+                while (next < ordered.Length && ordered[next].Start < turn.End) active.Add(ordered[next++]);
+                (samples, source) = overlap.Apply(turn, active, buffer.AsMemory(0, available), position, token);
+            }
+            var detection = detector != null && (language == "auto" || overlap != null)
+                ? await detector.DetectAsync(samples, rate, token).ConfigureAwait(false) : null;
             var decision = language == "auto"
-                ? await detector!.DetectAsync(samples, rate, token).ConfigureAwait(false)
+                ? detection!
                 : new LanguageDecision(explicitPath == null ? LanguageStatus.Unavailable : LanguageStatus.Identified,
                     language, 1, turn.End - turn.Start, explicitPath);
             TinyAsrResult? transcript = null;
@@ -120,9 +175,14 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
                     Start = w.Start + turn.Start, End = w.End + turn.Start
                 }).ToArray() };
             }
-            result.Add(turn with { Decision = language == "auto" || transcript == null ? decision : null, Transcript = transcript });
+            if (overlap == null)
+                result.Add(turn with { Decision = language == "auto" || transcript == null ? decision : null, Transcript = transcript });
+            else
+                meeting.Add(new(turn.Speaker, names?.GetValueOrDefault(turn.Speaker) ?? turn.Speaker,
+                    turn.Start, turn.End, decision.Language, language != "auto", detection!.Status, detection.Language,
+                    detection.Confidence, source, transcript?.Text, transcript?.Segments ?? []));
         }
-        return result.AsReadOnly();
+        return (result.AsReadOnly(), meeting.AsReadOnly());
 
         static TimeSpan Min(TimeSpan a, TimeSpan b) => a < b ? a : b;
     }
@@ -131,6 +191,7 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
     {
         foreach (var engine in engines.Values) await engine.DisposeAsync().ConfigureAwait(false);
         if (detector != null) await detector.DisposeAsync().ConfigureAwait(false);
+        separator?.Dispose();
         embedding.Dispose();
         segmentation.Dispose();
     });

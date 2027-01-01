@@ -6,6 +6,9 @@ This file records changes that affect users or operators. Group entries by calen
 
 ### Added
 
+- Added [meeting transcripts](MEETINGS.md) with caller-supplied speaker names,
+  overlap handling, TinyLID evidence and time-stamped TinyASR words.
+
 - Added [offline two-source separation](SEPARATION.md) with synchronized WAV
   tracks, interval selection and optional TinyASR transcription per track.
 

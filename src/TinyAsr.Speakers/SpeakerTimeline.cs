@@ -6,8 +6,12 @@ public sealed record SpeakerTurn(string Speaker, TimeSpan Start, TimeSpan End,
 internal static class SpeakerTimeline
 {
     internal static IReadOnlyList<SpeakerTurn> Build(SpeakerAnalysis analysis, int? speakerCount, CancellationToken token)
+        => Build(analysis, speakerCount, token, out _);
+
+    internal static IReadOnlyList<SpeakerTurn> Build(SpeakerAnalysis analysis, int? speakerCount,
+        CancellationToken token, out float[][] centers)
     {
-        var centers = SpeakerClustering.Fit(analysis, speakerCount, token);
+        centers = SpeakerClustering.Fit(analysis, speakerCount, token);
         if (centers.Length == 0) return [];
         var windows = analysis.Windows;
         int frames = windows[^1].FirstFrame + windows[^1].Activity.Length;

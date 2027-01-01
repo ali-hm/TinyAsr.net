@@ -68,6 +68,12 @@ internal sealed class SpeakerSegmentation(SpeakerModel segmentation, SpeakerMode
             samples.AsSpan(start, Stride).CopyTo(speech.AsSpan(offset));
             offset += Stride;
         }
+        return Embed(speech, token);
+    }
+
+    internal float[]? Embed(ReadOnlySpan<float> speech, CancellationToken token)
+    {
+        if (speech.Length < 3200) return null;
         var features = SpeakerFeatures.Extract(speech, token);
         var vector = embedding.Run(features, [1, features.Length / 80, 80], token);
         if (vector.Length != 256) throw new TinyAsrException(TinyAsrError.TranscriptionFailed, "Unexpected embedding size.");

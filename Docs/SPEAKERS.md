@@ -74,3 +74,6 @@ the language decision may be uncertain. Use an explicit language when known.
 For separate WAV estimates of two overlapping voices, use the [separation guide](SEPARATION.md).
 The two track indices are local to the selected interval. They have no automatic
 mapping to the diarization labels.
+
+For a single transcript with names, language decisions and local overlap
+separation, use the [meeting workflow](MEETINGS.md).

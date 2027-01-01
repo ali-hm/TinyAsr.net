@@ -1,0 +1,5189 @@
+[
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:00.4106250",
+    "end": "00:00:00.9000000",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.13836452,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:01.2712500",
+    "end": "00:00:02.1487500",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.1979801,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:02.5200000",
+    "end": "00:00:10.7887500",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.35327134,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:11.0587500",
+    "end": "00:00:11.5143750",
+    "language": "es",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "es",
+    "confidence": 0.65266097,
+    "audio": "Original",
+    "text": "",
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:11.5143750",
+    "end": "00:00:11.6156250",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "NoSpeech",
+    "detectedLanguage": null,
+    "confidence": 0,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:12.1218750",
+    "end": "00:00:15.3956250",
+    "language": "az",
+    "languageSupplied": false,
+    "detection": "Unavailable",
+    "detectedLanguage": "az",
+    "confidence": 0.62672234,
+    "audio": "Separated",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:13.6912500",
+    "end": "00:00:14.1300000",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.15679711,
+    "audio": "Separated",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:15.5812500",
+    "end": "00:00:16.0875000",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.07700562,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:16.5431250",
+    "end": "00:00:23.0400000",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.19157286,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:23.4450000",
+    "end": "00:00:28.6593750",
+    "language": "en",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "en",
+    "confidence": 0.89391744,
+    "audio": "Original",
+    "text": "I would like you please, to present yourself and also to explain how you have joined this group...",
+    "words": [
+      {
+        "text": "I",
+        "start": "00:00:23.5250000",
+        "end": "00:00:23.6850000",
+        "join": false
+      },
+      {
+        "text": "would",
+        "start": "00:00:23.6850000",
+        "end": "00:00:23.7250000",
+        "join": false
+      },
+      {
+        "text": "like",
+        "start": "00:00:24.0050000",
+        "end": "00:00:24.1650000",
+        "join": false
+      },
+      {
+        "text": "you",
+        "start": "00:00:24.1650000",
+        "end": "00:00:24.2050000",
+        "join": false
+      },
+      {
+        "text": "please,",
+        "start": "00:00:24.4850000",
+        "end": "00:00:24.6850000",
+        "join": false
+      },
+      {
+        "text": "to",
+        "start": "00:00:24.9650000",
+        "end": "00:00:25.0050000",
+        "join": false
+      },
+      {
+        "text": "present",
+        "start": "00:00:25.2850000",
+        "end": "00:00:25.6450000",
+        "join": false
+      },
+      {
+        "text": "yourself",
+        "start": "00:00:25.9250000",
+        "end": "00:00:26.1250000",
+        "join": false
+      },
+      {
+        "text": "and",
+        "start": "00:00:26.4050000",
+        "end": "00:00:26.4450000",
+        "join": false
+      },
+      {
+        "text": "also",
+        "start": "00:00:26.7249999",
+        "end": "00:00:26.8850000",
+        "join": false
+      },
+      {
+        "text": "to",
+        "start": "00:00:26.8850000",
+        "end": "00:00:27.0450000",
+        "join": false
+      },
+      {
+        "text": "explain",
+        "start": "00:00:27.0450000",
+        "end": "00:00:27.4850000",
+        "join": false
+      },
+      {
+        "text": "how",
+        "start": "00:00:27.4850000",
+        "end": "00:00:27.6450000",
+        "join": false
+      },
+      {
+        "text": "you",
+        "start": "00:00:27.6450000",
+        "end": "00:00:27.8050000",
+        "join": false
+      },
+      {
+        "text": "have",
+        "start": "00:00:27.8050000",
+        "end": "00:00:27.9649999",
+        "join": false
+      },
+      {
+        "text": "joined",
+        "start": "00:00:27.9649999",
+        "end": "00:00:28.3250000",
+        "join": false
+      },
+      {
+        "text": "this",
+        "start": "00:00:28.3250000",
+        "end": "00:00:28.3650000",
+        "join": false
+      },
+      {
+        "text": "group...",
+        "start": "00:00:28.3650000",
+        "end": "00:00:28.4050000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:00:29.1656250",
+    "end": "00:00:33.5025000",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.5210122,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:34.5318750",
+    "end": "00:00:40.3706249",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.93515044,
+    "audio": "Original",
+    "text": "ممنونم. من محسن هستم و تقریبا بیشتر از",
+    "words": [
+      {
+        "text": "ممنونم.",
+        "start": "00:00:35.2918750",
+        "end": "00:00:35.5318750",
+        "join": false
+      },
+      {
+        "text": "من",
+        "start": "00:00:36.4518750",
+        "end": "00:00:36.4918750",
+        "join": false
+      },
+      {
+        "text": "محسن",
+        "start": "00:00:36.7718750",
+        "end": "00:00:37.2518750",
+        "join": false
+      },
+      {
+        "text": "هستم",
+        "start": "00:00:37.2518750",
+        "end": "00:00:37.4518750",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:00:37.7318750",
+        "end": "00:00:37.8918750",
+        "join": false
+      },
+      {
+        "text": "تقریبا",
+        "start": "00:00:37.8918750",
+        "end": "00:00:38.4118750",
+        "join": false
+      },
+      {
+        "text": "بیشتر",
+        "start": "00:00:39.1718750",
+        "end": "00:00:39.2118750",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:00:39.6518750",
+        "end": "00:00:39.6918750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:40.7418750",
+    "end": "00:00:45.8043750",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.8151254,
+    "audio": "Original",
+    "text": "۱۰ سال هستش که در ویکی‌پدیای فارسی مشغول به کار هستم و سعی می‌کنم که محتوای مفید رو",
+    "words": [
+      {
+        "text": "۱۰",
+        "start": "00:00:40.8618750",
+        "end": "00:00:41.0218750",
+        "join": false
+      },
+      {
+        "text": "سال",
+        "start": "00:00:41.0218750",
+        "end": "00:00:41.0618750",
+        "join": false
+      },
+      {
+        "text": "هستش",
+        "start": "00:00:41.3418750",
+        "end": "00:00:41.6618750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:00:41.6618750",
+        "end": "00:00:41.7418750",
+        "join": false
+      },
+      {
+        "text": "در",
+        "start": "00:00:41.7418750",
+        "end": "00:00:41.9018750",
+        "join": false
+      },
+      {
+        "text": "ویکی‌پدیای",
+        "start": "00:00:41.9018750",
+        "end": "00:00:42.3818749",
+        "join": false
+      },
+      {
+        "text": "فارسی",
+        "start": "00:00:42.3818749",
+        "end": "00:00:42.7018750",
+        "join": false
+      },
+      {
+        "text": "مشغول",
+        "start": "00:00:42.7018750",
+        "end": "00:00:43.0218749",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:00:43.0218749",
+        "end": "00:00:43.1418750",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:00:43.1418750",
+        "end": "00:00:43.3018750",
+        "join": false
+      },
+      {
+        "text": "هستم",
+        "start": "00:00:43.3018750",
+        "end": "00:00:43.5818750",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:00:43.5818750",
+        "end": "00:00:43.7018750",
+        "join": false
+      },
+      {
+        "text": "سعی",
+        "start": "00:00:43.7018750",
+        "end": "00:00:43.9818750",
+        "join": false
+      },
+      {
+        "text": "می‌کنم",
+        "start": "00:00:43.9818750",
+        "end": "00:00:44.0218749",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:00:44.3018750",
+        "end": "00:00:44.4618750",
+        "join": false
+      },
+      {
+        "text": "محتوای",
+        "start": "00:00:44.4618750",
+        "end": "00:00:45.1018750",
+        "join": false
+      },
+      {
+        "text": "مفید",
+        "start": "00:00:45.1018750",
+        "end": "00:00:45.4618750",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:00:45.4618750",
+        "end": "00:00:45.5018750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:46.2600000",
+    "end": "00:00:49.7362500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.69970995,
+    "audio": "Original",
+    "text": "زبان فارسی ایجاد بکنن. حقیقتش اینه که",
+    "words": [
+      {
+        "text": "زبان",
+        "start": "00:00:46.3800000",
+        "end": "00:00:46.5400000",
+        "join": false
+      },
+      {
+        "text": "فارسی",
+        "start": "00:00:46.8200000",
+        "end": "00:00:47.1800000",
+        "join": false
+      },
+      {
+        "text": "ایجاد",
+        "start": "00:00:47.6600000",
+        "end": "00:00:48.1000000",
+        "join": false
+      },
+      {
+        "text": "بکنن.",
+        "start": "00:00:48.1000000",
+        "end": "00:00:48.2600000",
+        "join": false
+      },
+      {
+        "text": "حقیقتش",
+        "start": "00:00:48.5399999",
+        "end": "00:00:49.1800000",
+        "join": false
+      },
+      {
+        "text": "اینه",
+        "start": "00:00:49.1800000",
+        "end": "00:00:49.2200000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:00:49.3800000",
+        "end": "00:00:49.4200000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:50.3606250",
+    "end": "00:00:57.2962500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.9541757,
+    "audio": "Original",
+    "text": "این بحث استراتژی برای بنیاد ویکی‌مدیا از سال ۲۰۱۵ شروع شد و در حال بررسی بودن که چطور میشه",
+    "words": [
+      {
+        "text": "این",
+        "start": "00:00:50.6806250",
+        "end": "00:00:50.8406250",
+        "join": false
+      },
+      {
+        "text": "بحث",
+        "start": "00:00:50.8406250",
+        "end": "00:00:51.1606250",
+        "join": false
+      },
+      {
+        "text": "استراتژی",
+        "start": "00:00:51.1606250",
+        "end": "00:00:51.7606250",
+        "join": false
+      },
+      {
+        "text": "برای",
+        "start": "00:00:51.7606250",
+        "end": "00:00:51.9206250",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:00:51.9206250",
+        "end": "00:00:52.3206250",
+        "join": false
+      },
+      {
+        "text": "ویکی‌مدیا",
+        "start": "00:00:52.3206250",
+        "end": "00:00:52.8006250",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:00:52.8006250",
+        "end": "00:00:52.9206250",
+        "join": false
+      },
+      {
+        "text": "سال",
+        "start": "00:00:52.9206250",
+        "end": "00:00:53.0806250",
+        "join": false
+      },
+      {
+        "text": "۲۰۱۵",
+        "start": "00:00:53.0806250",
+        "end": "00:00:53.7606250",
+        "join": false
+      },
+      {
+        "text": "شروع",
+        "start": "00:00:54.0406250",
+        "end": "00:00:54.2006250",
+        "join": false
+      },
+      {
+        "text": "شد",
+        "start": "00:00:54.2006250",
+        "end": "00:00:54.2406250",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:00:54.6806250",
+        "end": "00:00:54.7206250",
+        "join": false
+      },
+      {
+        "text": "در",
+        "start": "00:00:55.1606250",
+        "end": "00:00:55.3206250",
+        "join": false
+      },
+      {
+        "text": "حال",
+        "start": "00:00:55.3206250",
+        "end": "00:00:55.4806250",
+        "join": false
+      },
+      {
+        "text": "بررسی",
+        "start": "00:00:55.4806250",
+        "end": "00:00:55.9606250",
+        "join": false
+      },
+      {
+        "text": "بودن",
+        "start": "00:00:55.9606250",
+        "end": "00:00:56.0006250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:00:56.2806250",
+        "end": "00:00:56.4406250",
+        "join": false
+      },
+      {
+        "text": "چطور",
+        "start": "00:00:56.4406250",
+        "end": "00:00:56.7606250",
+        "join": false
+      },
+      {
+        "text": "میشه",
+        "start": "00:00:56.7606250",
+        "end": "00:00:56.8006250",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:57.7856250",
+    "end": "00:00:59.0681250",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.7426065,
+    "audio": "Original",
+    "text": "وضعیت رو بهتر کرد",
+    "words": [
+      {
+        "text": "وضعیت",
+        "start": "00:00:57.8656250",
+        "end": "00:00:58.1456250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:00:58.4256250",
+        "end": "00:00:58.5856250",
+        "join": false
+      },
+      {
+        "text": "بهتر",
+        "start": "00:00:58.5856250",
+        "end": "00:00:58.7456250",
+        "join": false
+      },
+      {
+        "text": "کرد",
+        "start": "00:00:58.7456250",
+        "end": "00:00:58.7856250",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:00:59.8106250",
+    "end": "00:01:02.9662500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.96039087,
+    "audio": "Original",
+    "text": "این استراتژی و این بحث‌های مربوط به اون",
+    "words": [
+      {
+        "text": "این",
+        "start": "00:01:00.0906250",
+        "end": "00:01:00.2506250",
+        "join": false
+      },
+      {
+        "text": "استراتژی",
+        "start": "00:01:00.2506250",
+        "end": "00:01:00.8506250",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:01:00.8506250",
+        "end": "00:01:01.0106250",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:01:01.0106250",
+        "end": "00:01:01.1706250",
+        "join": false
+      },
+      {
+        "text": "بحث‌های",
+        "start": "00:01:01.1706250",
+        "end": "00:01:01.6106250",
+        "join": false
+      },
+      {
+        "text": "مربوط",
+        "start": "00:01:01.6106250",
+        "end": "00:01:02.1306250",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:01:02.1306250",
+        "end": "00:01:02.2906250",
+        "join": false
+      },
+      {
+        "text": "اون",
+        "start": "00:01:02.2906250",
+        "end": "00:01:02.3306250",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:03.6918750",
+    "end": "00:01:08.1468750",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.87074006,
+    "audio": "Original",
+    "text": "من خیلی سعی می‌کردم و فکر می‌کردم که چطور می‌تونم نقشی داشته باشم تا اینکه سال گذشته",
+    "words": [
+      {
+        "text": "من",
+        "start": "00:01:03.8118750",
+        "end": "00:01:03.9718750",
+        "join": false
+      },
+      {
+        "text": "خیلی",
+        "start": "00:01:03.9718750",
+        "end": "00:01:04.1318750",
+        "join": false
+      },
+      {
+        "text": "سعی",
+        "start": "00:01:04.1318750",
+        "end": "00:01:04.4518750",
+        "join": false
+      },
+      {
+        "text": "می‌کردم",
+        "start": "00:01:04.4518750",
+        "end": "00:01:04.6118750",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:01:04.6118750",
+        "end": "00:01:04.7718750",
+        "join": false
+      },
+      {
+        "text": "فکر",
+        "start": "00:01:04.7718750",
+        "end": "00:01:04.8918750",
+        "join": false
+      },
+      {
+        "text": "می‌کردم",
+        "start": "00:01:04.8918750",
+        "end": "00:01:04.9318750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:05.2118750",
+        "end": "00:01:05.3318749",
+        "join": false
+      },
+      {
+        "text": "چطور",
+        "start": "00:01:05.3318749",
+        "end": "00:01:05.6118750",
+        "join": false
+      },
+      {
+        "text": "می‌تونم",
+        "start": "00:01:05.6118750",
+        "end": "00:01:05.8918750",
+        "join": false
+      },
+      {
+        "text": "نقشی",
+        "start": "00:01:05.8918750",
+        "end": "00:01:06.2118750",
+        "join": false
+      },
+      {
+        "text": "داشته",
+        "start": "00:01:06.2118750",
+        "end": "00:01:06.3718750",
+        "join": false
+      },
+      {
+        "text": "باشم",
+        "start": "00:01:06.3718750",
+        "end": "00:01:06.5318750",
+        "join": false
+      },
+      {
+        "text": "تا",
+        "start": "00:01:06.8118750",
+        "end": "00:01:06.9718749",
+        "join": false
+      },
+      {
+        "text": "اینکه",
+        "start": "00:01:06.9718749",
+        "end": "00:01:07.0118750",
+        "join": false
+      },
+      {
+        "text": "سال",
+        "start": "00:01:07.2918750",
+        "end": "00:01:07.3318750",
+        "join": false
+      },
+      {
+        "text": "گذشته",
+        "start": "00:01:07.6118750",
+        "end": "00:01:07.8118750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:08.6025000",
+    "end": "00:01:15.5381249",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.95068383,
+    "audio": "Original",
+    "text": "فرصتی پیش اومد و دعوتنامه می‌ومد که اون کسایی که علاقه‌مند هستن به بحث‌های مربوط به استراتژی و آینده",
+    "words": [
+      {
+        "text": "فرصتی",
+        "start": "00:01:08.8025000",
+        "end": "00:01:09.1625000",
+        "join": false
+      },
+      {
+        "text": "پیش",
+        "start": "00:01:09.4425000",
+        "end": "00:01:09.6025000",
+        "join": false
+      },
+      {
+        "text": "اومد",
+        "start": "00:01:09.6025000",
+        "end": "00:01:09.6425000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:01:10.5625000",
+        "end": "00:01:10.6025000",
+        "join": false
+      },
+      {
+        "text": "دعوتنامه",
+        "start": "00:01:10.8824999",
+        "end": "00:01:11.4025000",
+        "join": false
+      },
+      {
+        "text": "می‌ومد",
+        "start": "00:01:11.4025000",
+        "end": "00:01:11.6425000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:11.6425000",
+        "end": "00:01:11.7625000",
+        "join": false
+      },
+      {
+        "text": "اون",
+        "start": "00:01:11.7625000",
+        "end": "00:01:11.9225000",
+        "join": false
+      },
+      {
+        "text": "کسایی",
+        "start": "00:01:11.9225000",
+        "end": "00:01:12.2025000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:12.2025000",
+        "end": "00:01:12.2825000",
+        "join": false
+      },
+      {
+        "text": "علاقه‌مند",
+        "start": "00:01:12.2825000",
+        "end": "00:01:12.9225000",
+        "join": false
+      },
+      {
+        "text": "هستن",
+        "start": "00:01:12.9225000",
+        "end": "00:01:13.0825000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:01:13.0825000",
+        "end": "00:01:13.2425000",
+        "join": false
+      },
+      {
+        "text": "بحث‌های",
+        "start": "00:01:13.2425000",
+        "end": "00:01:13.6425000",
+        "join": false
+      },
+      {
+        "text": "مربوط",
+        "start": "00:01:13.6425000",
+        "end": "00:01:14.0025000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:01:14.0025000",
+        "end": "00:01:14.1624999",
+        "join": false
+      },
+      {
+        "text": "استراتژی",
+        "start": "00:01:14.1624999",
+        "end": "00:01:14.6825000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:01:14.6825000",
+        "end": "00:01:14.8425000",
+        "join": false
+      },
+      {
+        "text": "آینده",
+        "start": "00:01:14.8425000",
+        "end": "00:01:15.2025000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:16.0106250",
+    "end": "00:01:22.2375000",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.8564696,
+    "audio": "Original",
+    "text": "بیان ملحق بشن به گروه‌هایی که فکر می‌کنن بیشترین تناسب فکری یا قرابت فکری رو با اونا دارن.",
+    "words": [
+      {
+        "text": "بیان",
+        "start": "00:01:16.0906250",
+        "end": "00:01:16.2506250",
+        "join": false
+      },
+      {
+        "text": "ملحق",
+        "start": "00:01:16.2506250",
+        "end": "00:01:16.7306250",
+        "join": false
+      },
+      {
+        "text": "بشن",
+        "start": "00:01:16.7306250",
+        "end": "00:01:16.9306250",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:01:17.2106250",
+        "end": "00:01:17.3706250",
+        "join": false
+      },
+      {
+        "text": "گروه‌هایی",
+        "start": "00:01:17.3706250",
+        "end": "00:01:18.0106250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:18.0106250",
+        "end": "00:01:18.1706250",
+        "join": false
+      },
+      {
+        "text": "فکر",
+        "start": "00:01:18.1706250",
+        "end": "00:01:18.2106250",
+        "join": false
+      },
+      {
+        "text": "می‌کنن",
+        "start": "00:01:18.4906250",
+        "end": "00:01:18.5306250",
+        "join": false
+      },
+      {
+        "text": "بیشترین",
+        "start": "00:01:19.2906249",
+        "end": "00:01:19.6506250",
+        "join": false
+      },
+      {
+        "text": "تناسب",
+        "start": "00:01:19.9306250",
+        "end": "00:01:20.3706250",
+        "join": false
+      },
+      {
+        "text": "فکری",
+        "start": "00:01:20.3706250",
+        "end": "00:01:20.6906250",
+        "join": false
+      },
+      {
+        "text": "یا",
+        "start": "00:01:20.6906250",
+        "end": "00:01:20.8106250",
+        "join": false
+      },
+      {
+        "text": "قرابت",
+        "start": "00:01:20.8106250",
+        "end": "00:01:21.2506250",
+        "join": false
+      },
+      {
+        "text": "فکری",
+        "start": "00:01:21.2506250",
+        "end": "00:01:21.4906250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:01:21.4906250",
+        "end": "00:01:21.6106250",
+        "join": false
+      },
+      {
+        "text": "با",
+        "start": "00:01:21.6106250",
+        "end": "00:01:21.7306250",
+        "join": false
+      },
+      {
+        "text": "اونا",
+        "start": "00:01:21.7306250",
+        "end": "00:01:21.8906250",
+        "join": false
+      },
+      {
+        "text": "دارن.",
+        "start": "00:01:21.8906250",
+        "end": "00:01:21.9306250",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:22.9631250",
+    "end": "00:01:26.7937500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.8497852,
+    "audio": "Original",
+    "text": "بررسی کردم تو این ۹ تا گروهی که بودن، گروه ادوکسی که",
+    "words": [
+      {
+        "text": "بررسی",
+        "start": "00:01:23.0431250",
+        "end": "00:01:23.4831250",
+        "join": false
+      },
+      {
+        "text": "کردم",
+        "start": "00:01:23.4831250",
+        "end": "00:01:23.6431250",
+        "join": false
+      },
+      {
+        "text": "تو",
+        "start": "00:01:23.6431250",
+        "end": "00:01:23.7631250",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:01:23.7631250",
+        "end": "00:01:23.8431250",
+        "join": false
+      },
+      {
+        "text": "۹",
+        "start": "00:01:23.8431250",
+        "end": "00:01:24.0431250",
+        "join": false
+      },
+      {
+        "text": "تا",
+        "start": "00:01:24.0431250",
+        "end": "00:01:24.1631250",
+        "join": false
+      },
+      {
+        "text": "گروهی",
+        "start": "00:01:24.1631250",
+        "end": "00:01:24.5631250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:24.5631250",
+        "end": "00:01:24.7231250",
+        "join": false
+      },
+      {
+        "text": "بودن،",
+        "start": "00:01:24.7231250",
+        "end": "00:01:24.7631250",
+        "join": false
+      },
+      {
+        "text": "گروه",
+        "start": "00:01:25.0031250",
+        "end": "00:01:25.4431250",
+        "join": false
+      },
+      {
+        "text": "ادوکسی",
+        "start": "00:01:25.4431250",
+        "end": "00:01:26.1231250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:26.4031250",
+        "end": "00:01:26.4431250",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:01:27.0806250",
+    "end": "00:01:27.2662500",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "NoSpeech",
+    "detectedLanguage": null,
+    "confidence": 0,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:27.2662500",
+    "end": "00:01:28.2281250",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.6568371,
+    "audio": "Original",
+    "text": "به معنی",
+    "words": [
+      {
+        "text": "به",
+        "start": "00:01:27.4262500",
+        "end": "00:01:27.5862500",
+        "join": false
+      },
+      {
+        "text": "معنی",
+        "start": "00:01:27.5862500",
+        "end": "00:01:27.7862500",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:28.9368750",
+    "end": "00:01:33.5775000",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.7763926,
+    "audio": "Original",
+    "text": "هستش که گروه‌هایی که تلاش می‌کنن که وضعیت ویکی‌پدیا رو بهتر بکنن در سراسر جهان بپیوندن",
+    "words": [
+      {
+        "text": "هستش",
+        "start": "00:01:29.0168750",
+        "end": "00:01:29.1368750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:29.1368750",
+        "end": "00:01:29.2568750",
+        "join": false
+      },
+      {
+        "text": "گروه‌هایی",
+        "start": "00:01:29.2568750",
+        "end": "00:01:29.6568750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:29.6568750",
+        "end": "00:01:29.7768750",
+        "join": false
+      },
+      {
+        "text": "تلاش",
+        "start": "00:01:29.7768750",
+        "end": "00:01:30.1368750",
+        "join": false
+      },
+      {
+        "text": "می‌کنن",
+        "start": "00:01:30.1368750",
+        "end": "00:01:30.2968750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:30.2968750",
+        "end": "00:01:30.4568750",
+        "join": false
+      },
+      {
+        "text": "وضعیت",
+        "start": "00:01:30.4568750",
+        "end": "00:01:30.8968750",
+        "join": false
+      },
+      {
+        "text": "ویکی‌پدیا",
+        "start": "00:01:30.8968750",
+        "end": "00:01:31.3368750",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:01:31.3368750",
+        "end": "00:01:31.4968750",
+        "join": false
+      },
+      {
+        "text": "بهتر",
+        "start": "00:01:31.4968750",
+        "end": "00:01:31.6568750",
+        "join": false
+      },
+      {
+        "text": "بکنن",
+        "start": "00:01:31.6568750",
+        "end": "00:01:31.9368750",
+        "join": false
+      },
+      {
+        "text": "در",
+        "start": "00:01:31.9368750",
+        "end": "00:01:32.0568750",
+        "join": false
+      },
+      {
+        "text": "سراسر",
+        "start": "00:01:32.0568750",
+        "end": "00:01:32.2968750",
+        "join": false
+      },
+      {
+        "text": "جهان",
+        "start": "00:01:32.4968750",
+        "end": "00:01:32.8168750",
+        "join": false
+      },
+      {
+        "text": "بپیوندن",
+        "start": "00:01:32.8168750",
+        "end": "00:01:33.2968750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:34.2018750",
+    "end": "00:01:42.7068750",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.9337004,
+    "audio": "Original",
+    "text": "تقاضا کردم و تقاضای عضویت من قبول شد. من حالا جزئی از این هفت هشت نفری هستم که روی این با این تیم داریم روی این مسئله کار می‌کنیم.",
+    "words": [
+      {
+        "text": "تقاضا",
+        "start": "00:01:34.6818750",
+        "end": "00:01:35.0418750",
+        "join": false
+      },
+      {
+        "text": "کردم",
+        "start": "00:01:35.3218750",
+        "end": "00:01:35.3618750",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:01:35.6418750",
+        "end": "00:01:35.8018750",
+        "join": false
+      },
+      {
+        "text": "تقاضای",
+        "start": "00:01:35.8018750",
+        "end": "00:01:36.1618750",
+        "join": false
+      },
+      {
+        "text": "عضویت",
+        "start": "00:01:36.1618750",
+        "end": "00:01:36.5618750",
+        "join": false
+      },
+      {
+        "text": "من",
+        "start": "00:01:36.5618750",
+        "end": "00:01:36.7218750",
+        "join": false
+      },
+      {
+        "text": "قبول",
+        "start": "00:01:36.7218750",
+        "end": "00:01:36.9618749",
+        "join": false
+      },
+      {
+        "text": "شد.",
+        "start": "00:01:36.9618749",
+        "end": "00:01:37.0018750",
+        "join": false
+      },
+      {
+        "text": "من",
+        "start": "00:01:37.2818750",
+        "end": "00:01:37.4418750",
+        "join": false
+      },
+      {
+        "text": "حالا",
+        "start": "00:01:37.4418750",
+        "end": "00:01:37.6018750",
+        "join": false
+      },
+      {
+        "text": "جزئی",
+        "start": "00:01:37.6018750",
+        "end": "00:01:37.9218750",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:01:37.9218750",
+        "end": "00:01:38.0818750",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:01:38.0818750",
+        "end": "00:01:38.2418750",
+        "join": false
+      },
+      {
+        "text": "هفت",
+        "start": "00:01:38.2418750",
+        "end": "00:01:38.5218750",
+        "join": false
+      },
+      {
+        "text": "هشت",
+        "start": "00:01:38.5218750",
+        "end": "00:01:38.8418750",
+        "join": false
+      },
+      {
+        "text": "نفری",
+        "start": "00:01:38.8418750",
+        "end": "00:01:39.1618750",
+        "join": false
+      },
+      {
+        "text": "هستم",
+        "start": "00:01:39.1618750",
+        "end": "00:01:39.4818750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:39.4818750",
+        "end": "00:01:39.6418750",
+        "join": false
+      },
+      {
+        "text": "روی",
+        "start": "00:01:39.6418750",
+        "end": "00:01:39.6818750",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:01:39.9618750",
+        "end": "00:01:40.0018750",
+        "join": false
+      },
+      {
+        "text": "با",
+        "start": "00:01:40.6018750",
+        "end": "00:01:40.7618749",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:01:40.7618749",
+        "end": "00:01:40.8018750",
+        "join": false
+      },
+      {
+        "text": "تیم",
+        "start": "00:01:41.0818750",
+        "end": "00:01:41.2418750",
+        "join": false
+      },
+      {
+        "text": "داریم",
+        "start": "00:01:41.2418750",
+        "end": "00:01:41.4018750",
+        "join": false
+      },
+      {
+        "text": "روی",
+        "start": "00:01:41.4018750",
+        "end": "00:01:41.5618750",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:01:41.5618750",
+        "end": "00:01:41.7218750",
+        "join": false
+      },
+      {
+        "text": "مسئله",
+        "start": "00:01:41.7218750",
+        "end": "00:01:42.0418750",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:01:42.0418750",
+        "end": "00:01:42.0818750",
+        "join": false
+      },
+      {
+        "text": "می‌کنیم.",
+        "start": "00:01:42.3618750",
+        "end": "00:01:42.4018750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:43.3818749",
+    "end": "00:01:51.3468750",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.95716023,
+    "audio": "Original",
+    "text": "حدود یک سالی هستش که داریم روی این مسئله شروع کردیم کار کردن و سعی می‌کنیم با هم‌تیمی‌های محترم هم که از کشورهای مختلفی هستن.",
+    "words": [
+      {
+        "text": "حدود",
+        "start": "00:01:43.5018749",
+        "end": "00:01:43.6618749",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:01:43.9418749",
+        "end": "00:01:43.9818749",
+        "join": false
+      },
+      {
+        "text": "سالی",
+        "start": "00:01:44.2618749",
+        "end": "00:01:44.4618749",
+        "join": false
+      },
+      {
+        "text": "هستش",
+        "start": "00:01:44.7418749",
+        "end": "00:01:45.2218749",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:45.2218749",
+        "end": "00:01:45.2618749",
+        "join": false
+      },
+      {
+        "text": "داریم",
+        "start": "00:01:45.7018749",
+        "end": "00:01:45.8618749",
+        "join": false
+      },
+      {
+        "text": "روی",
+        "start": "00:01:45.8618749",
+        "end": "00:01:46.0218749",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:01:46.0218749",
+        "end": "00:01:46.1418748",
+        "join": false
+      },
+      {
+        "text": "مسئله",
+        "start": "00:01:46.1418748",
+        "end": "00:01:46.4218749",
+        "join": false
+      },
+      {
+        "text": "شروع",
+        "start": "00:01:46.4218749",
+        "end": "00:01:46.5818749",
+        "join": false
+      },
+      {
+        "text": "کردیم",
+        "start": "00:01:46.5818749",
+        "end": "00:01:46.6218749",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:01:46.9018749",
+        "end": "00:01:47.0618749",
+        "join": false
+      },
+      {
+        "text": "کردن",
+        "start": "00:01:47.0618749",
+        "end": "00:01:47.1018749",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:01:47.3818749",
+        "end": "00:01:47.5418749",
+        "join": false
+      },
+      {
+        "text": "سعی",
+        "start": "00:01:47.5418749",
+        "end": "00:01:47.8218749",
+        "join": false
+      },
+      {
+        "text": "می‌کنیم",
+        "start": "00:01:47.8218749",
+        "end": "00:01:47.8618749",
+        "join": false
+      },
+      {
+        "text": "با",
+        "start": "00:01:48.1418749",
+        "end": "00:01:48.3018749",
+        "join": false
+      },
+      {
+        "text": "هم‌تیمی‌های",
+        "start": "00:01:48.3018749",
+        "end": "00:01:48.9418748",
+        "join": false
+      },
+      {
+        "text": "محترم",
+        "start": "00:01:49.2218749",
+        "end": "00:01:49.6618749",
+        "join": false
+      },
+      {
+        "text": "هم",
+        "start": "00:01:49.6618749",
+        "end": "00:01:49.8218749",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:49.8218749",
+        "end": "00:01:49.9018748",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:01:49.9018748",
+        "end": "00:01:50.0218749",
+        "join": false
+      },
+      {
+        "text": "کشورهای",
+        "start": "00:01:50.0218749",
+        "end": "00:01:50.5018749",
+        "join": false
+      },
+      {
+        "text": "مختلفی",
+        "start": "00:01:50.5018749",
+        "end": "00:01:50.9818749",
+        "join": false
+      },
+      {
+        "text": "هستن.",
+        "start": "00:01:50.9818749",
+        "end": "00:01:51.0218749",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:01:52.1062500",
+    "end": "00:02:02.6362500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.953536,
+    "audio": "Original",
+    "text": "دو هفته حداقل یک ساعت دو ساعت جلسه داشته باشیم، صحبت بکنیم و بتونیم به توصیه‌نامه‌هایی برسیم که بنیاد ویکی‌مدیا اون‌ها رو برای سال آینده باید بررسی بکنه و تصویب بکنه.",
+    "words": [
+      {
+        "text": "دو",
+        "start": "00:01:52.1062500",
+        "end": "00:01:52.2262500",
+        "join": false
+      },
+      {
+        "text": "هفته",
+        "start": "00:01:52.2262500",
+        "end": "00:01:52.4662500",
+        "join": false
+      },
+      {
+        "text": "حداقل",
+        "start": "00:01:52.4662500",
+        "end": "00:01:52.7462500",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:01:52.7462500",
+        "end": "00:01:52.9062500",
+        "join": false
+      },
+      {
+        "text": "ساعت",
+        "start": "00:01:52.9062500",
+        "end": "00:01:53.0662500",
+        "join": false
+      },
+      {
+        "text": "دو",
+        "start": "00:01:53.0662500",
+        "end": "00:01:53.2262500",
+        "join": false
+      },
+      {
+        "text": "ساعت",
+        "start": "00:01:53.2262500",
+        "end": "00:01:53.3862500",
+        "join": false
+      },
+      {
+        "text": "جلسه",
+        "start": "00:01:53.3862500",
+        "end": "00:01:53.6662500",
+        "join": false
+      },
+      {
+        "text": "داشته",
+        "start": "00:01:53.6662500",
+        "end": "00:01:53.8262500",
+        "join": false
+      },
+      {
+        "text": "باشیم،",
+        "start": "00:01:53.8262500",
+        "end": "00:01:53.9862500",
+        "join": false
+      },
+      {
+        "text": "صحبت",
+        "start": "00:01:54.2262500",
+        "end": "00:01:54.2662500",
+        "join": false
+      },
+      {
+        "text": "بکنیم",
+        "start": "00:01:54.5462500",
+        "end": "00:01:54.8662499",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:01:54.8662499",
+        "end": "00:01:54.9062500",
+        "join": false
+      },
+      {
+        "text": "بتونیم",
+        "start": "00:01:55.1862500",
+        "end": "00:01:55.5062500",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:01:55.5062500",
+        "end": "00:01:55.6662500",
+        "join": false
+      },
+      {
+        "text": "توصیه‌نامه‌هایی",
+        "start": "00:01:55.6662500",
+        "end": "00:01:56.5462500",
+        "join": false
+      },
+      {
+        "text": "برسیم",
+        "start": "00:01:56.5462500",
+        "end": "00:01:57.0262500",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:01:57.0262500",
+        "end": "00:01:57.1862500",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:01:57.1862500",
+        "end": "00:01:57.6662499",
+        "join": false
+      },
+      {
+        "text": "ویکی‌مدیا",
+        "start": "00:01:57.6662499",
+        "end": "00:01:58.3862500",
+        "join": false
+      },
+      {
+        "text": "اون‌ها",
+        "start": "00:01:58.7862500",
+        "end": "00:01:59.1462500",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:01:59.1462500",
+        "end": "00:01:59.3062500",
+        "join": false
+      },
+      {
+        "text": "برای",
+        "start": "00:01:59.3062500",
+        "end": "00:01:59.3462500",
+        "join": false
+      },
+      {
+        "text": "سال",
+        "start": "00:01:59.6262500",
+        "end": "00:01:59.6662500",
+        "join": false
+      },
+      {
+        "text": "آینده",
+        "start": "00:02:00.2662500",
+        "end": "00:02:00.7462500",
+        "join": false
+      },
+      {
+        "text": "باید",
+        "start": "00:02:00.7462500",
+        "end": "00:02:00.9062500",
+        "join": false
+      },
+      {
+        "text": "بررسی",
+        "start": "00:02:00.9062500",
+        "end": "00:02:01.3062500",
+        "join": false
+      },
+      {
+        "text": "بکنه",
+        "start": "00:02:01.3062500",
+        "end": "00:02:01.5462500",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:01.5462500",
+        "end": "00:02:01.7062500",
+        "join": false
+      },
+      {
+        "text": "تصویب",
+        "start": "00:02:01.7062500",
+        "end": "00:02:02.1062500",
+        "join": false
+      },
+      {
+        "text": "بکنه.",
+        "start": "00:02:02.1062500",
+        "end": "00:02:02.3062500",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:02:03.0750000",
+    "end": "00:02:09.2681250",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.9137415,
+    "audio": "Original",
+    "text": "وقتی که تصویب بشن و توسط هیئت امنای بنیاد رسمی بشن، اون‌ها باید توسط",
+    "words": [
+      {
+        "text": "وقتی",
+        "start": "00:02:03.1950000",
+        "end": "00:02:03.2350000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:03.5150000",
+        "end": "00:02:03.6750000",
+        "join": false
+      },
+      {
+        "text": "تصویب",
+        "start": "00:02:03.6750000",
+        "end": "00:02:04.0350000",
+        "join": false
+      },
+      {
+        "text": "بشن",
+        "start": "00:02:04.2750000",
+        "end": "00:02:04.4750000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:05.2350000",
+        "end": "00:02:05.3950000",
+        "join": false
+      },
+      {
+        "text": "توسط",
+        "start": "00:02:05.3950000",
+        "end": "00:02:05.5950000",
+        "join": false
+      },
+      {
+        "text": "هیئت",
+        "start": "00:02:05.8750000",
+        "end": "00:02:06.1550000",
+        "join": false
+      },
+      {
+        "text": "امنای",
+        "start": "00:02:06.1550000",
+        "end": "00:02:06.5550000",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:02:06.5550000",
+        "end": "00:02:06.9950000",
+        "join": false
+      },
+      {
+        "text": "رسمی",
+        "start": "00:02:06.9950000",
+        "end": "00:02:07.2750000",
+        "join": false
+      },
+      {
+        "text": "بشن،",
+        "start": "00:02:07.2750000",
+        "end": "00:02:07.3950000",
+        "join": false
+      },
+      {
+        "text": "اون‌ها",
+        "start": "00:02:07.6349999",
+        "end": "00:02:07.7950000",
+        "join": false
+      },
+      {
+        "text": "باید",
+        "start": "00:02:08.0750000",
+        "end": "00:02:08.2350000",
+        "join": false
+      },
+      {
+        "text": "توسط",
+        "start": "00:02:08.2350000",
+        "end": "00:02:08.5949999",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:02:09.6900000",
+    "end": "00:02:14.4993749",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.94599664,
+    "audio": "Original",
+    "text": "بنیاد و سایر کارمنداش و همه چیش اجرا بشه و به عنوان استراتژی آینده بنیاد محسوب میشه.",
+    "words": [
+      {
+        "text": "بنیاد",
+        "start": "00:02:09.7300000",
+        "end": "00:02:09.8500000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:09.8500000",
+        "end": "00:02:09.9700000",
+        "join": false
+      },
+      {
+        "text": "سایر",
+        "start": "00:02:09.9700000",
+        "end": "00:02:10.2500000",
+        "join": false
+      },
+      {
+        "text": "کارمنداش",
+        "start": "00:02:10.2500000",
+        "end": "00:02:10.6900000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:10.6900000",
+        "end": "00:02:10.8100000",
+        "join": false
+      },
+      {
+        "text": "همه",
+        "start": "00:02:10.8100000",
+        "end": "00:02:10.8500000",
+        "join": false
+      },
+      {
+        "text": "چیش",
+        "start": "00:02:11.1300000",
+        "end": "00:02:11.4500000",
+        "join": false
+      },
+      {
+        "text": "اجرا",
+        "start": "00:02:11.4500000",
+        "end": "00:02:11.7700000",
+        "join": false
+      },
+      {
+        "text": "بشه",
+        "start": "00:02:11.7700000",
+        "end": "00:02:11.9300000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:11.9300000",
+        "end": "00:02:12.0900000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:02:12.0900000",
+        "end": "00:02:12.2500000",
+        "join": false
+      },
+      {
+        "text": "عنوان",
+        "start": "00:02:12.2500000",
+        "end": "00:02:12.3700000",
+        "join": false
+      },
+      {
+        "text": "استراتژی",
+        "start": "00:02:12.3700000",
+        "end": "00:02:12.9300000",
+        "join": false
+      },
+      {
+        "text": "آینده",
+        "start": "00:02:12.9300000",
+        "end": "00:02:13.3700000",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:02:13.3700000",
+        "end": "00:02:13.7700000",
+        "join": false
+      },
+      {
+        "text": "محسوب",
+        "start": "00:02:13.7700000",
+        "end": "00:02:14.1300000",
+        "join": false
+      },
+      {
+        "text": "میشه.",
+        "start": "00:02:14.1300000",
+        "end": "00:02:14.1700000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:02:15.0562500",
+    "end": "00:02:21.6375000",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.30045074,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:02:21.9918750",
+    "end": "00:02:34.4793750",
+    "language": "en",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "en",
+    "confidence": 0.84747756,
+    "audio": "Original",
+    "text": "You have now just finalized a draft of some recommendations. So I would like you to give us example of the recommendation that the advocacy group have presented and to detail a little bit for people to explain.",
+    "words": [
+      {
+        "text": "You",
+        "start": "00:02:22.4718750",
+        "end": "00:02:22.5118750",
+        "join": false
+      },
+      {
+        "text": "have",
+        "start": "00:02:22.7918750",
+        "end": "00:02:22.8318750",
+        "join": false
+      },
+      {
+        "text": "now",
+        "start": "00:02:23.1118750",
+        "end": "00:02:23.2718750",
+        "join": false
+      },
+      {
+        "text": "just",
+        "start": "00:02:23.2718750",
+        "end": "00:02:23.4318750",
+        "join": false
+      },
+      {
+        "text": "finalized",
+        "start": "00:02:23.4318750",
+        "end": "00:02:23.9918750",
+        "join": false
+      },
+      {
+        "text": "a",
+        "start": "00:02:23.9918750",
+        "end": "00:02:24.1518750",
+        "join": false
+      },
+      {
+        "text": "draft",
+        "start": "00:02:24.1518750",
+        "end": "00:02:24.5118750",
+        "join": false
+      },
+      {
+        "text": "of",
+        "start": "00:02:24.5118750",
+        "end": "00:02:24.5518750",
+        "join": false
+      },
+      {
+        "text": "some",
+        "start": "00:02:24.8318750",
+        "end": "00:02:24.9918750",
+        "join": false
+      },
+      {
+        "text": "recommendations.",
+        "start": "00:02:24.9918750",
+        "end": "00:02:25.6718750",
+        "join": false
+      },
+      {
+        "text": "So",
+        "start": "00:02:25.9518750",
+        "end": "00:02:26.1118750",
+        "join": false
+      },
+      {
+        "text": "I",
+        "start": "00:02:26.1118750",
+        "end": "00:02:26.2718750",
+        "join": false
+      },
+      {
+        "text": "would",
+        "start": "00:02:26.2718750",
+        "end": "00:02:26.3118750",
+        "join": false
+      },
+      {
+        "text": "like",
+        "start": "00:02:26.5918750",
+        "end": "00:02:26.7518750",
+        "join": false
+      },
+      {
+        "text": "you",
+        "start": "00:02:26.7518750",
+        "end": "00:02:26.9118750",
+        "join": false
+      },
+      {
+        "text": "to",
+        "start": "00:02:26.9118750",
+        "end": "00:02:27.0718750",
+        "join": false
+      },
+      {
+        "text": "give",
+        "start": "00:02:27.0718750",
+        "end": "00:02:27.1118750",
+        "join": false
+      },
+      {
+        "text": "us",
+        "start": "00:02:27.3918750",
+        "end": "00:02:27.5518749",
+        "join": false
+      },
+      {
+        "text": "example",
+        "start": "00:02:27.5518749",
+        "end": "00:02:27.8718750",
+        "join": false
+      },
+      {
+        "text": "of",
+        "start": "00:02:27.8718750",
+        "end": "00:02:28.0318750",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:02:28.0318750",
+        "end": "00:02:28.1918750",
+        "join": false
+      },
+      {
+        "text": "recommendation",
+        "start": "00:02:28.1918750",
+        "end": "00:02:28.7518750",
+        "join": false
+      },
+      {
+        "text": "that",
+        "start": "00:02:28.7518750",
+        "end": "00:02:28.9118750",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:02:28.9118750",
+        "end": "00:02:29.0718750",
+        "join": false
+      },
+      {
+        "text": "advocacy",
+        "start": "00:02:29.0718750",
+        "end": "00:02:29.7918750",
+        "join": false
+      },
+      {
+        "text": "group",
+        "start": "00:02:29.7918750",
+        "end": "00:02:30.2318750",
+        "join": false
+      },
+      {
+        "text": "have",
+        "start": "00:02:30.2318750",
+        "end": "00:02:30.2718750",
+        "join": false
+      },
+      {
+        "text": "presented",
+        "start": "00:02:30.5518750",
+        "end": "00:02:30.9118750",
+        "join": false
+      },
+      {
+        "text": "and",
+        "start": "00:02:31.3518750",
+        "end": "00:02:31.5118750",
+        "join": false
+      },
+      {
+        "text": "to",
+        "start": "00:02:31.5118750",
+        "end": "00:02:31.6718750",
+        "join": false
+      },
+      {
+        "text": "detail",
+        "start": "00:02:31.6718750",
+        "end": "00:02:32.0318749",
+        "join": false
+      },
+      {
+        "text": "a",
+        "start": "00:02:32.4718750",
+        "end": "00:02:32.6318750",
+        "join": false
+      },
+      {
+        "text": "little",
+        "start": "00:02:32.6318750",
+        "end": "00:02:32.6718750",
+        "join": false
+      },
+      {
+        "text": "bit",
+        "start": "00:02:32.9518750",
+        "end": "00:02:32.9918750",
+        "join": false
+      },
+      {
+        "text": "for",
+        "start": "00:02:33.2718750",
+        "end": "00:02:33.3118750",
+        "join": false
+      },
+      {
+        "text": "people",
+        "start": "00:02:33.5918750",
+        "end": "00:02:33.6318750",
+        "join": false
+      },
+      {
+        "text": "to",
+        "start": "00:02:33.9118750",
+        "end": "00:02:34.0718750",
+        "join": false
+      },
+      {
+        "text": "explain.",
+        "start": "00:02:34.0718750",
+        "end": "00:02:34.1918750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:02:34.8675000",
+    "end": "00:02:44.8406250",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.8481494,
+    "audio": "Original",
+    "text": "ما از یک سال گذشته که بحث‌هامون رو شروع کردیم راجع به موضوعات خیلی مختلفی با هم صحبت کردیم و سعی کردیم که به توصیه‌هایی برسیم که به صورت جهانی و به صورت سراسری مقبول باشه.",
+    "words": [
+      {
+        "text": "ما",
+        "start": "00:02:34.9475000",
+        "end": "00:02:34.9875000",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:02:35.5875000",
+        "end": "00:02:35.7475000",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:02:35.7475000",
+        "end": "00:02:35.9075000",
+        "join": false
+      },
+      {
+        "text": "سال",
+        "start": "00:02:35.9075000",
+        "end": "00:02:36.0675000",
+        "join": false
+      },
+      {
+        "text": "گذشته",
+        "start": "00:02:36.0675000",
+        "end": "00:02:36.3875000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:36.3875000",
+        "end": "00:02:36.4675000",
+        "join": false
+      },
+      {
+        "text": "بحث‌هامون",
+        "start": "00:02:36.4675000",
+        "end": "00:02:36.8675000",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:02:36.8675000",
+        "end": "00:02:37.0275000",
+        "join": false
+      },
+      {
+        "text": "شروع",
+        "start": "00:02:37.0275000",
+        "end": "00:02:37.1875000",
+        "join": false
+      },
+      {
+        "text": "کردیم",
+        "start": "00:02:37.1875000",
+        "end": "00:02:37.3475000",
+        "join": false
+      },
+      {
+        "text": "راجع",
+        "start": "00:02:37.3475000",
+        "end": "00:02:37.5875000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:02:37.5875000",
+        "end": "00:02:37.6675000",
+        "join": false
+      },
+      {
+        "text": "موضوعات",
+        "start": "00:02:37.6675000",
+        "end": "00:02:38.1875000",
+        "join": false
+      },
+      {
+        "text": "خیلی",
+        "start": "00:02:38.1875000",
+        "end": "00:02:38.3475000",
+        "join": false
+      },
+      {
+        "text": "مختلفی",
+        "start": "00:02:38.3475000",
+        "end": "00:02:38.8275000",
+        "join": false
+      },
+      {
+        "text": "با",
+        "start": "00:02:38.8275000",
+        "end": "00:02:38.9875000",
+        "join": false
+      },
+      {
+        "text": "هم",
+        "start": "00:02:38.9875000",
+        "end": "00:02:39.1475000",
+        "join": false
+      },
+      {
+        "text": "صحبت",
+        "start": "00:02:39.1475000",
+        "end": "00:02:39.3075000",
+        "join": false
+      },
+      {
+        "text": "کردیم",
+        "start": "00:02:39.3075000",
+        "end": "00:02:39.4675000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:39.4675000",
+        "end": "00:02:39.6275000",
+        "join": false
+      },
+      {
+        "text": "سعی",
+        "start": "00:02:39.6275000",
+        "end": "00:02:39.8675000",
+        "join": false
+      },
+      {
+        "text": "کردیم",
+        "start": "00:02:39.8675000",
+        "end": "00:02:40.0275000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:40.0275000",
+        "end": "00:02:40.1875000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:02:40.1875000",
+        "end": "00:02:40.3475000",
+        "join": false
+      },
+      {
+        "text": "توصیه‌هایی",
+        "start": "00:02:40.3475000",
+        "end": "00:02:40.9475000",
+        "join": false
+      },
+      {
+        "text": "برسیم",
+        "start": "00:02:40.9475000",
+        "end": "00:02:41.4274999",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:41.4274999",
+        "end": "00:02:41.4675000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:02:41.7475000",
+        "end": "00:02:41.7875000",
+        "join": false
+      },
+      {
+        "text": "صورت",
+        "start": "00:02:42.0675000",
+        "end": "00:02:42.1075000",
+        "join": false
+      },
+      {
+        "text": "جهانی",
+        "start": "00:02:42.3875000",
+        "end": "00:02:42.8675000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:42.8675000",
+        "end": "00:02:43.0275000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:02:43.0275000",
+        "end": "00:02:43.0675000",
+        "join": false
+      },
+      {
+        "text": "صورت",
+        "start": "00:02:43.3075000",
+        "end": "00:02:43.4675000",
+        "join": false
+      },
+      {
+        "text": "سراسری",
+        "start": "00:02:43.4675000",
+        "end": "00:02:44.0275000",
+        "join": false
+      },
+      {
+        "text": "مقبول",
+        "start": "00:02:44.0275000",
+        "end": "00:02:44.3475000",
+        "join": false
+      },
+      {
+        "text": "باشه.",
+        "start": "00:02:44.5075000",
+        "end": "00:02:44.5475000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:02:45.7181249",
+    "end": "00:02:53.9700000",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.91591066,
+    "audio": "Original",
+    "text": "انجام چنین کاری خیلی سخته. حقیقتش در ابتدا انقدر سخت به نظر نمی‌رسید، اما هر چقدر که جلوتر رفتیم متوجه شدیم که این کار خیلی کار سختی هست.",
+    "words": [
+      {
+        "text": "انجام",
+        "start": "00:02:45.7181249",
+        "end": "00:02:45.7581249",
+        "join": false
+      },
+      {
+        "text": "چنین",
+        "start": "00:02:45.9581249",
+        "end": "00:02:46.3581249",
+        "join": false
+      },
+      {
+        "text": "کاری",
+        "start": "00:02:46.3581249",
+        "end": "00:02:46.5181249",
+        "join": false
+      },
+      {
+        "text": "خیلی",
+        "start": "00:02:46.5181249",
+        "end": "00:02:46.6781249",
+        "join": false
+      },
+      {
+        "text": "سخته.",
+        "start": "00:02:46.6781249",
+        "end": "00:02:46.8381249",
+        "join": false
+      },
+      {
+        "text": "حقیقتش",
+        "start": "00:02:47.1181249",
+        "end": "00:02:47.6381249",
+        "join": false
+      },
+      {
+        "text": "در",
+        "start": "00:02:47.6381249",
+        "end": "00:02:47.7581249",
+        "join": false
+      },
+      {
+        "text": "ابتدا",
+        "start": "00:02:47.7581249",
+        "end": "00:02:48.1981249",
+        "join": false
+      },
+      {
+        "text": "انقدر",
+        "start": "00:02:48.1981249",
+        "end": "00:02:48.2381249",
+        "join": false
+      },
+      {
+        "text": "سخت",
+        "start": "00:02:48.4781248",
+        "end": "00:02:48.7581249",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:02:48.7581249",
+        "end": "00:02:48.8781249",
+        "join": false
+      },
+      {
+        "text": "نظر",
+        "start": "00:02:48.8781249",
+        "end": "00:02:49.0381249",
+        "join": false
+      },
+      {
+        "text": "نمی‌رسید،",
+        "start": "00:02:49.0381249",
+        "end": "00:02:49.3181249",
+        "join": false
+      },
+      {
+        "text": "اما",
+        "start": "00:02:49.4781249",
+        "end": "00:02:49.6381249",
+        "join": false
+      },
+      {
+        "text": "هر",
+        "start": "00:02:49.6381249",
+        "end": "00:02:49.7981249",
+        "join": false
+      },
+      {
+        "text": "چقدر",
+        "start": "00:02:49.7981249",
+        "end": "00:02:49.9581249",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:49.9581249",
+        "end": "00:02:50.1181249",
+        "join": false
+      },
+      {
+        "text": "جلوتر",
+        "start": "00:02:50.1181249",
+        "end": "00:02:50.5981249",
+        "join": false
+      },
+      {
+        "text": "رفتیم",
+        "start": "00:02:50.5981249",
+        "end": "00:02:50.7981249",
+        "join": false
+      },
+      {
+        "text": "متوجه",
+        "start": "00:02:51.2381248",
+        "end": "00:02:51.7181249",
+        "join": false
+      },
+      {
+        "text": "شدیم",
+        "start": "00:02:51.7181249",
+        "end": "00:02:52.0381249",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:52.0381249",
+        "end": "00:02:52.0781249",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:02:52.3581249",
+        "end": "00:02:52.3981249",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:02:52.6781249",
+        "end": "00:02:52.8381249",
+        "join": false
+      },
+      {
+        "text": "خیلی",
+        "start": "00:02:52.8381249",
+        "end": "00:02:52.8781249",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:02:53.1581249",
+        "end": "00:02:53.3181249",
+        "join": false
+      },
+      {
+        "text": "سختی",
+        "start": "00:02:53.3181249",
+        "end": "00:02:53.6381249",
+        "join": false
+      },
+      {
+        "text": "هست.",
+        "start": "00:02:53.6381249",
+        "end": "00:02:53.6781249",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:02:54.4425000",
+    "end": "00:03:03.5043750",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.7803421,
+    "audio": "Original",
+    "text": "یکی از نکاتی که ما راجع بهش توافق داریم و راجع بهش بحث کردیم این هستش که بتونیم بنیاد ویکی‌مدیا رو قانع بکنیم که یک جایی به اسم سنترال هاب یا یک هاب مرکزی",
+    "words": [
+      {
+        "text": "یکی",
+        "start": "00:02:54.4425000",
+        "end": "00:02:54.5625000",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:02:54.5625000",
+        "end": "00:02:54.6825000",
+        "join": false
+      },
+      {
+        "text": "نکاتی",
+        "start": "00:02:54.6825000",
+        "end": "00:02:55.0825000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:55.0825000",
+        "end": "00:02:55.2025000",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:02:55.2025000",
+        "end": "00:02:55.3225000",
+        "join": false
+      },
+      {
+        "text": "راجع",
+        "start": "00:02:55.3225000",
+        "end": "00:02:55.5625000",
+        "join": false
+      },
+      {
+        "text": "بهش",
+        "start": "00:02:55.5625000",
+        "end": "00:02:55.6825000",
+        "join": false
+      },
+      {
+        "text": "توافق",
+        "start": "00:02:55.6825000",
+        "end": "00:02:56.0425000",
+        "join": false
+      },
+      {
+        "text": "داریم",
+        "start": "00:02:56.0425000",
+        "end": "00:02:56.2025000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:02:56.2025000",
+        "end": "00:02:56.3225000",
+        "join": false
+      },
+      {
+        "text": "راجع",
+        "start": "00:02:56.3225000",
+        "end": "00:02:56.5225000",
+        "join": false
+      },
+      {
+        "text": "بهش",
+        "start": "00:02:56.5225000",
+        "end": "00:02:56.6825000",
+        "join": false
+      },
+      {
+        "text": "بحث",
+        "start": "00:02:56.6825000",
+        "end": "00:02:56.9625000",
+        "join": false
+      },
+      {
+        "text": "کردیم",
+        "start": "00:02:56.9625000",
+        "end": "00:02:57.0025000",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:02:57.2825000",
+        "end": "00:02:57.4425000",
+        "join": false
+      },
+      {
+        "text": "هستش",
+        "start": "00:02:57.4425000",
+        "end": "00:02:57.7224999",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:02:57.7224999",
+        "end": "00:02:57.8825000",
+        "join": false
+      },
+      {
+        "text": "بتونیم",
+        "start": "00:02:57.8825000",
+        "end": "00:02:58.0825000",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:02:58.3625000",
+        "end": "00:02:58.7225000",
+        "join": false
+      },
+      {
+        "text": "ویکی‌مدیا",
+        "start": "00:02:58.7225000",
+        "end": "00:02:59.2025000",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:02:59.2025000",
+        "end": "00:02:59.3225000",
+        "join": false
+      },
+      {
+        "text": "قانع",
+        "start": "00:02:59.3225000",
+        "end": "00:02:59.7225000",
+        "join": false
+      },
+      {
+        "text": "بکنیم",
+        "start": "00:02:59.7225000",
+        "end": "00:02:59.9225000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:00.2025000",
+        "end": "00:03:00.3625000",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:03:00.3625000",
+        "end": "00:03:00.4025000",
+        "join": false
+      },
+      {
+        "text": "جایی",
+        "start": "00:03:00.6825000",
+        "end": "00:03:00.7225000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:01.0024999",
+        "end": "00:03:01.1225000",
+        "join": false
+      },
+      {
+        "text": "اسم",
+        "start": "00:03:01.1225000",
+        "end": "00:03:01.2425000",
+        "join": false
+      },
+      {
+        "text": "سنترال",
+        "start": "00:03:01.2425000",
+        "end": "00:03:01.6825000",
+        "join": false
+      },
+      {
+        "text": "هاب",
+        "start": "00:03:01.6825000",
+        "end": "00:03:01.8025000",
+        "join": false
+      },
+      {
+        "text": "یا",
+        "start": "00:03:02.0025000",
+        "end": "00:03:02.1625000",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:03:02.1625000",
+        "end": "00:03:02.2025000",
+        "join": false
+      },
+      {
+        "text": "هاب",
+        "start": "00:03:02.4824999",
+        "end": "00:03:02.8025000",
+        "join": false
+      },
+      {
+        "text": "مرکزی",
+        "start": "00:03:02.8025000",
+        "end": "00:03:03.2025000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:03:04.0443750",
+    "end": "00:03:06.7612500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.9576408,
+    "audio": "Original",
+    "text": "پایگاه مرکزی داشته باشن کسانی که می‌خوان",
+    "words": [
+      {
+        "text": "پایگاه",
+        "start": "00:03:04.1243750",
+        "end": "00:03:04.3243750",
+        "join": false
+      },
+      {
+        "text": "مرکزی",
+        "start": "00:03:04.3243750",
+        "end": "00:03:04.7643750",
+        "join": false
+      },
+      {
+        "text": "داشته",
+        "start": "00:03:04.7643750",
+        "end": "00:03:04.9243750",
+        "join": false
+      },
+      {
+        "text": "باشن",
+        "start": "00:03:04.9243750",
+        "end": "00:03:05.1243750",
+        "join": false
+      },
+      {
+        "text": "کسانی",
+        "start": "00:03:05.4043750",
+        "end": "00:03:05.7243750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:05.7243750",
+        "end": "00:03:05.7643750",
+        "join": false
+      },
+      {
+        "text": "می‌خوان",
+        "start": "00:03:06.0443750",
+        "end": "00:03:06.2443750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:03:07.2506250",
+    "end": "00:03:11.0812500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.97083193,
+    "audio": "Original",
+    "text": "آگاهی رو نسبت به کارهایی که ویکی‌پدیا می‌کنه و نقشی که بنیاد می‌تونه داشته باشه",
+    "words": [
+      {
+        "text": "آگاهی",
+        "start": "00:03:07.3306250",
+        "end": "00:03:07.4906250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:07.4906250",
+        "end": "00:03:07.6506250",
+        "join": false
+      },
+      {
+        "text": "نسبت",
+        "start": "00:03:07.6506250",
+        "end": "00:03:07.8906250",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:07.8906250",
+        "end": "00:03:08.0106250",
+        "join": false
+      },
+      {
+        "text": "کارهایی",
+        "start": "00:03:08.0106250",
+        "end": "00:03:08.2906250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:08.2906250",
+        "end": "00:03:08.3706250",
+        "join": false
+      },
+      {
+        "text": "ویکی‌پدیا",
+        "start": "00:03:08.3706250",
+        "end": "00:03:08.9306250",
+        "join": false
+      },
+      {
+        "text": "می‌کنه",
+        "start": "00:03:08.9306250",
+        "end": "00:03:09.0906250",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:03:09.0906250",
+        "end": "00:03:09.2106250",
+        "join": false
+      },
+      {
+        "text": "نقشی",
+        "start": "00:03:09.2106250",
+        "end": "00:03:09.4906250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:09.4906250",
+        "end": "00:03:09.6106250",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:03:09.6106250",
+        "end": "00:03:10.0506250",
+        "join": false
+      },
+      {
+        "text": "می‌تونه",
+        "start": "00:03:10.0506250",
+        "end": "00:03:10.0906250",
+        "join": false
+      },
+      {
+        "text": "داشته",
+        "start": "00:03:10.3706250",
+        "end": "00:03:10.4106250",
+        "join": false
+      },
+      {
+        "text": "باشه",
+        "start": "00:03:10.6906250",
+        "end": "00:03:10.7306250",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:03:11.7393750",
+    "end": "00:03:20.4468750",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.88872373,
+    "audio": "Original",
+    "text": "زیاد بکنن، به اونجا ملحق بشن و به صورت مرکزی اون چیزایی که لازم دارن رو بگیرن، به صورت مرکزی سؤالاتشون رو مطرح بکنن، به صورت مرکزی جواب‌هاشون رو بگیرن.",
+    "words": [
+      {
+        "text": "زیاد",
+        "start": "00:03:11.7393750",
+        "end": "00:03:11.7793750",
+        "join": false
+      },
+      {
+        "text": "بکنن،",
+        "start": "00:03:12.0593750",
+        "end": "00:03:12.2593750",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:12.5393750",
+        "end": "00:03:12.6993750",
+        "join": false
+      },
+      {
+        "text": "اونجا",
+        "start": "00:03:12.6993750",
+        "end": "00:03:12.8593750",
+        "join": false
+      },
+      {
+        "text": "ملحق",
+        "start": "00:03:12.8593750",
+        "end": "00:03:13.3793749",
+        "join": false
+      },
+      {
+        "text": "بشن",
+        "start": "00:03:13.3793749",
+        "end": "00:03:13.5793750",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:03:13.8593750",
+        "end": "00:03:13.8993750",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:14.1793750",
+        "end": "00:03:14.3393750",
+        "join": false
+      },
+      {
+        "text": "صورت",
+        "start": "00:03:14.3393750",
+        "end": "00:03:14.3793750",
+        "join": false
+      },
+      {
+        "text": "مرکزی",
+        "start": "00:03:14.6593750",
+        "end": "00:03:15.1393750",
+        "join": false
+      },
+      {
+        "text": "اون",
+        "start": "00:03:15.1393750",
+        "end": "00:03:15.2993750",
+        "join": false
+      },
+      {
+        "text": "چیزایی",
+        "start": "00:03:15.2993750",
+        "end": "00:03:15.5393750",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:15.5393750",
+        "end": "00:03:15.6593750",
+        "join": false
+      },
+      {
+        "text": "لازم",
+        "start": "00:03:15.6593750",
+        "end": "00:03:15.9393750",
+        "join": false
+      },
+      {
+        "text": "دارن",
+        "start": "00:03:15.9393750",
+        "end": "00:03:16.0993750",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:16.0993750",
+        "end": "00:03:16.2593749",
+        "join": false
+      },
+      {
+        "text": "بگیرن،",
+        "start": "00:03:16.2593749",
+        "end": "00:03:16.4193750",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:16.6593750",
+        "end": "00:03:16.8193750",
+        "join": false
+      },
+      {
+        "text": "صورت",
+        "start": "00:03:16.8193750",
+        "end": "00:03:16.9793750",
+        "join": false
+      },
+      {
+        "text": "مرکزی",
+        "start": "00:03:16.9793750",
+        "end": "00:03:17.3393750",
+        "join": false
+      },
+      {
+        "text": "سؤالاتشون",
+        "start": "00:03:17.3393750",
+        "end": "00:03:17.8593750",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:17.8593750",
+        "end": "00:03:17.9793750",
+        "join": false
+      },
+      {
+        "text": "مطرح",
+        "start": "00:03:17.9793750",
+        "end": "00:03:18.2993749",
+        "join": false
+      },
+      {
+        "text": "بکنن،",
+        "start": "00:03:18.2993749",
+        "end": "00:03:18.5793750",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:18.5793750",
+        "end": "00:03:18.7393750",
+        "join": false
+      },
+      {
+        "text": "صورت",
+        "start": "00:03:18.7393750",
+        "end": "00:03:18.8993750",
+        "join": false
+      },
+      {
+        "text": "مرکزی",
+        "start": "00:03:18.8993750",
+        "end": "00:03:19.2593750",
+        "join": false
+      },
+      {
+        "text": "جواب‌هاشون",
+        "start": "00:03:19.2593750",
+        "end": "00:03:19.8993750",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:19.8993750",
+        "end": "00:03:20.0593750",
+        "join": false
+      },
+      {
+        "text": "بگیرن.",
+        "start": "00:03:20.0593750",
+        "end": "00:03:20.1393750",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:03:21.4425000",
+    "end": "00:03:31.4831250",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.96371776,
+    "audio": "Original",
+    "text": "و این یکی از توصیه‌هایی هست که ما به بنیاد ویکیمدی خواهیم کرد که امیدواریم که این توصیه‌های هیئت من رو هم مصوب بکنه و به عنوان سیاست رسمی بنیاد برای سال‌های عادی مورد استفاده قرار بگیره.",
+    "words": [
+      {
+        "text": "و",
+        "start": "00:03:21.5225000",
+        "end": "00:03:21.5625000",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:03:21.8425000",
+        "end": "00:03:22.0025000",
+        "join": false
+      },
+      {
+        "text": "یکی",
+        "start": "00:03:22.0025000",
+        "end": "00:03:22.0425000",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:03:22.3225000",
+        "end": "00:03:22.4825000",
+        "join": false
+      },
+      {
+        "text": "توصیه‌هایی",
+        "start": "00:03:22.4825000",
+        "end": "00:03:23.0824999",
+        "join": false
+      },
+      {
+        "text": "هست",
+        "start": "00:03:23.0824999",
+        "end": "00:03:23.2425000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:23.2425000",
+        "end": "00:03:23.3625000",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:03:23.3625000",
+        "end": "00:03:23.5225000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:23.5225000",
+        "end": "00:03:23.6425000",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:03:23.6425000",
+        "end": "00:03:23.9225000",
+        "join": false
+      },
+      {
+        "text": "ویکیمدی",
+        "start": "00:03:23.9225000",
+        "end": "00:03:24.2024999",
+        "join": false
+      },
+      {
+        "text": "خواهیم",
+        "start": "00:03:24.3625000",
+        "end": "00:03:24.6025000",
+        "join": false
+      },
+      {
+        "text": "کرد",
+        "start": "00:03:24.6025000",
+        "end": "00:03:24.7625000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:24.7625000",
+        "end": "00:03:24.8825000",
+        "join": false
+      },
+      {
+        "text": "امیدواریم",
+        "start": "00:03:24.8825000",
+        "end": "00:03:25.3225000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:25.3225000",
+        "end": "00:03:25.4425000",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:03:25.4425000",
+        "end": "00:03:25.6025000",
+        "join": false
+      },
+      {
+        "text": "توصیه‌های",
+        "start": "00:03:25.6025000",
+        "end": "00:03:25.8825000",
+        "join": false
+      },
+      {
+        "text": "هیئت",
+        "start": "00:03:25.8825000",
+        "end": "00:03:26.1225000",
+        "join": false
+      },
+      {
+        "text": "من",
+        "start": "00:03:26.1225000",
+        "end": "00:03:26.2825000",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:26.2825000",
+        "end": "00:03:26.3225000",
+        "join": false
+      },
+      {
+        "text": "هم",
+        "start": "00:03:26.3225000",
+        "end": "00:03:26.4425000",
+        "join": false
+      },
+      {
+        "text": "مصوب",
+        "start": "00:03:26.4425000",
+        "end": "00:03:26.8425000",
+        "join": false
+      },
+      {
+        "text": "بکنه",
+        "start": "00:03:26.8425000",
+        "end": "00:03:27.0825000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:03:27.0825000",
+        "end": "00:03:27.2425000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:03:27.2425000",
+        "end": "00:03:27.4025000",
+        "join": false
+      },
+      {
+        "text": "عنوان",
+        "start": "00:03:27.4025000",
+        "end": "00:03:27.5625000",
+        "join": false
+      },
+      {
+        "text": "سیاست",
+        "start": "00:03:27.5625000",
+        "end": "00:03:27.8825000",
+        "join": false
+      },
+      {
+        "text": "رسمی",
+        "start": "00:03:27.8825000",
+        "end": "00:03:28.2025000",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:03:28.2025000",
+        "end": "00:03:28.5625000",
+        "join": false
+      },
+      {
+        "text": "برای",
+        "start": "00:03:28.5625000",
+        "end": "00:03:28.6025000",
+        "join": false
+      },
+      {
+        "text": "سال‌های",
+        "start": "00:03:28.8825000",
+        "end": "00:03:29.2025000",
+        "join": false
+      },
+      {
+        "text": "عادی",
+        "start": "00:03:29.2025000",
+        "end": "00:03:29.4025000",
+        "join": false
+      },
+      {
+        "text": "مورد",
+        "start": "00:03:29.8425000",
+        "end": "00:03:29.8825000",
+        "join": false
+      },
+      {
+        "text": "استفاده",
+        "start": "00:03:30.1625000",
+        "end": "00:03:30.2025000",
+        "join": false
+      },
+      {
+        "text": "قرار",
+        "start": "00:03:30.8025000",
+        "end": "00:03:30.8425000",
+        "join": false
+      },
+      {
+        "text": "بگیره.",
+        "start": "00:03:31.1225000",
+        "end": "00:03:31.2025000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:03:32.4450000",
+    "end": "00:03:49.7925000",
+    "language": "en",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "en",
+    "confidence": 0.8008711,
+    "audio": "Original",
+    "text": "Mercy, and now I want to ask you the last question after you talked about the past, the present, I would like to know what are the next steps in the future for the working group in advocacy, and in general, for the strategy process, what are the plans for the future, and also what is the role of the...",
+    "words": [
+      {
+        "text": "Mercy,",
+        "start": "00:03:32.5250000",
+        "end": "00:03:32.9250000",
+        "join": false
+      },
+      {
+        "text": "and",
+        "start": "00:03:33.8850000",
+        "end": "00:03:33.9250000",
+        "join": false
+      },
+      {
+        "text": "now",
+        "start": "00:03:34.2050000",
+        "end": "00:03:34.3650000",
+        "join": false
+      },
+      {
+        "text": "I",
+        "start": "00:03:34.3650000",
+        "end": "00:03:34.5250000",
+        "join": false
+      },
+      {
+        "text": "want",
+        "start": "00:03:34.5250000",
+        "end": "00:03:34.6850000",
+        "join": false
+      },
+      {
+        "text": "to",
+        "start": "00:03:34.6850000",
+        "end": "00:03:34.8450000",
+        "join": false
+      },
+      {
+        "text": "ask",
+        "start": "00:03:34.8450000",
+        "end": "00:03:35.0050000",
+        "join": false
+      },
+      {
+        "text": "you",
+        "start": "00:03:35.0050000",
+        "end": "00:03:35.1650000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:35.1650000",
+        "end": "00:03:35.3250000",
+        "join": false
+      },
+      {
+        "text": "last",
+        "start": "00:03:35.3250000",
+        "end": "00:03:35.3650000",
+        "join": false
+      },
+      {
+        "text": "question",
+        "start": "00:03:35.6450000",
+        "end": "00:03:35.6850000",
+        "join": false
+      },
+      {
+        "text": "after",
+        "start": "00:03:36.1250000",
+        "end": "00:03:36.1650000",
+        "join": false
+      },
+      {
+        "text": "you",
+        "start": "00:03:36.4450000",
+        "end": "00:03:36.6050000",
+        "join": false
+      },
+      {
+        "text": "talked",
+        "start": "00:03:36.6050000",
+        "end": "00:03:36.9250000",
+        "join": false
+      },
+      {
+        "text": "about",
+        "start": "00:03:36.9250000",
+        "end": "00:03:36.9649999",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:37.2450000",
+        "end": "00:03:37.4050000",
+        "join": false
+      },
+      {
+        "text": "past,",
+        "start": "00:03:37.4050000",
+        "end": "00:03:37.6050000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:38.0450000",
+        "end": "00:03:38.2050000",
+        "join": false
+      },
+      {
+        "text": "present,",
+        "start": "00:03:38.2050000",
+        "end": "00:03:38.5650000",
+        "join": false
+      },
+      {
+        "text": "I",
+        "start": "00:03:38.8450000",
+        "end": "00:03:39.0049999",
+        "join": false
+      },
+      {
+        "text": "would",
+        "start": "00:03:39.0049999",
+        "end": "00:03:39.1650000",
+        "join": false
+      },
+      {
+        "text": "like",
+        "start": "00:03:39.1650000",
+        "end": "00:03:39.3250000",
+        "join": false
+      },
+      {
+        "text": "to",
+        "start": "00:03:39.3250000",
+        "end": "00:03:39.4850000",
+        "join": false
+      },
+      {
+        "text": "know",
+        "start": "00:03:39.4850000",
+        "end": "00:03:39.5250000",
+        "join": false
+      },
+      {
+        "text": "what",
+        "start": "00:03:39.8050000",
+        "end": "00:03:39.9650000",
+        "join": false
+      },
+      {
+        "text": "are",
+        "start": "00:03:39.9650000",
+        "end": "00:03:40.1250000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:40.1250000",
+        "end": "00:03:40.2850000",
+        "join": false
+      },
+      {
+        "text": "next",
+        "start": "00:03:40.2850000",
+        "end": "00:03:40.4450000",
+        "join": false
+      },
+      {
+        "text": "steps",
+        "start": "00:03:40.4450000",
+        "end": "00:03:40.9250000",
+        "join": false
+      },
+      {
+        "text": "in",
+        "start": "00:03:40.9250000",
+        "end": "00:03:41.0850000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:41.0850000",
+        "end": "00:03:41.2450000",
+        "join": false
+      },
+      {
+        "text": "future",
+        "start": "00:03:41.2450000",
+        "end": "00:03:41.6050000",
+        "join": false
+      },
+      {
+        "text": "for",
+        "start": "00:03:41.8850000",
+        "end": "00:03:42.0450000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:42.0450000",
+        "end": "00:03:42.2050000",
+        "join": false
+      },
+      {
+        "text": "working",
+        "start": "00:03:42.2050000",
+        "end": "00:03:42.5250000",
+        "join": false
+      },
+      {
+        "text": "group",
+        "start": "00:03:42.5250000",
+        "end": "00:03:42.8450000",
+        "join": false
+      },
+      {
+        "text": "in",
+        "start": "00:03:42.8450000",
+        "end": "00:03:43.0050000",
+        "join": false
+      },
+      {
+        "text": "advocacy,",
+        "start": "00:03:43.0050000",
+        "end": "00:03:43.6050000",
+        "join": false
+      },
+      {
+        "text": "and",
+        "start": "00:03:43.8850000",
+        "end": "00:03:44.0450000",
+        "join": false
+      },
+      {
+        "text": "in",
+        "start": "00:03:44.0450000",
+        "end": "00:03:44.2050000",
+        "join": false
+      },
+      {
+        "text": "general,",
+        "start": "00:03:44.2050000",
+        "end": "00:03:44.4050000",
+        "join": false
+      },
+      {
+        "text": "for",
+        "start": "00:03:44.6450000",
+        "end": "00:03:44.8050000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:44.8050000",
+        "end": "00:03:44.9650000",
+        "join": false
+      },
+      {
+        "text": "strategy",
+        "start": "00:03:44.9650000",
+        "end": "00:03:45.4050000",
+        "join": false
+      },
+      {
+        "text": "process,",
+        "start": "00:03:45.4050000",
+        "end": "00:03:45.6050000",
+        "join": false
+      },
+      {
+        "text": "what",
+        "start": "00:03:45.8450000",
+        "end": "00:03:46.0050000",
+        "join": false
+      },
+      {
+        "text": "are",
+        "start": "00:03:46.0050000",
+        "end": "00:03:46.1650000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:46.1650000",
+        "end": "00:03:46.2850000",
+        "join": false
+      },
+      {
+        "text": "plans",
+        "start": "00:03:46.2850000",
+        "end": "00:03:46.4450000",
+        "join": false
+      },
+      {
+        "text": "for",
+        "start": "00:03:46.7250000",
+        "end": "00:03:46.8850000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:46.8850000",
+        "end": "00:03:47.0450000",
+        "join": false
+      },
+      {
+        "text": "future,",
+        "start": "00:03:47.0450000",
+        "end": "00:03:47.4050000",
+        "join": false
+      },
+      {
+        "text": "and",
+        "start": "00:03:47.6850000",
+        "end": "00:03:47.7250000",
+        "join": false
+      },
+      {
+        "text": "also",
+        "start": "00:03:48.0050000",
+        "end": "00:03:48.0450000",
+        "join": false
+      },
+      {
+        "text": "what",
+        "start": "00:03:48.6450000",
+        "end": "00:03:48.8050000",
+        "join": false
+      },
+      {
+        "text": "is",
+        "start": "00:03:48.8050000",
+        "end": "00:03:48.9650000",
+        "join": false
+      },
+      {
+        "text": "the",
+        "start": "00:03:48.9650000",
+        "end": "00:03:49.1250000",
+        "join": false
+      },
+      {
+        "text": "role",
+        "start": "00:03:49.1250000",
+        "end": "00:03:49.4450000",
+        "join": false
+      },
+      {
+        "text": "of",
+        "start": "00:03:49.4450000",
+        "end": "00:03:49.4850000",
+        "join": false
+      },
+      {
+        "text": "the...",
+        "start": "00:03:49.4850000",
+        "end": "00:03:49.5249999",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:03:49.7925000",
+    "end": "00:03:51.0750000",
+    "language": "en",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "en",
+    "confidence": 0.76274115,
+    "audio": "Original",
+    "text": "",
+    "words": []
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:03:52.1381250",
+    "end": "00:04:20.2012500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.98144835,
+    "audio": "Original",
+    "text": "حقیقتش اینه که ما بحث‌های خیلی زیادی رو کردیم و بحث‌های زیادی هم در پیش رو باقی مانده، ولی حالا ما داریم سعیمون رو می‌کنیم که واسه چند ماه آینده تا حداقل یک ماه آینده یک سری از این توصیه‌نامه‌ها رو نهایی بکنیم. بعد یک جلسه برگزار خواهد شد که هماهنگ‌سازی بشه بین ورکینگ گروه‌ها، کارگروه‌های مختلفی که در کشورهای مختلف و گروه‌های مختلف کار می‌کنن. این‌ها بتونن این رو متمرکز بکنن و بحث رو به سوی پیش ببرن که به نتیجه برسه. اما این زمان می‌بره ما این رو می‌دونیم.",
+    "words": [
+      {
+        "text": "حقیقتش",
+        "start": "00:03:52.1781250",
+        "end": "00:03:52.2981250",
+        "join": false
+      },
+      {
+        "text": "اینه",
+        "start": "00:03:52.2981250",
+        "end": "00:03:52.4181250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:52.4181250",
+        "end": "00:03:52.5381250",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:03:52.5381250",
+        "end": "00:03:52.6181250",
+        "join": false
+      },
+      {
+        "text": "بحث‌های",
+        "start": "00:03:52.6181250",
+        "end": "00:03:53.0181250",
+        "join": false
+      },
+      {
+        "text": "خیلی",
+        "start": "00:03:53.0181250",
+        "end": "00:03:53.1781250",
+        "join": false
+      },
+      {
+        "text": "زیادی",
+        "start": "00:03:53.1781250",
+        "end": "00:03:53.4981250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:53.4981250",
+        "end": "00:03:53.6581250",
+        "join": false
+      },
+      {
+        "text": "کردیم",
+        "start": "00:03:53.6581250",
+        "end": "00:03:53.6981250",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:03:53.9781250",
+        "end": "00:03:54.1381250",
+        "join": false
+      },
+      {
+        "text": "بحث‌های",
+        "start": "00:03:54.1381250",
+        "end": "00:03:54.4581250",
+        "join": false
+      },
+      {
+        "text": "زیادی",
+        "start": "00:03:54.4581250",
+        "end": "00:03:54.7381250",
+        "join": false
+      },
+      {
+        "text": "هم",
+        "start": "00:03:54.7381250",
+        "end": "00:03:54.7781250",
+        "join": false
+      },
+      {
+        "text": "در",
+        "start": "00:03:55.0581250",
+        "end": "00:03:55.2181250",
+        "join": false
+      },
+      {
+        "text": "پیش",
+        "start": "00:03:55.2181250",
+        "end": "00:03:55.3781250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:55.3781250",
+        "end": "00:03:55.5381250",
+        "join": false
+      },
+      {
+        "text": "باقی",
+        "start": "00:03:55.5381250",
+        "end": "00:03:55.7381250",
+        "join": false
+      },
+      {
+        "text": "مانده،",
+        "start": "00:03:55.7381250",
+        "end": "00:03:55.9781250",
+        "join": false
+      },
+      {
+        "text": "ولی",
+        "start": "00:03:56.1381250",
+        "end": "00:03:56.2581250",
+        "join": false
+      },
+      {
+        "text": "حالا",
+        "start": "00:03:56.2581250",
+        "end": "00:03:56.3781250",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:03:56.3781250",
+        "end": "00:03:56.4981250",
+        "join": false
+      },
+      {
+        "text": "داریم",
+        "start": "00:03:56.4981250",
+        "end": "00:03:56.6581249",
+        "join": false
+      },
+      {
+        "text": "سعیمون",
+        "start": "00:03:56.6581249",
+        "end": "00:03:57.0181250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:03:57.0181250",
+        "end": "00:03:57.1781250",
+        "join": false
+      },
+      {
+        "text": "می‌کنیم",
+        "start": "00:03:57.1781250",
+        "end": "00:03:57.2181250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:03:57.4981250",
+        "end": "00:03:57.6581249",
+        "join": false
+      },
+      {
+        "text": "واسه",
+        "start": "00:03:57.6581249",
+        "end": "00:03:57.6981249",
+        "join": false
+      },
+      {
+        "text": "چند",
+        "start": "00:03:57.9781250",
+        "end": "00:03:58.1381250",
+        "join": false
+      },
+      {
+        "text": "ماه",
+        "start": "00:03:58.1381250",
+        "end": "00:03:58.2981250",
+        "join": false
+      },
+      {
+        "text": "آینده",
+        "start": "00:03:58.2981250",
+        "end": "00:03:58.6581249",
+        "join": false
+      },
+      {
+        "text": "تا",
+        "start": "00:03:58.9381250",
+        "end": "00:03:58.9781250",
+        "join": false
+      },
+      {
+        "text": "حداقل",
+        "start": "00:03:59.8981250",
+        "end": "00:04:00.2981250",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:04:00.2981250",
+        "end": "00:04:00.4581250",
+        "join": false
+      },
+      {
+        "text": "ماه",
+        "start": "00:04:00.4581250",
+        "end": "00:04:00.6181250",
+        "join": false
+      },
+      {
+        "text": "آینده",
+        "start": "00:04:00.6181250",
+        "end": "00:04:00.8981250",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:04:01.3381250",
+        "end": "00:04:01.4981250",
+        "join": false
+      },
+      {
+        "text": "سری",
+        "start": "00:04:01.4981250",
+        "end": "00:04:01.6581250",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:04:01.6581250",
+        "end": "00:04:01.7781250",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:04:01.7781250",
+        "end": "00:04:01.8981250",
+        "join": false
+      },
+      {
+        "text": "توصیه‌نامه‌ها",
+        "start": "00:04:01.8981250",
+        "end": "00:04:02.6181250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:04:02.6181250",
+        "end": "00:04:02.6581250",
+        "join": false
+      },
+      {
+        "text": "نهایی",
+        "start": "00:04:02.9381250",
+        "end": "00:04:03.1381250",
+        "join": false
+      },
+      {
+        "text": "بکنیم.",
+        "start": "00:04:03.4181250",
+        "end": "00:04:03.6181250",
+        "join": false
+      },
+      {
+        "text": "بعد",
+        "start": "00:04:03.8981250",
+        "end": "00:04:04.0581250",
+        "join": false
+      },
+      {
+        "text": "یک",
+        "start": "00:04:04.0581250",
+        "end": "00:04:04.2181250",
+        "join": false
+      },
+      {
+        "text": "جلسه",
+        "start": "00:04:04.2181250",
+        "end": "00:04:04.4181250",
+        "join": false
+      },
+      {
+        "text": "برگزار",
+        "start": "00:04:04.6981250",
+        "end": "00:04:05.0181250",
+        "join": false
+      },
+      {
+        "text": "خواهد",
+        "start": "00:04:05.0181250",
+        "end": "00:04:05.3381250",
+        "join": false
+      },
+      {
+        "text": "شد",
+        "start": "00:04:05.3381250",
+        "end": "00:04:05.3781250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:05.6581250",
+        "end": "00:04:05.8181250",
+        "join": false
+      },
+      {
+        "text": "هماهنگ‌سازی",
+        "start": "00:04:05.8181250",
+        "end": "00:04:06.6181250",
+        "join": false
+      },
+      {
+        "text": "بشه",
+        "start": "00:04:06.6181250",
+        "end": "00:04:06.7781250",
+        "join": false
+      },
+      {
+        "text": "بین",
+        "start": "00:04:06.7781250",
+        "end": "00:04:06.9381250",
+        "join": false
+      },
+      {
+        "text": "ورکینگ",
+        "start": "00:04:06.9381250",
+        "end": "00:04:07.2981250",
+        "join": false
+      },
+      {
+        "text": "گروه‌ها،",
+        "start": "00:04:07.2981250",
+        "end": "00:04:07.4981250",
+        "join": false
+      },
+      {
+        "text": "کارگروه‌های",
+        "start": "00:04:07.7381250",
+        "end": "00:04:08.1381250",
+        "join": false
+      },
+      {
+        "text": "مختلفی",
+        "start": "00:04:08.3781249",
+        "end": "00:04:08.8581250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:08.8581250",
+        "end": "00:04:09.0181250",
+        "join": false
+      },
+      {
+        "text": "در",
+        "start": "00:04:09.0181250",
+        "end": "00:04:09.0581250",
+        "join": false
+      },
+      {
+        "text": "کشورهای",
+        "start": "00:04:09.3381250",
+        "end": "00:04:09.6581250",
+        "join": false
+      },
+      {
+        "text": "مختلف",
+        "start": "00:04:09.6581250",
+        "end": "00:04:09.9381250",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:04:09.9381250",
+        "end": "00:04:10.0181250",
+        "join": false
+      },
+      {
+        "text": "گروه‌های",
+        "start": "00:04:10.0181250",
+        "end": "00:04:10.3781249",
+        "join": false
+      },
+      {
+        "text": "مختلف",
+        "start": "00:04:10.3781249",
+        "end": "00:04:10.5781250",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:04:10.8581250",
+        "end": "00:04:11.0181250",
+        "join": false
+      },
+      {
+        "text": "می‌کنن.",
+        "start": "00:04:11.0181250",
+        "end": "00:04:11.0581250",
+        "join": false
+      },
+      {
+        "text": "این‌ها",
+        "start": "00:04:11.8581250",
+        "end": "00:04:12.0181250",
+        "join": false
+      },
+      {
+        "text": "بتونن",
+        "start": "00:04:12.2981250",
+        "end": "00:04:12.6581250",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:04:12.9381250",
+        "end": "00:04:13.0981250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:04:13.0981250",
+        "end": "00:04:13.2581250",
+        "join": false
+      },
+      {
+        "text": "متمرکز",
+        "start": "00:04:13.2581250",
+        "end": "00:04:13.9381250",
+        "join": false
+      },
+      {
+        "text": "بکنن",
+        "start": "00:04:13.9381250",
+        "end": "00:04:14.1381250",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:04:14.4181250",
+        "end": "00:04:14.4581250",
+        "join": false
+      },
+      {
+        "text": "بحث",
+        "start": "00:04:14.7381250",
+        "end": "00:04:15.2181249",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:04:15.2181249",
+        "end": "00:04:15.2581250",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:04:16.1781250",
+        "end": "00:04:16.3381250",
+        "join": false
+      },
+      {
+        "text": "سوی",
+        "start": "00:04:16.3381250",
+        "end": "00:04:16.6581250",
+        "join": false
+      },
+      {
+        "text": "پیش",
+        "start": "00:04:16.6581250",
+        "end": "00:04:16.8181250",
+        "join": false
+      },
+      {
+        "text": "ببرن",
+        "start": "00:04:16.8181250",
+        "end": "00:04:17.2581250",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:17.2581250",
+        "end": "00:04:17.4181250",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:04:17.4181250",
+        "end": "00:04:17.5781250",
+        "join": false
+      },
+      {
+        "text": "نتیجه",
+        "start": "00:04:17.5781250",
+        "end": "00:04:18.0581250",
+        "join": false
+      },
+      {
+        "text": "برسه.",
+        "start": "00:04:18.0581250",
+        "end": "00:04:18.2581250",
+        "join": false
+      },
+      {
+        "text": "اما",
+        "start": "00:04:18.5381250",
+        "end": "00:04:18.6981250",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:04:18.6981250",
+        "end": "00:04:18.8581250",
+        "join": false
+      },
+      {
+        "text": "زمان",
+        "start": "00:04:18.8581250",
+        "end": "00:04:19.0181250",
+        "join": false
+      },
+      {
+        "text": "می‌بره",
+        "start": "00:04:19.0181250",
+        "end": "00:04:19.3381250",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:04:19.3381250",
+        "end": "00:04:19.4981250",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:04:19.4981250",
+        "end": "00:04:19.6581250",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:04:19.6581250",
+        "end": "00:04:19.8181250",
+        "join": false
+      },
+      {
+        "text": "می‌دونیم.",
+        "start": "00:04:19.8181250",
+        "end": "00:04:19.8981250",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:04:20.5725000",
+    "end": "00:04:46.7287500",
+    "language": "fa",
+    "languageSupplied": false,
+    "detection": "Identified",
+    "detectedLanguage": "fa",
+    "confidence": 0.9644019,
+    "audio": "Original",
+    "text": "اما خب برنامه ما اینه که تا چند ماه آینده اینو تموم بکنیم، توصیه‌نامه‌ها قطعی بشن، به هیئت امنا فرستاده بشه. بعد از اینکه هیئت امانات تصویب کرد، این‌ها به صورت اجرایی برای اجرایی شدن به دست بنیاد خواهد رفت و امیدواریم که بعد از اینکه اجرایی بشه، ما سال دیگه فرصت این رو داشته باشیم که این‌ها رو یه بازبینی مجدد بکنیم ببینیم که از این توصیه‌نامه‌هایی که ما کردیم کدوم‌ها کار کردن، کدوم‌ها کار نکردن و کدوم‌ها باید تغییر پیدا بکنن. از برنامه ما این هستش که سال آینده روی بازبینی این‌ها کار بکنیم و زمان می‌گذاریم.",
+    "words": [
+      {
+        "text": "اما",
+        "start": "00:04:20.5725000",
+        "end": "00:04:20.6125000",
+        "join": false
+      },
+      {
+        "text": "خب",
+        "start": "00:04:20.8925000",
+        "end": "00:04:20.9325000",
+        "join": false
+      },
+      {
+        "text": "برنامه",
+        "start": "00:04:21.2125000",
+        "end": "00:04:21.5325000",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:04:21.5325000",
+        "end": "00:04:21.6525000",
+        "join": false
+      },
+      {
+        "text": "اینه",
+        "start": "00:04:21.6525000",
+        "end": "00:04:21.8125000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:21.8125000",
+        "end": "00:04:21.9325000",
+        "join": false
+      },
+      {
+        "text": "تا",
+        "start": "00:04:21.9325000",
+        "end": "00:04:22.0525000",
+        "join": false
+      },
+      {
+        "text": "چند",
+        "start": "00:04:22.0525000",
+        "end": "00:04:22.1325000",
+        "join": false
+      },
+      {
+        "text": "ماه",
+        "start": "00:04:22.1325000",
+        "end": "00:04:22.2124999",
+        "join": false
+      },
+      {
+        "text": "آینده",
+        "start": "00:04:22.2124999",
+        "end": "00:04:22.5325000",
+        "join": false
+      },
+      {
+        "text": "اینو",
+        "start": "00:04:22.5325000",
+        "end": "00:04:22.6525000",
+        "join": false
+      },
+      {
+        "text": "تموم",
+        "start": "00:04:22.6525000",
+        "end": "00:04:22.8524999",
+        "join": false
+      },
+      {
+        "text": "بکنیم،",
+        "start": "00:04:22.8524999",
+        "end": "00:04:23.1325000",
+        "join": false
+      },
+      {
+        "text": "توصیه‌نامه‌ها",
+        "start": "00:04:23.1325000",
+        "end": "00:04:23.6925000",
+        "join": false
+      },
+      {
+        "text": "قطعی",
+        "start": "00:04:23.6925000",
+        "end": "00:04:23.9725000",
+        "join": false
+      },
+      {
+        "text": "بشن،",
+        "start": "00:04:23.9725000",
+        "end": "00:04:24.0925000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:04:24.2925000",
+        "end": "00:04:24.4125000",
+        "join": false
+      },
+      {
+        "text": "هیئت",
+        "start": "00:04:24.4125000",
+        "end": "00:04:24.6525000",
+        "join": false
+      },
+      {
+        "text": "امنا",
+        "start": "00:04:24.6525000",
+        "end": "00:04:24.9325000",
+        "join": false
+      },
+      {
+        "text": "فرستاده",
+        "start": "00:04:24.9325000",
+        "end": "00:04:25.2925000",
+        "join": false
+      },
+      {
+        "text": "بشه.",
+        "start": "00:04:25.2925000",
+        "end": "00:04:25.3325000",
+        "join": false
+      },
+      {
+        "text": "بعد",
+        "start": "00:04:25.5725000",
+        "end": "00:04:25.6925000",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:04:25.6925000",
+        "end": "00:04:25.8125000",
+        "join": false
+      },
+      {
+        "text": "اینکه",
+        "start": "00:04:25.8125000",
+        "end": "00:04:25.9325000",
+        "join": false
+      },
+      {
+        "text": "هیئت",
+        "start": "00:04:25.9325000",
+        "end": "00:04:26.1725000",
+        "join": false
+      },
+      {
+        "text": "امانات",
+        "start": "00:04:26.1725000",
+        "end": "00:04:26.4925000",
+        "join": false
+      },
+      {
+        "text": "تصویب",
+        "start": "00:04:26.4925000",
+        "end": "00:04:26.8925000",
+        "join": false
+      },
+      {
+        "text": "کرد،",
+        "start": "00:04:26.8925000",
+        "end": "00:04:26.9325000",
+        "join": false
+      },
+      {
+        "text": "این‌ها",
+        "start": "00:04:27.2125000",
+        "end": "00:04:27.3725000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:04:27.5325000",
+        "end": "00:04:27.6925000",
+        "join": false
+      },
+      {
+        "text": "صورت",
+        "start": "00:04:27.6925000",
+        "end": "00:04:27.7325000",
+        "join": false
+      },
+      {
+        "text": "اجرایی",
+        "start": "00:04:28.0125000",
+        "end": "00:04:28.4925000",
+        "join": false
+      },
+      {
+        "text": "برای",
+        "start": "00:04:28.4925000",
+        "end": "00:04:28.6525000",
+        "join": false
+      },
+      {
+        "text": "اجرایی",
+        "start": "00:04:28.6525000",
+        "end": "00:04:29.0925000",
+        "join": false
+      },
+      {
+        "text": "شدن",
+        "start": "00:04:29.0925000",
+        "end": "00:04:29.1325000",
+        "join": false
+      },
+      {
+        "text": "به",
+        "start": "00:04:29.4125000",
+        "end": "00:04:29.5725000",
+        "join": false
+      },
+      {
+        "text": "دست",
+        "start": "00:04:29.5725000",
+        "end": "00:04:29.7325000",
+        "join": false
+      },
+      {
+        "text": "بنیاد",
+        "start": "00:04:29.7325000",
+        "end": "00:04:30.0525000",
+        "join": false
+      },
+      {
+        "text": "خواهد",
+        "start": "00:04:30.0525000",
+        "end": "00:04:30.2925000",
+        "join": false
+      },
+      {
+        "text": "رفت",
+        "start": "00:04:30.2925000",
+        "end": "00:04:30.4525000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:04:30.4525000",
+        "end": "00:04:30.5725000",
+        "join": false
+      },
+      {
+        "text": "امیدواریم",
+        "start": "00:04:30.5725000",
+        "end": "00:04:30.9325000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:30.9325000",
+        "end": "00:04:31.0925000",
+        "join": false
+      },
+      {
+        "text": "بعد",
+        "start": "00:04:31.0925000",
+        "end": "00:04:31.2525000",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:04:31.2525000",
+        "end": "00:04:31.4125000",
+        "join": false
+      },
+      {
+        "text": "اینکه",
+        "start": "00:04:31.4125000",
+        "end": "00:04:31.5725000",
+        "join": false
+      },
+      {
+        "text": "اجرایی",
+        "start": "00:04:31.5725000",
+        "end": "00:04:31.9325000",
+        "join": false
+      },
+      {
+        "text": "بشه،",
+        "start": "00:04:32.2125000",
+        "end": "00:04:32.2525000",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:04:33.0125000",
+        "end": "00:04:33.1725000",
+        "join": false
+      },
+      {
+        "text": "سال",
+        "start": "00:04:33.1725000",
+        "end": "00:04:33.2125000",
+        "join": false
+      },
+      {
+        "text": "دیگه",
+        "start": "00:04:33.4925000",
+        "end": "00:04:33.6525000",
+        "join": false
+      },
+      {
+        "text": "فرصت",
+        "start": "00:04:33.6525000",
+        "end": "00:04:34.0525000",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:04:34.0525000",
+        "end": "00:04:34.2125000",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:04:34.2125000",
+        "end": "00:04:34.3725000",
+        "join": false
+      },
+      {
+        "text": "داشته",
+        "start": "00:04:34.3725000",
+        "end": "00:04:34.5325000",
+        "join": false
+      },
+      {
+        "text": "باشیم",
+        "start": "00:04:34.5325000",
+        "end": "00:04:34.8525000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:34.8525000",
+        "end": "00:04:35.0125000",
+        "join": false
+      },
+      {
+        "text": "این‌ها",
+        "start": "00:04:35.0125000",
+        "end": "00:04:35.3325000",
+        "join": false
+      },
+      {
+        "text": "رو",
+        "start": "00:04:35.3325000",
+        "end": "00:04:35.4925000",
+        "join": false
+      },
+      {
+        "text": "یه",
+        "start": "00:04:35.4925000",
+        "end": "00:04:35.6525000",
+        "join": false
+      },
+      {
+        "text": "بازبینی",
+        "start": "00:04:35.6525000",
+        "end": "00:04:36.0925000",
+        "join": false
+      },
+      {
+        "text": "مجدد",
+        "start": "00:04:36.0925000",
+        "end": "00:04:36.4925000",
+        "join": false
+      },
+      {
+        "text": "بکنیم",
+        "start": "00:04:36.4925000",
+        "end": "00:04:36.8124999",
+        "join": false
+      },
+      {
+        "text": "ببینیم",
+        "start": "00:04:36.8124999",
+        "end": "00:04:37.0125000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:37.0125000",
+        "end": "00:04:37.0925000",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:04:37.0925000",
+        "end": "00:04:37.2125000",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:04:37.2125000",
+        "end": "00:04:37.2925000",
+        "join": false
+      },
+      {
+        "text": "توصیه‌نامه‌هایی",
+        "start": "00:04:37.2925000",
+        "end": "00:04:37.8925000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:37.8925000",
+        "end": "00:04:38.0125000",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:04:38.0125000",
+        "end": "00:04:38.0925000",
+        "join": false
+      },
+      {
+        "text": "کردیم",
+        "start": "00:04:38.0925000",
+        "end": "00:04:38.1325000",
+        "join": false
+      },
+      {
+        "text": "کدوم‌ها",
+        "start": "00:04:38.3725000",
+        "end": "00:04:38.8525000",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:04:38.8525000",
+        "end": "00:04:39.0125000",
+        "join": false
+      },
+      {
+        "text": "کردن،",
+        "start": "00:04:39.0125000",
+        "end": "00:04:39.0525000",
+        "join": false
+      },
+      {
+        "text": "کدوم‌ها",
+        "start": "00:04:39.4925000",
+        "end": "00:04:39.9325000",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:04:39.9325000",
+        "end": "00:04:40.0925000",
+        "join": false
+      },
+      {
+        "text": "نکردن",
+        "start": "00:04:40.0925000",
+        "end": "00:04:40.4125000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:04:40.4125000",
+        "end": "00:04:40.5725000",
+        "join": false
+      },
+      {
+        "text": "کدوم‌ها",
+        "start": "00:04:40.5725000",
+        "end": "00:04:40.9725000",
+        "join": false
+      },
+      {
+        "text": "باید",
+        "start": "00:04:40.9725000",
+        "end": "00:04:41.1325000",
+        "join": false
+      },
+      {
+        "text": "تغییر",
+        "start": "00:04:41.1325000",
+        "end": "00:04:41.5325000",
+        "join": false
+      },
+      {
+        "text": "پیدا",
+        "start": "00:04:41.5325000",
+        "end": "00:04:41.6925000",
+        "join": false
+      },
+      {
+        "text": "بکنن.",
+        "start": "00:04:41.6925000",
+        "end": "00:04:41.8525000",
+        "join": false
+      },
+      {
+        "text": "از",
+        "start": "00:04:42.0525000",
+        "end": "00:04:42.1725000",
+        "join": false
+      },
+      {
+        "text": "برنامه",
+        "start": "00:04:42.1725000",
+        "end": "00:04:42.4925000",
+        "join": false
+      },
+      {
+        "text": "ما",
+        "start": "00:04:42.4925000",
+        "end": "00:04:42.6524999",
+        "join": false
+      },
+      {
+        "text": "این",
+        "start": "00:04:42.6524999",
+        "end": "00:04:42.7725000",
+        "join": false
+      },
+      {
+        "text": "هستش",
+        "start": "00:04:42.7725000",
+        "end": "00:04:43.0525000",
+        "join": false
+      },
+      {
+        "text": "که",
+        "start": "00:04:43.0525000",
+        "end": "00:04:43.2125000",
+        "join": false
+      },
+      {
+        "text": "سال",
+        "start": "00:04:43.2125000",
+        "end": "00:04:43.3725000",
+        "join": false
+      },
+      {
+        "text": "آینده",
+        "start": "00:04:43.3725000",
+        "end": "00:04:43.7325000",
+        "join": false
+      },
+      {
+        "text": "روی",
+        "start": "00:04:44.0125000",
+        "end": "00:04:44.0525000",
+        "join": false
+      },
+      {
+        "text": "بازبینی",
+        "start": "00:04:44.3325000",
+        "end": "00:04:44.9725000",
+        "join": false
+      },
+      {
+        "text": "این‌ها",
+        "start": "00:04:44.9725000",
+        "end": "00:04:45.1725000",
+        "join": false
+      },
+      {
+        "text": "کار",
+        "start": "00:04:45.4525000",
+        "end": "00:04:45.4925000",
+        "join": false
+      },
+      {
+        "text": "بکنیم",
+        "start": "00:04:45.6925000",
+        "end": "00:04:45.8925000",
+        "join": false
+      },
+      {
+        "text": "و",
+        "start": "00:04:45.8925000",
+        "end": "00:04:46.0525000",
+        "join": false
+      },
+      {
+        "text": "زمان",
+        "start": "00:04:46.0525000",
+        "end": "00:04:46.2125000",
+        "join": false
+      },
+      {
+        "text": "می‌گذاریم.",
+        "start": "00:04:46.2125000",
+        "end": "00:04:46.4125000",
+        "join": false
+      }
+    ]
+  },
+  {
+    "speaker": "S2",
+    "name": "Anass Sedrati",
+    "start": "00:04:47.4206249",
+    "end": "00:04:50.2050000",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.25847477,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  },
+  {
+    "speaker": "S1",
+    "name": "Mohsen Salek",
+    "start": "00:04:50.4075000",
+    "end": "00:04:50.9137500",
+    "language": null,
+    "languageSupplied": false,
+    "detection": "Uncertain",
+    "detectedLanguage": null,
+    "confidence": 0.0962879,
+    "audio": "Original",
+    "text": null,
+    "words": []
+  }
+]

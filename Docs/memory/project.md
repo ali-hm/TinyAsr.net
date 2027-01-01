@@ -83,3 +83,7 @@ For [two-source separation](../SEPARATION.md), install the optional model with
 `--separation` in the integration test executable. The [evaluation](../../specs/011-speaker-separation/verification.md)
 records the three controlled mixtures and the real excerpts. The model outputs
 require shared level correction before writing PCM16.
+
+The [meeting guide](../MEETINGS.md) covers the combined workflow. The
+`--meeting-transcript` integration suite checks both full recordings with
+names, turn and word clocks, overlap attribution and language evidence.

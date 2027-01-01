@@ -14,7 +14,7 @@ public sealed class SpeakerSeparator : IAsyncDisposable
 {
     private const int Rate = SpeakerAudio.Rate;
     private const int Hop = 2 * Rate;
-    private const int Window = 2 * Hop;
+    internal const int Window = 2 * Hop;
     private readonly SpeakerSession requests = new();
     private readonly SpeakerModel model;
     private readonly string root;
@@ -26,8 +26,11 @@ public sealed class SpeakerSeparator : IAsyncDisposable
     {
         this.root = root;
         this.threads = threads;
-        model = new SpeakerModel(root, "separation", threads, "mixture", "sources", [-1, -1], [-1, -1, -1]);
+        model = OpenModel(root, threads);
     }
+
+    internal static SpeakerModel OpenModel(string root, int threads) =>
+        new(root, "separation", threads, "mixture", "sources", [-1, -1], [-1, -1, -1]);
 
     public static Task<SpeakerSeparator> CreateAsync(string modelRoot, int threads = 4,
         CancellationToken cancellationToken = default)
@@ -127,8 +130,7 @@ public sealed class SpeakerSeparator : IAsyncDisposable
             token.ThrowIfCancellationRequested();
             bool quiet = input.AsSpan(0, valid).IndexOfAnyExcept(0f) < 0;
             silent &= quiet;
-            var pair = quiet ? new float[Window * 2] : model.Run(input, [1, Window], token);
-            if (!quiet) MatchLevel(input, pair);
+            var pair = quiet ? new float[Window * 2] : SeparateWindow(model, input, token);
             if (previous != null && SeparationAlignment.Align(previous, pair, Hop)) ambiguous++;
             int count = (int)Math.Min(Hop, remaining);
             left.Write(pair.AsSpan(0, count));
@@ -154,6 +156,13 @@ public sealed class SpeakerSeparator : IAsyncDisposable
             if (audio.Read(samples) != samples.Length)
                 throw new TinyAsrException(TinyAsrError.InvalidAudio, "Unexpected end of converted audio.");
         }
+    }
+
+    internal static float[] SeparateWindow(SpeakerModel model, float[] input, CancellationToken token)
+    {
+        var pair = model.Run(input, [1, Window], token);
+        MatchLevel(input, pair);
+        return pair;
     }
 
     // The export has arbitrary output gain. Preserve the relative level of the
