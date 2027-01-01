@@ -37,7 +37,8 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
     private const int Rate = 16000;
     private const int WindowSize = 8 * Rate;
     private const int SpeechLimit = 30 * Rate;
-    private readonly string root;
+    private readonly string[] roots;
+    private readonly bool downloadMissingModels;
     private readonly float threshold;
     private readonly DetectorHandle handle;
     private readonly ConcurrentDictionary<string, string> verifiedPaths = new(StringComparer.OrdinalIgnoreCase);
@@ -50,9 +51,10 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
     private int admitted;
     private Task? disposal;
 
-    private TinyAsrLanguageDetector(string root, float threshold, DetectorHandle handle)
+    private TinyAsrLanguageDetector(string[] roots, float threshold, DetectorHandle handle, bool downloadMissingModels)
     {
-        this.root = root;
+        this.roots = roots;
+        this.downloadMissingModels = downloadMissingModels;
         this.threshold = threshold;
         this.handle = handle;
     }
@@ -61,22 +63,61 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
     public static Task<TinyAsrLanguageDetector> CreateAsync(string modelRoot, float threshold = 0.60f,
         CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(modelRoot);
+        return CreateAsync([modelRoot], threshold, cancellationToken);
+    }
+
+    public static Task<TinyAsrLanguageDetector> CreateAsync(string modelRoot, bool downloadMissingModels,
+        float threshold = 0.60f, CancellationToken cancellationToken = default) =>
+        CreateAsync([modelRoot], threshold, cancellationToken, downloadMissingModels);
+
+    /// <summary>Search ordered directories for the detector and language packs independently.</summary>
+    public static Task<TinyAsrLanguageDetector> CreateAsync(IReadOnlyList<string> modelRoots, float threshold = 0.60f,
+        CancellationToken cancellationToken = default, bool downloadMissingModels = false)
+    {
         if (!float.IsFinite(threshold) || threshold is < 0 or > 1)
             throw new ArgumentOutOfRangeException(nameof(threshold));
-        var root = Path.GetFullPath(modelRoot);
-        return Task.Run(() =>
+        var roots = ModelCatalog.ValidateRoots(modelRoots);
+        return Task.Run(async () =>
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var folder = ModelCatalog.ActiveDirectory(Path.Combine(root, "lid"));
-            var detector = DetectorHandle.Load(folder);
+            DetectorHandle detector;
+            try { detector = LoadDetector(roots, cancellationToken); }
+            catch (TinyAsrException ex) when (downloadMissingModels && ex.Error == TinyAsrError.ModelNotFound)
+            {
+                var path = await ModelDownloads.Installer().InstallDetectorAsync(roots[0], cancellationToken)
+                    .ConfigureAwait(false);
+                detector = DetectorHandle.Load(Path.GetDirectoryName(path)!);
+            }
             if (cancellationToken.IsCancellationRequested)
             {
                 detector.Dispose();
                 cancellationToken.ThrowIfCancellationRequested();
             }
-            return new TinyAsrLanguageDetector(root, threshold, detector);
+            return new TinyAsrLanguageDetector(roots, threshold, detector, downloadMissingModels);
         }, cancellationToken);
+    }
+
+    private static DetectorHandle LoadDetector(string[] roots, CancellationToken token)
+    {
+        TinyAsrException? invalid = null;
+        foreach (var root in roots)
+        {
+            foreach (var directory in new[] { Path.Combine(root, "lid"), root })
+            {
+                token.ThrowIfCancellationRequested();
+                try
+                {
+                    var folder = ModelCatalog.ActiveDirectory(directory);
+                    if (File.Exists(Path.Combine(folder, "tinylid.bin"))) return DetectorHandle.Load(folder);
+                }
+                catch (TinyAsrException ex) when (ex.Error is TinyAsrError.ModelNotFound or TinyAsrError.InvalidModel)
+                {
+                    if (ex.Error == TinyAsrError.InvalidModel) invalid = ex;
+                }
+            }
+        }
+        throw invalid ?? new TinyAsrException(TinyAsrError.ModelNotFound,
+            "No TinyLID and Silero VAD pair in the supplied directories.");
     }
 
     public Task<LanguageDecision> DetectAsync(ReadOnlyMemory<float> samples, int sampleRate,
@@ -98,6 +139,7 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
         {
             using var reader = new AudioFileReader(path);
             var decision = Identify(Windows(reader.ReadBlocks(token), reader.SampleRate, token), token);
+            decision = await EnsureRecognizerAsync(decision, token).ConfigureAwait(false);
             var engine = await ResolveEngineAsync(decision, token).ConfigureAwait(false);
             var result = engine == null ? null : await engine.TranscribeFileAsync(path, token).ConfigureAwait(false);
             return [new(TimeSpan.Zero, reader.Duration, decision, result)];
@@ -123,11 +165,12 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
         {
             var results = new List<LanguageInterval>();
             long position = 0;
-            foreach (var (window, decision) in ReadIntervals(path, windows, token))
+            foreach (var (window, detected) in ReadIntervals(path, windows, token))
             {
                 var start = TimeSpan.FromSeconds((double)position / Rate);
                 position += window.Length;
                 var end = TimeSpan.FromSeconds((double)position / Rate);
+                var decision = transcribe ? await EnsureRecognizerAsync(detected, token).ConfigureAwait(false) : detected;
                 var engine = transcribe ? await ResolveEngineAsync(decision, token).ConfigureAwait(false) : null;
                 TinyAsrResult? result = null;
                 if (engine != null)
@@ -184,6 +227,15 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
         }
     }
 
+    internal async Task<LanguageDecision> EnsureRecognizerAsync(LanguageDecision decision, CancellationToken token)
+    {
+        if (!downloadMissingModels || decision.Status != LanguageStatus.Unavailable) return decision;
+        var path = await ModelDownloads.ResolveAsync(roots, decision.Language!, true, token).ConfigureAwait(false);
+        if (path == null) return decision;
+        verifiedPaths[decision.Language!] = path;
+        return decision with { Status = LanguageStatus.Identified, ModelPath = path };
+    }
+
     private async Task<TinyAsrEngine?> ResolveEngineAsync(LanguageDecision decision, CancellationToken token)
     {
         if (decision.Status != LanguageStatus.Identified) return null;
@@ -231,7 +283,7 @@ public sealed class TinyAsrLanguageDetector : IAsyncDisposable
             return new(LanguageStatus.Uncertain, null, confidence, duration, null);
         if (!verifiedPaths.TryGetValue(language, out var path))
         {
-            path = ModelCatalog.VerifiedPack(root, language);
+            path = ModelCatalog.VerifiedPack(roots, language);
             if (path != null) verifiedPaths.TryAdd(language, path);
         }
         return new(path == null ? LanguageStatus.Unavailable : LanguageStatus.Identified,

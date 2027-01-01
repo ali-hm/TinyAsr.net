@@ -4,7 +4,23 @@ This file records changes that affect users or operators. Group entries by calen
 
 ## [2027-01]
 
+### Changed
+
+- Released [0.2.0](../specs/014-model-pack-names/verification.md) with full
+  model names `EnRuUk`, `FrDe` and `EnEsItPt`. The previous `En`, `De` and
+  `It` IDs now install these packages as dependencies.
+- `ModelCatalog.ResolvePath` now verifies model and VAD pairs and falls back
+  to a working English pack when the preferred pack is unavailable. Missing
+  and invalid installations report distinct errors.
+- Centralized the NuGet and managed DLL version in Directory.Build.props.
+  Release records track the native source revision, hashes and model revision.
+
 ### Added
+
+- Added external model folders for recognition, TinyLID and speaker tools.
+  Optional downloads use pinned upstream assets and a verified GitHub fallback.
+- Added the model-free `AliHm.TinyAsr.Lid` package and strong names for the
+  managed SDK, speaker library and CLI.
 
 - Added [NuGet packages](DEPLOYMENT.md) for the SDK, speaker companion,
   five language packs and TinyLID. Each model package supplies its own VAD.

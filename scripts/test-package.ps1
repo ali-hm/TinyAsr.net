@@ -26,7 +26,7 @@ foreach ($mode in 'framework','self-contained','single-file') {
         }
     }
     if ($Rid -eq [Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier) {
-        & "$destination/$name" "$destination/models/fa/model.tzf" "$root/tests/native/fixtures/persian-digits.wav"
+        & "$destination/$name" "$destination/models/fa" "$root/tests/native/fixtures/persian-digits.wav"
         if ($LASTEXITCODE -ne 0) { throw "Recognition failed for $Rid $mode." }
         Write-Host "PASS $Rid $mode"
     } else {

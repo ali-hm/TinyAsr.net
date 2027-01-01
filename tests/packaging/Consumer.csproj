@@ -5,7 +5,7 @@
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AliHm.TinyAsr" Version="0.1.0" />
-    <PackageReference Include="AliHm.TinyAsr.Models.Fa" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr" Version="$(TinyAsrReleaseVersion)" />
+    <PackageReference Include="AliHm.TinyAsr.Models.Fa" Version="$(TinyAsrReleaseVersion)" Condition="'$(ExternalModels)' != 'true'" />
   </ItemGroup>
 </Project>

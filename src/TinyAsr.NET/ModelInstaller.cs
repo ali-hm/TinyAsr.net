@@ -10,6 +10,9 @@ public sealed record ModelUpdateReport(string InstalledRevision, string LatestRe
 /// <summary>Explicit network operations for the audited catalog. Discovery and recognition stay offline.</summary>
 public sealed class ModelInstaller(HttpClient client)
 {
+    /// <summary>Try the project repository for verified raw files when upstream is unavailable.</summary>
+    public bool UseRepositoryFallback { get; init; }
+
     private static readonly SemaphoreSlim Installation = new(1, 1);
     private const string Source = "https://raw.githubusercontent.com/dkaraush/tinyasr/";
     private const string Api = "https://api.github.com/repos/dkaraush/tinyasr/git/trees/";
@@ -96,8 +99,8 @@ public sealed class ModelInstaller(HttpClient client)
         return Matches(Path.Combine(directory, "tinylid.bin"), asset.Sha256, asset.Bytes) && ValidVad(directory);
     }
 
-    internal static bool ValidPair(string directory, ModelPack pack) =>
-        Matches(Path.Combine(directory, "model.tzf"), pack.Sha256, pack.Bytes) && ValidVad(directory);
+    internal static bool ValidPair(string directory, ModelPack pack, string filename = "model.tzf") =>
+        Matches(Path.Combine(directory, filename), pack.Sha256, pack.Bytes) && ValidVad(directory);
 
     private static bool ValidVad(string directory) =>
         Matches(Path.Combine(directory, "silero_vad.onnx"), ModelCatalog.Manifest.Vad.Sha256, ModelCatalog.Manifest.Vad.Bytes);
@@ -121,9 +124,13 @@ public sealed class ModelInstaller(HttpClient client)
             var model = Path.Combine(stage.FullName, pack == null ? "tinylid.bin" : "model.tzf");
             var vad = Path.Combine(stage.FullName, "silero_vad.onnx");
             var archive = pack == null ? "tinylid.bin.gz" : $"{pack.Pack}.tzf.gz";
-            await FetchAsync(archive, pack?.ArchiveSha256 ?? ModelCatalog.Manifest.Detector.ArchiveSha256, model, token)
-                .ConfigureAwait(false);
-            await FetchAsync("silero_vad.onnx.gz", ModelCatalog.Manifest.Vad.ArchiveSha256, vad, token).ConfigureAwait(false);
+            var folder = pack?.Pack ?? "lid";
+            await FetchAsync(archive, pack?.ArchiveSha256 ?? ModelCatalog.Manifest.Detector.ArchiveSha256,
+                model, folder, pack?.Sha256 ?? ModelCatalog.Manifest.Detector.Sha256,
+                pack?.Bytes ?? ModelCatalog.Manifest.Detector.Bytes, token).ConfigureAwait(false);
+            var vadInfo = ModelCatalog.Manifest.Vad;
+            await FetchAsync("silero_vad.onnx.gz", vadInfo.ArchiveSha256, vad, folder, vadInfo.Sha256,
+                vadInfo.Bytes, token).ConfigureAwait(false);
             if (pack == null)
             {
                 using var detector = DetectorHandle.Load(stage.FullName);
@@ -151,21 +158,23 @@ public sealed class ModelInstaller(HttpClient client)
         }
     }
 
-    private async Task FetchAsync(string filename, string digest, string destination, CancellationToken token)
+    private async Task FetchAsync(string filename, string archiveHash, string destination, string folder,
+        string fileHash, long bytes, CancellationToken token)
     {
         var url = $"{Source}{ModelCatalog.Revision}/models/{filename}";
-        using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
-        response.EnsureSuccessStatusCode();
-        await using var input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
-        await using var archive = new FileStream(destination + ".gz", FileMode.CreateNew, FileAccess.ReadWrite,
+        var archive = new ModelDownloads.Asset(url, destination + ".gz", archiveHash, bytes + 65536);
+        var mirror = UseRepositoryFallback
+            ? new ModelDownloads.Asset($"{folder}/{Path.GetFileName(destination)}", destination, fileHash, bytes)
+            : null;
+        if (!await ModelDownloads.FetchAsync(client, archive, mirror, token).ConfigureAwait(false))
+        {
+            File.Delete(archive.Destination);
+            return;
+        }
+
+        await using var input = new FileStream(archive.Destination, FileMode.Open, FileAccess.Read,
             FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
-        await input.CopyToAsync(archive, token).ConfigureAwait(false);
-        archive.Position = 0;
-        var hash = await SHA256.HashDataAsync(archive, token).ConfigureAwait(false);
-        if (!Convert.ToHexString(hash).Equals(digest, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException($"Archive digest mismatch for {filename}.");
-        archive.Position = 0;
-        await using var gzip = new GZipStream(archive, CompressionMode.Decompress);
+        await using var gzip = new GZipStream(input, CompressionMode.Decompress);
         await using var file = File.Create(destination);
         await gzip.CopyToAsync(file, token).ConfigureAwait(false);
     }

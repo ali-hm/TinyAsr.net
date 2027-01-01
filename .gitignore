@@ -12,3 +12,7 @@ __pycache__/
 .vs/
 bin/
 obj/
+
+# Private strong-name material
+.signing/
+*.snk

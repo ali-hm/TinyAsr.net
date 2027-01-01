@@ -38,9 +38,11 @@ public sealed class TinyAsrEngine : IAsyncDisposable
     public static Task<TinyAsrEngine> CreateAsync(TinyAsrOptions options, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(options);
-        var validated = options.Validate();
-        return Task.Run(() =>
+        var settings = options.Validate();
+        return Task.Run(async () =>
         {
+            cancellationToken.ThrowIfCancellationRequested();
+            var validated = await settings.ResolveModelAsync(cancellationToken).ConfigureAwait(false);
             cancellationToken.ThrowIfCancellationRequested();
             var model = ModelHandle.Load(validated.ModelPath, validated.VadModelPath!, validated.NativeLibraryPath);
             try

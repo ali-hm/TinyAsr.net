@@ -23,28 +23,90 @@ public static class ModelCatalog
         var codes = languages.DefaultIfEmpty("fa");
         return codes.Select(code =>
         {
-            var candidates = Manifest.Packs.Where(p => p.Languages.Contains(code, StringComparer.OrdinalIgnoreCase));
-            return candidates.OrderByDescending(p => p.Pack == "en-ru-uk").FirstOrDefault()
+            return Candidates(code).FirstOrDefault()
                 ?? throw new TinyAsrException(TinyAsrError.UnsupportedLanguage, $"No verified pack for '{code}'.");
         }).Distinct().ToArray();
     }
 
-    /// <summary>Resolve an installed pair, including a versioned installation published by the installer.</summary>
-    public static string ResolvePath(string root, string language)
+    private static IEnumerable<ModelPack> Candidates(string language) =>
+        Manifest.Packs.Where(p => p.Languages.Contains(language, StringComparer.OrdinalIgnoreCase))
+            .OrderByDescending(p => p.Pack == "en-ru-uk");
+
+    internal static bool Supports(string language) => Candidates(language).Any();
+
+    /// <summary>Resolve a verified installed model and its matching VAD, including versioned installations.</summary>
+    public static string ResolvePath(string root, string language) => ResolvePath([root], language);
+
+    /// <summary>Search roots in order. Each may contain pack folders or a model and VAD directly.</summary>
+    public static string ResolvePath(IReadOnlyList<string> roots, string language)
     {
-        var pack = SelectPacks([language]).Single();
-        return Path.Combine(ActiveDirectory(Path.Combine(root, pack.Pack)), "model.tzf");
+        ArgumentException.ThrowIfNullOrWhiteSpace(language);
+        return FindInstalled(ValidateRoots(roots), language, required: true)!;
     }
 
-    internal static string? VerifiedPack(string root, string language)
+    internal static string[] ValidateRoots(IReadOnlyList<string> roots)
     {
-        foreach (var pack in Manifest.Packs.Where(p => p.Languages.Contains(language, StringComparer.OrdinalIgnoreCase))
-            .OrderByDescending(p => p.Pack == "en-ru-uk"))
+        ArgumentNullException.ThrowIfNull(roots);
+        if (roots.Count == 0) throw new ArgumentException("Provide at least one model directory.", nameof(roots));
+        var paths = new string[roots.Count];
+        for (int i = 0; i < roots.Count; i++)
         {
-            var directory = ActiveDirectory(Path.Combine(root, pack.Pack));
-            if (ModelInstaller.ValidPair(directory, pack)) return Path.Combine(directory, "model.tzf");
+            ArgumentException.ThrowIfNullOrWhiteSpace(roots[i], nameof(roots));
+            paths[i] = Path.GetFullPath(roots[i]);
         }
-        return null;
+        return paths;
+    }
+
+    internal static string? VerifiedPack(IReadOnlyList<string> roots, string language) =>
+        FindInstalled(roots, language, required: false);
+
+    private static string? FindInstalled(IReadOnlyList<string> roots, string language, bool required)
+    {
+        var candidates = Candidates(language).ToArray();
+        var failure = candidates.Length == 0 ? TinyAsrError.UnsupportedLanguage : TinyAsrError.ModelNotFound;
+        foreach (var root in roots)
+        {
+            foreach (var pack in candidates)
+            {
+                var path = Match(Path.Combine(root, pack.Pack), pack, direct: false);
+                if (path != null) return path;
+                path = Match(root, pack, direct: true);
+                if (path != null) return path;
+            }
+        }
+
+        if (!required) return null;
+        throw new TinyAsrException(failure, failure switch
+        {
+            TinyAsrError.UnsupportedLanguage => $"No verified pack for '{language}'.",
+            TinyAsrError.InvalidModel => $"Installed model assets for '{language}' failed verification.",
+            _ => $"No complete model and VAD pair for '{language}' in the supplied directories."
+        });
+
+        string? Match(string directory, ModelPack pack, bool direct)
+        {
+            try
+            {
+                directory = ActiveDirectory(directory);
+            }
+            catch (TinyAsrException ex) when (ex.Error == TinyAsrError.InvalidModel)
+            {
+                // A damaged pointer in one pack must not hide another installed language match.
+                failure = TinyAsrError.InvalidModel;
+                return null;
+            }
+
+            if (!File.Exists(Path.Combine(directory, "silero_vad.onnx"))) return null;
+            var files = direct ? Directory.EnumerateFiles(directory, "*.tzf").Order(StringComparer.Ordinal)
+                : (IEnumerable<string>)[Path.Combine(directory, "model.tzf")];
+            foreach (var file in files)
+            {
+                if (!File.Exists(file)) continue;
+                if (ModelInstaller.ValidPair(directory, pack, Path.GetFileName(file))) return file;
+                failure = TinyAsrError.InvalidModel;
+            }
+            return null;
+        }
     }
 
     internal static string ActiveDirectory(string directory)

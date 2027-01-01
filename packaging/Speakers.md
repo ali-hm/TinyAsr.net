@@ -1,21 +1,63 @@
-# TinyAsr.NET speaker analysis
+# AliHm.TinyAsr.Speakers
 
-The optional companion adds diarization, two-source separation and meeting
-transcription to AliHm.TinyAsr. This package references CPU ONNX Runtime
-and the native TinyASR SDK. Install the required language packages and
-`AliHm.TinyAsr.Models.Lid` for automatic language detection.
+Offline speaker diarization, overlapping voice separation and timed meeting
+transcripts for .NET 10. The package references AliHm.TinyAsr and CPU ONNX
+Runtime. Speaker weights are external.
 
-The [speaker model guide](https://github.com/ali-hm/TinyAsr.net/blob/main/models/speakers/README.md)
-lists the separately distributed models. Place the verified ONNX files in
-`models/speakers` under the application root. The [meeting guide](https://github.com/ali-hm/TinyAsr.net/blob/main/Docs/MEETINGS.md)
-explains local speaker labels, optional names and overlapping turns.
+```powershell
+dotnet add package AliHm.TinyAsr.Speakers
+```
+
+## Supply models
+
+Use the [speaker assets](https://github.com/ali-hm/TinyAsr.net/blob/main/models/speakers/README.md).
+Diarization needs `segmentation.onnx` and `embedding.onnx`. Separation
+needs `separation.onnx`. The combined workflow uses all three, TinyLID
+and language packs. Give a folder containing the ONNX files, or a root
+containing a `speakers` subdirectory.
 
 ```csharp
 using TinyAsr.NET.Speakers;
 
-var root = Path.Combine(AppContext.BaseDirectory, "models");
-await using var diarizer = await SpeakerDiarizer.CreateAsync(root);
-var turns = await diarizer.TranscribeMeetingAsync("meeting.wav");
+string[] roots = [@"D:\Speech\speakers", @"D:\Speech\lid", @"D:\Speech\languages"];
+await using var diarizer = await SpeakerDiarizer.CreateAsync(roots);
+var turns = await diarizer.DiarizeFileAsync("meeting.wav", speakerCount: 2);
 foreach (var turn in turns)
-    Console.WriteLine($"{turn.Start} {turn.Name} {turn.Language} {turn.Text}");
+    Console.WriteLine($"{turn.Start}–{turn.End} {turn.Speaker}");
 ```
+
+For per-turn text use `DiarizeFileAsync("meeting.wav", 2, "auto")` or
+supply an explicit language code. Omit the speaker count for automatic
+clustering.
+
+## Meeting transcript
+
+```csharp
+var names = new Dictionary<string, string> { ["S1"] = "Sara", ["S2"] = "Amin" };
+var transcript = await diarizer.TranscribeMeetingAsync("meeting.wav", new(2, names));
+foreach (var turn in transcript)
+    Console.WriteLine($"{turn.Start}–{turn.End} {turn.Name} {turn.Language} {turn.Text}");
+```
+
+Labels are local to a recording. Verify name assignments against the
+recording. Ambiguous overlaps may remain mixed. Inspect `turn.Audio`,
+`turn.Detection` and `turn.Words` for the evidence and timestamps.
+
+## Separate two overlapping voices
+
+```csharp
+await using var separator = await SpeakerSeparator.CreateAsync(roots);
+var pair = await separator.SeparateFileAsync("meeting.wav", "new-output",
+    new SeparationOptions(TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(18), "auto"));
+foreach (var track in pair.Tracks)
+    Console.WriteLine($"{track.Path} {track.Transcript?.Text}");
+```
+
+Use a new output directory. Track indices can change speakers across
+pauses. Omit the language for audio only.
+
+For opt-in downloads use `SpeakerDiarizer.CreateAsync(roots, downloadMissingModels: true)`
+or the equivalent separator call. Missing files go into the first root.
+For packaged recognition assets add the desired `AliHm.TinyAsr.Models.*`
+packages and include the application `models` directory in `roots`.
+See the [meeting guide](https://github.com/ali-hm/TinyAsr.net/blob/main/Docs/MEETINGS.md).

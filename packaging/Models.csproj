@@ -2,7 +2,7 @@
   <PropertyGroup>
     <PackageId>AliHm.TinyAsr.Models.$(ModelCode)</PackageId>
     <Authors>Ali Hamidi</Authors>
-    <Version>0.1.0</Version>
+    <Version>$(TinyAsrReleaseVersion)</Version>
     <PackageProjectUrl>https://github.com/ali-hm/TinyAsr.net</PackageProjectUrl>
     <PackageLicenseExpression>Apache-2.0 AND MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -19,7 +19,7 @@
           Pack="true" PackagePath="models/$(ModelPack)/" />
     <None Include="../models/manifest.json;../models/Silero-VAD-LICENSE.txt;../runtimes/win-x64/native/TinyASR-LICENSE.txt"
           Pack="true" PackagePath="/" />
-    <None Include="Models.md" Pack="true" PackagePath="README.md" />
+    <None Include="$(ReadmeSource)" Pack="true" PackagePath="README.md" />
     <None Include="Models.targets" Pack="true" PackagePath="buildTransitive/$(PackageId).targets" />
   </ItemGroup>
   <Target Name="CheckPack" BeforeTargets="Pack">

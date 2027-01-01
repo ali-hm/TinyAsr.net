@@ -1,10 +1,19 @@
 <Project>
   <PropertyGroup>
+    <TinyAsrReleaseVersion>0.2.0</TinyAsrReleaseVersion>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- SDK 10.0.402 GitHub Source Link rejects this repository's SHA-256 commit IDs. -->
     <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('TinyAsr.'))">
+    <Version>$(TinyAsrReleaseVersion)</Version>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory).signing/TinyAsr.snk</AssemblyOriginatorKeyFile>
+    <PublicKey>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)packaging/TinyAsr.pub.hex').Trim())</PublicKey>
+    <PublicSign Condition="!Exists('$(AssemblyOriginatorKeyFile)')">true</PublicSign>
+    <AssemblyOriginatorKeyFile Condition="'$(PublicSign)' == 'true'">$(MSBuildThisFileDirectory)packaging/TinyAsr.pub</AssemblyOriginatorKeyFile>
   </PropertyGroup>
 </Project>

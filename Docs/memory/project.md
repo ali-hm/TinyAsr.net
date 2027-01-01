@@ -92,3 +92,14 @@ The [deployment guide](../DEPLOYMENT.md) lists AliHm.TinyAsr and the optional
 packages. The local feed is obj/packages. Build it with scripts/package.ps1
 and verify the consumer with scripts/test-package.ps1. The publishing script
 uses a NuGet.org API key outside the checkout.
+
+The shared release version is `TinyAsrReleaseVersion` in Directory.Build.props.
+The [deployment guide](../DEPLOYMENT.md) explains the version bump, release
+record and the old package IDs. The [0.2.0 evidence](../../specs/014-model-pack-names/verification.md)
+covers the English fallback and dependency-only compatibility packages.
+
+
+The SDK, TinyLID and speaker APIs search ordered external model directories.
+Use explicit download settings to populate the first directory. The repository
+mirrors the pinned assets for fallback. The SDK and companion packages ship
+without model weights. Release signing uses the private key under .signing.

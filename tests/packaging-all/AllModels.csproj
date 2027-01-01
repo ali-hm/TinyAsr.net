@@ -5,12 +5,16 @@
     <RestoreSources>$(MSBuildThisFileDirectory)../../obj/packages;https://api.nuget.org/v3/index.json</RestoreSources>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AliHm.TinyAsr.Speakers" Version="0.1.0" />
-    <PackageReference Include="AliHm.TinyAsr.Models.Fa" Version="0.1.0" />
-    <PackageReference Include="AliHm.TinyAsr.Models.En" Version="0.1.0" />
-    <PackageReference Include="AliHm.TinyAsr.Models.Ar" Version="0.1.0" />
-    <PackageReference Include="AliHm.TinyAsr.Models.De" Version="0.1.0" />
-    <PackageReference Include="AliHm.TinyAsr.Models.It" Version="0.1.0" />
-    <PackageReference Include="AliHm.TinyAsr.Models.Lid" Version="0.1.0" />
+    <PackageReference Include="AliHm.TinyAsr.Lid" Version="$(TinyAsrReleaseVersion)" />
+    <PackageReference Include="AliHm.TinyAsr.Speakers" Version="$(TinyAsrReleaseVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackNames)' != 'External'">
+    <PackageReference Include="AliHm.TinyAsr.Models.Fa" Version="$(TinyAsrReleaseVersion)" />
+    <PackageReference Include="AliHm.TinyAsr.Models.Ar" Version="$(TinyAsrReleaseVersion)" />
+    <PackageReference Include="AliHm.TinyAsr.Models.Lid" Version="$(TinyAsrReleaseVersion)" />
+    <PackageReference Include="AliHm.TinyAsr.Models.EnRuUk;AliHm.TinyAsr.Models.FrDe;AliHm.TinyAsr.Models.EnEsItPt"
+                      Version="$(TinyAsrReleaseVersion)" Condition="'$(PackNames)' != 'Legacy'" />
+    <PackageReference Include="AliHm.TinyAsr.Models.En;AliHm.TinyAsr.Models.De;AliHm.TinyAsr.Models.It"
+                      Version="$(TinyAsrReleaseVersion)" Condition="'$(PackNames)' == 'Legacy' Or '$(PackNames)' == 'Both'" />
   </ItemGroup>
 </Project>

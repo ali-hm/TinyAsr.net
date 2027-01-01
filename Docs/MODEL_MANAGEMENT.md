@@ -8,10 +8,28 @@ source revision and language codes.
 | Language | Pack |
 | --- | --- |
 | Persian | fa |
-| English | en-ru-uk |
+| English | en-ru-uk or en-es-it-pt |
 | German | fr-de |
 | Arabic | ar |
 | Italian | en-es-it-pt |
+
+The SDK checks installed model and VAD pairs against the manifest.
+`ModelCatalog.ResolvePath` prefers `en-ru-uk` for English and uses
+`en-es-it-pt` if it is the only valid choice. The installer continues
+to select `en-ru-uk` for a new English download.
+
+## External directories and downloads
+
+Set `ModelRoot` or `ModelRoots` to search directories in order. A root can
+contain pack subdirectories or the model and VAD directly. TinyLID accepts
+a detector directory or a root containing `lid`. Speaker tools accept
+individual model directories or a root containing `speakers`.
+
+For the SDK, opt in with `DownloadMissingModels = true`. For TinyLID and
+speaker factories pass `downloadMissingModels: true`. A missing asset goes
+into the first directory. The installer uses pinned upstream files and can
+retry unavailable sources from the [GitHub mirror](https://github.com/ali-hm/TinyAsr.net/tree/main/models).
+A digest mismatch stops installation. The default SDK behavior is offline.
 
 ## Install
 

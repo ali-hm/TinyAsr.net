@@ -4,7 +4,7 @@ try
 {
     var options = new TinyAsrOptions
     {
-        ModelPath = args[0],
+        ModelRoot = args[0],
         NativeLibraryPath = args.Length > 2 ? args[2] : null,
         Threads = 4
     };

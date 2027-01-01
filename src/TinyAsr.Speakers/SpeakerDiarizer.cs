@@ -5,37 +5,56 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
 {
     private readonly SpeakerModel segmentation;
     private readonly SpeakerModel embedding;
-    private readonly string root;
+    private readonly string[] roots;
+    private readonly bool downloadMissingModels;
     private readonly int threads;
     private SpeakerModel? separator;
     private readonly SpeakerSession requests = new();
     private readonly Dictionary<string, TinyAsrEngine> engines = new(StringComparer.OrdinalIgnoreCase);
     private TinyAsrLanguageDetector? detector;
 
-    private SpeakerDiarizer(string root, int threads)
+    private SpeakerDiarizer(string[] roots, int threads, bool downloadMissingModels, SpeakerModel segmentation, SpeakerModel embedding)
     {
-        this.root = root;
+        this.roots = roots;
+        this.downloadMissingModels = downloadMissingModels;
         this.threads = threads;
-        segmentation = new SpeakerModel(root, "segmentation", threads, "x", "y", [-1, 1, -1], [-1, -1, 7]);
-        try
-        {
-            embedding = new SpeakerModel(root, "embedding", threads, "feats", "embs", [-1, -1, 80], [-1, 256]);
-        }
-        catch
-        {
-            segmentation.Dispose();
-            throw;
-        }
+        this.segmentation = segmentation;
+        this.embedding = embedding;
     }
 
     public static Task<SpeakerDiarizer> CreateAsync(string modelRoot, int threads = 4,
         CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(modelRoot);
+        return CreateAsync([modelRoot], threads, cancellationToken);
+    }
+
+    public static Task<SpeakerDiarizer> CreateAsync(string modelRoot, bool downloadMissingModels, int threads = 4,
+        CancellationToken cancellationToken = default) =>
+        CreateAsync([modelRoot], threads, cancellationToken, downloadMissingModels);
+
+    /// <summary>Find speaker, language and recognition assets across ordered model directories.</summary>
+    public static Task<SpeakerDiarizer> CreateAsync(IReadOnlyList<string> modelRoots, int threads = 4,
+        CancellationToken cancellationToken = default, bool downloadMissingModels = false)
+    {
         ArgumentOutOfRangeException.ThrowIfLessThan(threads, 1);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(threads, 256);
-        var root = Path.GetFullPath(modelRoot);
-        return Task.Run(() => new SpeakerDiarizer(root, threads), cancellationToken);
+        var roots = ModelCatalog.ValidateRoots(modelRoots);
+        return Task.Run(async () =>
+        {
+            var segmentation = await SpeakerModel.OpenAsync(roots, "segmentation", threads, "x", "y",
+                [-1, 1, -1], [-1, -1, 7], downloadMissingModels, cancellationToken).ConfigureAwait(false);
+            try
+            {
+                var embedding = await SpeakerModel.OpenAsync(roots, "embedding", threads, "feats", "embs",
+                    [-1, -1, 80], [-1, 256], downloadMissingModels, cancellationToken).ConfigureAwait(false);
+                return new SpeakerDiarizer(roots, threads, downloadMissingModels, segmentation, embedding);
+            }
+            catch
+            {
+                segmentation.Dispose();
+                throw;
+            }
+        }, cancellationToken);
     }
 
     /// <summary>Set language to auto for TinyLID, a specific code for TinyASR, or null for a timeline only.</summary>
@@ -65,7 +84,7 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
             throw new ArgumentException("Provide nonempty, single-line speaker names.", nameof(options));
         return requests.RunAsync<IReadOnlyList<MeetingTurn>>(async token =>
         {
-            separator ??= SpeakerSeparator.OpenModel(root, threads);
+            separator ??= await SpeakerSeparator.OpenModelAsync(roots, threads, downloadMissingModels, token).ConfigureAwait(false);
             var (turns, profiles) = Analyze(path, options.SpeakerCount, token);
             if (names != null && names.Keys.Any(key => !turns.Any(t => t.Speaker == key)))
                 throw new ArgumentException("A supplied speaker label does not occur in the recording.", nameof(options));
@@ -103,7 +122,7 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
         const int rate = SpeakerAudio.Rate;
         const int limit = 30 * rate;
         int context = overlap == null ? 0 : MeetingOverlap.Context;
-        if (language == "auto" || overlap != null) detector ??= await TinyAsrLanguageDetector.CreateAsync(root, cancellationToken: token)
+        if (language == "auto" || overlap != null) detector ??= await TinyAsrLanguageDetector.CreateAsync(roots, cancellationToken: token, downloadMissingModels: downloadMissingModels)
             .ConfigureAwait(false);
         var pieces = new List<SpeakerTurn>();
         foreach (var turn in turns)
@@ -113,7 +132,7 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
         }
         var result = new List<SpeakerTurn>();
         var meeting = new List<MeetingTurn>();
-        var explicitPath = language == "auto" ? null : ModelCatalog.VerifiedPack(root, language);
+        var explicitPath = language == "auto" ? null : await ModelDownloads.ResolveAsync(roots, language, downloadMissingModels, token).ConfigureAwait(false);
         using var audio = new SpeakerAudio(path, token);
         var buffer = new float[limit + 2 * context];
         long position = 0;
@@ -156,7 +175,7 @@ public sealed class SpeakerDiarizer : IAsyncDisposable
             var detection = detector != null && (language == "auto" || overlap != null)
                 ? await detector.DetectAsync(samples, rate, token).ConfigureAwait(false) : null;
             var decision = language == "auto"
-                ? detection!
+                ? await detector!.EnsureRecognizerAsync(detection!, token).ConfigureAwait(false)
                 : new LanguageDecision(explicitPath == null ? LanguageStatus.Unavailable : LanguageStatus.Identified,
                     language, 1, turn.End - turn.Start, explicitPath);
             TinyAsrResult? transcript = null;

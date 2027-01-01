@@ -19,7 +19,72 @@ Reject<ArgumentException>(() => (options with { Language = "fa,en" }).Validate()
 Reject<ArgumentOutOfRangeException>(() => (options with { Threads = 0 }).Validate());
 Reject<ArgumentOutOfRangeException>(() => (options with { MaximumConcurrentRequests = 0 }).Validate());
 Reject<ArgumentException>(() => (options with { ModelPath = " " }).Validate());
+Reject<ArgumentException>(() => new TinyAsrOptions().Validate());
+Reject<ArgumentException>(() => (options with { ModelRoot = "models" }).Validate());
+Reject<ArgumentException>(() => new TinyAsrOptions { ModelRoots = [] }.Validate());
+Reject<ArgumentException>(() => new TinyAsrOptions { ModelRoot = "models", ModelRoots = ["other"] }.Validate());
+Reject<ArgumentException>(() => new TinyAsrOptions { ModelRoots = ["models", " "] }.Validate());
 Console.WriteLine("PASS options and paths");
+
+var catalog = Directory.CreateTempSubdirectory("TinyAsrCatalog-");
+try
+{
+    var root = catalog.FullName;
+    var primary = Directory.CreateDirectory(Path.Combine(root, "en-ru-uk")).FullName;
+    var alternate = Directory.CreateDirectory(Path.Combine(root, "en-es-it-pt")).FullName;
+    var id = Guid.NewGuid().ToString("N");
+    var active = Directory.CreateDirectory(Path.Combine(alternate, ".versions", id)).FullName;
+    var preferred = Path.Combine(primary, "model.tzf");
+    var fallback = Path.Combine(active, "model.tzf");
+
+    void ExpectFailure(string code, TinyAsrError expected)
+    {
+        try { ModelCatalog.ResolvePath(root, code); }
+        catch (TinyAsrException ex) when (ex.Error == expected) { return; }
+        throw new Exception($"Expected {expected} for {code}");
+    }
+
+    ExpectFailure("unknown", TinyAsrError.UnsupportedLanguage);
+    ExpectFailure("en", TinyAsrError.ModelNotFound);
+    File.WriteAllText(Path.Combine(primary, "current"), "invalid");
+    ExpectFailure("en", TinyAsrError.InvalidModel);
+    Check(ModelCatalog.VerifiedPack([root], "en") == null, "Automatic lookup must tolerate damaged packs");
+    File.Delete(Path.Combine(primary, "current"));
+
+    foreach (var name in new[] { "model.tzf", "silero_vad.onnx" })
+        File.Copy(Path.Combine("models/en-es-it-pt", name), Path.Combine(active, name));
+    File.WriteAllText(Path.Combine(alternate, "current"), id);
+    Check(ModelCatalog.ResolvePath(root, "EN") == fallback, "English in alternate versioned pack");
+    Check(ModelCatalog.ResolvePath(root, "it") == fallback, "Italian in alternate pack");
+
+    File.Copy("models/en-ru-uk/model.tzf", preferred);
+    Check(ModelCatalog.ResolvePath(root, "en") == fallback, "Missing preferred VAD");
+    var vad = Path.Combine(primary, "silero_vad.onnx");
+    File.Copy("models/en-ru-uk/silero_vad.onnx", vad);
+    Check(ModelCatalog.ResolvePath(root, "en") == preferred, "Preferred English pack");
+    Check(ModelCatalog.ResolvePath([alternate, primary], "en") == fallback, "Root order takes priority");
+    Check(ModelCatalog.ResolvePath([Path.Combine(root, "missing"), primary], "en") == preferred, "Skip missing root");
+    var renamed = Path.Combine(active, "external.tzf");
+    File.Move(fallback, renamed);
+    Check(ModelCatalog.ResolvePath(active, "en") == renamed, "Direct named model");
+    File.Move(renamed, fallback);
+    foreach (var path in new[] { preferred, vad })
+    {
+        using (var stream = File.Open(path, FileMode.Open, FileAccess.ReadWrite))
+        {
+            var firstByte = stream.ReadByte();
+            stream.Position = 0;
+            stream.WriteByte((byte)(firstByte ^ 1));
+        }
+        Check(ModelCatalog.ResolvePath(root, "en") == fallback, "Invalid preferred asset");
+        File.Copy(Path.Combine("models/en-ru-uk", Path.GetFileName(path)), path, overwrite: true);
+    }
+    File.WriteAllText(Path.Combine(primary, "current"), "invalid");
+    Check(ModelCatalog.ResolvePath(root, "en") == fallback, "Damaged preferred pointer");
+    Check(ModelCatalog.VerifiedPack([root], "en") == fallback, "Automatic and manual resolution agree");
+    Console.WriteLine("PASS installed model priority, versioned fallback, missing assets and corrupt pairs");
+}
+finally { catalog.Delete(recursive: true); }
 
 using (var audio = new SpeakerAudio("tests/fixtures/speech/fa/wikimedia-advocacy-interview.wav", default))
 using (var source = new AudioFileReader("tests/fixtures/speech/fa/wikimedia-advocacy-interview.wav"))

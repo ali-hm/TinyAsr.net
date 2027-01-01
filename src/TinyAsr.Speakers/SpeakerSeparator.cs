@@ -17,29 +17,45 @@ public sealed class SpeakerSeparator : IAsyncDisposable
     internal const int Window = 2 * Hop;
     private readonly SpeakerSession requests = new();
     private readonly SpeakerModel model;
-    private readonly string root;
+    private readonly string[] roots;
+    private readonly bool downloadMissingModels;
     private readonly int threads;
     private TinyAsrLanguageDetector? detector;
     private readonly Dictionary<string, TinyAsrEngine> engines = new(StringComparer.OrdinalIgnoreCase);
 
-    private SpeakerSeparator(string root, int threads)
+    private SpeakerSeparator(string[] roots, int threads, bool downloadMissingModels, SpeakerModel model)
     {
-        this.root = root;
+        this.roots = roots;
+        this.downloadMissingModels = downloadMissingModels;
         this.threads = threads;
-        model = OpenModel(root, threads);
+        this.model = model;
     }
 
-    internal static SpeakerModel OpenModel(string root, int threads) =>
-        new(root, "separation", threads, "mixture", "sources", [-1, -1], [-1, -1, -1]);
+    internal static Task<SpeakerModel> OpenModelAsync(string[] roots, int threads, bool download, CancellationToken token) =>
+        SpeakerModel.OpenAsync(roots, "separation", threads, "mixture", "sources", [-1, -1], [-1, -1, -1], download, token);
 
     public static Task<SpeakerSeparator> CreateAsync(string modelRoot, int threads = 4,
         CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(modelRoot);
+        return CreateAsync([modelRoot], threads, cancellationToken);
+    }
+
+    public static Task<SpeakerSeparator> CreateAsync(string modelRoot, bool downloadMissingModels, int threads = 4,
+        CancellationToken cancellationToken = default) =>
+        CreateAsync([modelRoot], threads, cancellationToken, downloadMissingModels);
+
+    /// <summary>Find speaker, language and recognition assets across ordered model directories.</summary>
+    public static Task<SpeakerSeparator> CreateAsync(IReadOnlyList<string> modelRoots, int threads = 4,
+        CancellationToken cancellationToken = default, bool downloadMissingModels = false)
+    {
         ArgumentOutOfRangeException.ThrowIfLessThan(threads, 1);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(threads, 256);
-        var root = Path.GetFullPath(modelRoot);
-        return Task.Run(() => new SpeakerSeparator(root, threads), cancellationToken);
+        var roots = ModelCatalog.ValidateRoots(modelRoots);
+        return Task.Run(async () =>
+        {
+            var model = await OpenModelAsync(roots, threads, downloadMissingModels, cancellationToken).ConfigureAwait(false);
+            return new SpeakerSeparator(roots, threads, downloadMissingModels, model);
+        }, cancellationToken);
     }
 
     /// <summary>Publish two synchronized WAV files together in a new directory.</summary>
@@ -190,7 +206,7 @@ public sealed class SpeakerSeparator : IAsyncDisposable
         TinyAsrResult? transcript;
         if (language == "auto")
         {
-            detector ??= await TinyAsrLanguageDetector.CreateAsync(root, cancellationToken: token).ConfigureAwait(false);
+            detector ??= await TinyAsrLanguageDetector.CreateAsync(roots, cancellationToken: token, downloadMissingModels: downloadMissingModels).ConfigureAwait(false);
             var interval = (await detector.TranscribeFileAsync(path, cancellationToken: token).ConfigureAwait(false)).Single();
             decision = interval.Decision;
             transcript = interval.Transcript;
@@ -199,7 +215,7 @@ public sealed class SpeakerSeparator : IAsyncDisposable
         {
             if (!engines.TryGetValue(language, out var engine))
             {
-                var modelPath = ModelCatalog.VerifiedPack(root, language)
+                var modelPath = await ModelDownloads.ResolveAsync(roots, language, downloadMissingModels, token).ConfigureAwait(false)
                     ?? throw new TinyAsrException(TinyAsrError.ModelNotFound, $"No verified pack for {language}.");
                 engine = await TinyAsrEngine.CreateAsync(new() { ModelPath = modelPath, Language = language, Threads = threads }, token)
                     .ConfigureAwait(false);

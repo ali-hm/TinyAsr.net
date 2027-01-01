@@ -7,7 +7,6 @@
     <PackageTags>tinyasr;diarization;separation;speech-to-text</PackageTags>
     <Description>Optional offline speaker analysis for TinyAsr.NET.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <Version>0.1.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../packaging/Speakers.md" Pack="true" PackagePath="README.md" />
@@ -16,6 +15,7 @@
       <AdditionalProperties Condition="'$(RuntimeIdentifier)' != ''">TinyAsrRid=$(RuntimeIdentifier)</AdditionalProperties>
     </ProjectReference>
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <PackageReference Include="SharpZipLib" Version="1.4.2" />
     <EmbeddedResource Include="../../models/speakers/manifest.json" LogicalName="TinyAsr.Speakers.manifest.json" />
     <InternalsVisibleTo Include="TinyAsr.IntegrationTests" />
     <InternalsVisibleTo Include="TinyAsr.Tests" />
